@@ -148,7 +148,7 @@ repository:
     match: >
       (?x)
         \s*            # Leading whitespace
-        (\[)([^]]+?)(\])(:)    # Reference name
+        (\[)(?!(?:\\.|[^\[\]\\])*\[)([^]]+?)(\])(:)    # Reference name; reject an unescaped nested opening bracket
         [ \t]*          # Optional whitespace
         (?:(<)((?:\\[<>]|[^<>\n])*)(>)|(\S+?))      # The url
         [ \t]*          # Optional whitespace

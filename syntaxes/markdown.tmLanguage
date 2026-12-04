@@ -4062,7 +4062,7 @@
         <key>match</key>
         <string>(?x)
   \s*            # Leading whitespace
-  (\[)([^]]+?)(\])(:)    # Reference name
+  (\[)(?!(?:\\.|[^\[\]\\])*\[)([^]]+?)(\])(:)    # Reference name; reject an unescaped nested opening bracket
   [ \t]*          # Optional whitespace
   (?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))      # The url
   [ \t]*          # Optional whitespace
