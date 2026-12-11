@@ -422,6 +422,7 @@ repository:
                 )
               )
             )
+            | (?<=[^\W_])_++(?=[^\W_])             # Intraword underscores
             | \k<open>\k<open>                   # Must be bold closer
             | (?!(?<=\S)\k<open>).            # Everything besides
                               # style closer
@@ -430,9 +431,10 @@ repository:
         )
     captures:
       '1': {name: punctuation.definition.italic.markdown}
-    end: (?<=\S)(\1)((?!\1)|(?=\1\1))
+    end: (?<=\S)(?!(?<=[^\W_])_++[^\W_])(\1)((?!\1)|(?=\1\1))
     name: markup.italic.markdown
     patterns:
+    - match: (?<=[^\W_])_++(?=[^\W_])
     - applyEndPatternLast: 1
       begin: (?=<[^>]*?>)
       end: (?<=>)

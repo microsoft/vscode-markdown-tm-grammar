@@ -4725,6 +4725,7 @@
           )
         )
       )
+      | (?&lt;=[^\W_])_++(?=[^\W_])             # Intraword underscores
       | \k&lt;open&gt;\k&lt;open&gt;                   # Must be bold closer
       | (?!(?&lt;=\S)\k&lt;open&gt;).            # Everything besides
                         # style closer
@@ -4741,11 +4742,15 @@
           </dict>
         </dict>
         <key>end</key>
-        <string>(?&lt;=\S)(\1)((?!\1)|(?=\1\1))</string>
+        <string>(?&lt;=\S)(?!(?&lt;=[^\W_])_++[^\W_])(\1)((?!\1)|(?=\1\1))</string>
         <key>name</key>
         <string>markup.italic.markdown</string>
         <key>patterns</key>
         <array>
+          <dict>
+            <key>match</key>
+            <string>(?&lt;=[^\W_])_++(?=[^\W_])</string>
+          </dict>
           <dict>
             <key>applyEndPatternLast</key>
             <integer>1</integer>
