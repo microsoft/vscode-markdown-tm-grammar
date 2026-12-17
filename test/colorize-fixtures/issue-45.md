@@ -21,3 +21,9 @@ _a____b_
 _italic with snake_case_ here_
 
 *a_b_c*
+
+Set _my_var to _true_.
+
+**_a_b** c_ end
+
+**_a_b_**

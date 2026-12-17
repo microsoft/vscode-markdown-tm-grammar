@@ -422,12 +422,17 @@ repository:
                 )
               )
             )
-            | (?<=[^\W_])_++(?=[^\W_])             # Intraword underscores
             | \k<open>\k<open>                   # Must be bold closer
             | (?!(?<=\S)\k<open>).            # Everything besides
                               # style closer
           )++
           (?<=\S)(?=_\b|\*)\k<open>                # Close
+          | (?<=_)                    # Or, for underscores only:
+          (
+            [^_*~`<\[\\]              # Plain text without other markup
+            | (?<=[^\W_])_++(?=[^\W_])      # Intraword underscores
+          )++
+          (?<=\S)_\b                  # Close
         )
     captures:
       '1': {name: punctuation.definition.italic.markdown}
