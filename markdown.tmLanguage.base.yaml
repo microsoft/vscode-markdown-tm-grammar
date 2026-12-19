@@ -422,7 +422,7 @@ repository:
                 )
               )
             )
-            | \k<open>\k<open>                   # Must be bold closer
+            | \k<open>\k<open>(?:(?<![^\W_]__)|(?!_*+[^\W_]))  # Must be bold closer, not intraword underscores
             | (?!(?<=\S)\k<open>).            # Everything besides
                               # style closer
           )++
