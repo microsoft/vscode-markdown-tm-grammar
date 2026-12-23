@@ -13,6 +13,7 @@ repository:
     - {include: '#lists'}
     - {include: '#fenced_code_block'}
     - {include: '#raw_block'}
+    - {include: '#footnote-def'}
     - {include: '#link-def'}
     - {include: '#html'}
     - {include: '#table'}
@@ -126,6 +127,18 @@ repository:
       patterns:
       - {include: text.html.derivative}
       while: ^(?!\s*$)
+  footnote-def:
+    match: (?:^|\G)[ ]{0,3}(\[)(\^[^\s\[\]]+)(\])(:)(.*)$
+    name: meta.link.reference.def.markdown
+    captures:
+      '1': {name: punctuation.definition.constant.markdown}
+      '2': {name: constant.other.reference.link.markdown}
+      '3': {name: punctuation.definition.constant.markdown}
+      '4': {name: punctuation.separator.key-value.markdown}
+      '5':
+        patterns:
+        - {include: '#inline'}
+        - {include: text.html.derivative}
   link-def:
     captures:
       '1': {name: punctuation.definition.constant.markdown}
