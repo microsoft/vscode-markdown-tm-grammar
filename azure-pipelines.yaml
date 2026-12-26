@@ -6,11 +6,11 @@ pr:
 strategy:
   matrix:
     linux:
-      imageName: 'ubuntu-20.04'
+      imageName: 'ubuntu-24.04'
     mac:
-      imageName: 'macOS-11'
+      imageName: 'macOS-15'
     windows:
-      imageName: 'windows-2022'
+      imageName: 'windows-2025'
 
 pool:
   vmImage: $(imageName)
@@ -19,7 +19,8 @@ steps:
 
 - task: UseNode@1
   inputs:
-    version: '22.x'
+    versionSource: 'fromFile'
+    versionFilePath: '.nvmrc'
   displayName: 'Install Node.js'
 
 - bash: |
@@ -29,7 +30,7 @@ steps:
   condition: and(succeeded(), eq(variables['Agent.OS'], 'Linux'))
 
 - bash: |
-    npm install
+    npm ci --ignore-scripts
     npm run build
   displayName: Build
   
