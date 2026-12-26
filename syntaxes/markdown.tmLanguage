@@ -4725,11 +4725,17 @@
           )
         )
       )
-      | \k&lt;open&gt;\k&lt;open&gt;                   # Must be bold closer
+      | \k&lt;open&gt;\k&lt;open&gt;(?:(?&lt;![^\W_]__)|(?!_*+[^\W_]))  # Must be bold closer, not intraword underscores
       | (?!(?&lt;=\S)\k&lt;open&gt;).            # Everything besides
                         # style closer
     )++
     (?&lt;=\S)(?=_\b|\*)\k&lt;open&gt;                # Close
+    | (?&lt;=_)                    # Or, for underscores only:
+    (
+      [^_*~`&lt;\[\\]              # Plain text without other markup
+      | (?&lt;=[^\W_])_++(?=[^\W_])      # Intraword underscores
+    )++
+    (?&lt;=\S)_\b                  # Close
   )
 </string>
         <key>captures</key>
@@ -4741,11 +4747,15 @@
           </dict>
         </dict>
         <key>end</key>
-        <string>(?&lt;=\S)(\1)((?!\1)|(?=\1\1))</string>
+        <string>(?&lt;=\S)(?!(?&lt;=[^\W_])_++[^\W_])(\1)((?!\1)|(?=\1\1))</string>
         <key>name</key>
         <string>markup.italic.markdown</string>
         <key>patterns</key>
         <array>
+          <dict>
+            <key>match</key>
+            <string>(?&lt;=[^\W_])_++(?=[^\W_])</string>
+          </dict>
           <dict>
             <key>applyEndPatternLast</key>
             <integer>1</integer>
