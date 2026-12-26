@@ -10,7 +10,7 @@ The main grammar is stored in `syntaxes/markdown.tmLanguage`. This file is gener
 
 ### Building
 
-Building requires Node.js 24.23.0 or later and npm 11.21.3. The `.nvmrc` file selects the minimum supported Node.js version for reproducible local setup and CI.
+Building requires Node.js 24.23.0 or later and npm 11.21.3 or later. The `.nvmrc` file selects the minimum supported Node.js version for reproducible local setup and CI.
 
 To install dependencies without running dependency lifecycle scripts and generate the main grammar:
 
