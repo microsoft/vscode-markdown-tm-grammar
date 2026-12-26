@@ -10,12 +10,16 @@ The main grammar is stored in `syntaxes/markdown.tmLanguage`. This file is gener
 
 ### Building
 
-To generate the main grammar:
+Building requires Node.js 24.23.0 and npm 11.21.3. The Node.js version is recorded in `.nvmrc`.
+
+To install dependencies without running dependency lifecycle scripts and generate the main grammar:
 
 ```console
-npm install
+npm ci --ignore-scripts
 npm run build
 ```
+
+Dependency lifecycle scripts are disabled by the repository's npm configuration. The explicit build and test scripts remain available.
 
 ### Testing
 
