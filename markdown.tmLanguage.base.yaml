@@ -1,6 +1,10 @@
 fileTypes: [md, mdown, markdown, markdn]
 keyEquivalent: ^~M
 name: Markdown
+# A newline in embedded Markdown must not signal a lazy paragraph to an outer list.
+injections:
+  'L:markup.list meta.embedded.block.markdown':
+    patterns: [{match: '\n'}]
 patterns:
 - {include: '#frontMatter'}
 - {include: '#separator'}
@@ -45,8 +49,8 @@ repository:
     while: (^|\G)\s*(>){{quotePadding}}
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
-    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*+(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$))
-    while: (^|\G)(?:[ ]{0,3}(>)[ \t]?)?+(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
+    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$|(?!\[\^[^\s\[\]]+\]:){{linkDefinition}})))
+    while: (^|\G)(?:[ ]{0,3}(>)[ \t]?)?+(?!(?:[ ]{0,3}>[ \t]?)*+(?:[ \t]*+$|[ ]{0,3}{{paragraphBreak}}))
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
@@ -62,18 +66,18 @@ repository:
   fenced_code_block:
     # Only dispatch language rules on fence lines. Each child stays active until
     # a matching run (same character, at least as long) exposes the closing fence.
-    begin: (?:^|\G)[ ]{0,3}(?=`{3,}+[^`]*$|~{3})
+    begin: (?:^|\G)[ ]{0,3}(?=(?>`{3,})[^`]*$|~{3})
     end: (?:^|\G)[ ]{0,3}(`{3,}|~{3,})[ \t]*$
     endCaptures:
       '1': {name: punctuation.definition.markdown}
     name: markup.fenced_code.block.markdown
     patterns:
     {{languageIncludes}}
-    - begin: \G((`|~)\2{2,})[ \t]*(.*)
+    - begin: \G(`{3,}|~{3,})[ \t]*(?=(.*))
       beginCaptures:
         '1': {name: punctuation.definition.markdown}
-        '3': {name: fenced_code.block.language}
-      while: (^|\G)(?![ ]{0,3}\1\2*[ \t]*$)
+        '2': {name: fenced_code.block.language}
+      while: {{fenceWhile}}
   empty-fence:
     begin: (^|\G)[ ]{0,3}((`|~)\3{2,})[ \t]*$
     end: (^|\G)[ ]{0,3}(\2\3*)[ \t]*$
@@ -98,25 +102,26 @@ repository:
     # An inline comment can outlive the line-scoped paragraph, but not a blank line.
     - begin: >-
         (?x)(?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})
-        ((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
+        ({{plainWords}})((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
           | {{htmlTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
           | \]\((?:[^()"'\\]++|\\.|"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|(?<paren>\((?:[^()\\]++|\\.|\g<paren>)*+\)))*+\)
           | \] | <(?!!--)
-        )++)(<!--(?!.*-->).*\n)
+        )*+)(<!--)(?!.*-->)
       beginCaptures:
-        '1': &commentParagraph
+        '1': {name: meta.paragraph.markdown}
+        '2': &commentParagraph
           name: meta.paragraph.markdown
           patterns:
           - {include: '#inline'}
           - {include: text.html.derivative}
-        '4': {name: comment.block.html}
+        '5': {name: comment.block.html}
       contentName: comment.block.html
-      end: (-->)(.*)|(?:^|\G)(?<!\n)(?=[ \t]*+(?:>|{{paragraphBreak}}))
+      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*+(?:>|{{paragraphBreak}}))
       endCaptures:
         '1': {name: comment.block.html}
         '2': *commentParagraph
       patterns:
-      # Like the opener, consume the newline to enable ^\G for lazy list continuations.
+      # Consume the newline to enable ^\G for lazy list continuations.
       - &paragraphContinuation
         begin: \n
         while: (?!)
@@ -180,26 +185,14 @@ repository:
       '15': {name: string.other.link.description.title.markdown}
       '16': {name: punctuation.definition.string.begin.markdown}
       '17': {name: punctuation.definition.string.end.markdown}
-    match: >
-      (?x)
-        (?:^|\G)[ ]{0,3}
-        (\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)    # Reference name
-        [ \t]*          # Optional whitespace
-        (?:(<)((?:\\[<>]|[^<>\n])*)(>)|(\S+?))      # The url
-        [ \t]*          # Optional whitespace
-        (?:
-            ((\().+?(\)))    # Match title in parens…
-          | ((").+?("))    # or in double quotes…
-          | ((').+?('))    # or in single quotes.
-        )?            # Title is optional
-        \s*            # Optional whitespace
-        $
+    match: (?:^|\G)[ ]{0,3}{{linkDefinition}}
     name: meta.link.reference.def.markdown
   lists:
     patterns:
     {{lists}}
   paragraph: &paragraph
-    begin: (^|\G)[ ]{0,3}(?=[^ \t\n])
+    # Skip plain leading words, leaving punctuation and inline markup to the tokenizer.
+    begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{plainWords}}
     name: meta.paragraph.markdown
     patterns:
     - {include: '#inline'}

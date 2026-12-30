@@ -69,6 +69,8 @@ const languages: Language[] = [
     { name: 'dart', language: 'dart', identifiers: ['dart'], source: 'source.dart' },
     { name: 'handlebars', language: 'handlebars', identifiers: ['handlebars', 'hbs'], source: 'text.html.handlebars' },
     { name: 'markdown', language: 'markdown', identifiers: ['markdown', 'md', 'juliamarkdown'], source: 'text.html.markdown' },
+    // Use the bundled math rules without letting the injection consume the fence's newline.
+    { name: 'math', identifiers: ['math'], source: 'text.html.markdown.math#math', additionalContentName: ['meta.embedded.math.markdown'] },
     { name: 'hlsl', identifiers: ['hlsl'], source: 'source.hlsl' },
     { name: 'properties', identifiers: ['properties'], source: 'source.ini' },
     { name: 'raku', identifiers: ['raku'], source: 'source.perl.6' },
@@ -94,7 +96,7 @@ const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name,
     '1': {name: 'punctuation.definition.markdown'}
     '3': {name: 'fenced_code.block.language.markdown'}
     '4': {name: 'fenced_code.block.language.attributes.markdown'}
-  while: (?:^|\\G)(?![ ]{0,3}\\1(?:(?<=\`)\`*|(?<=~)~*)[ \\t]*$)
+  while: {{fenceWhile}}
   contentName: ${['meta.embedded.block.' + language, ...additionalContentName].join(' ')}
   patterns:
 ${indent(1, scopes)}
@@ -125,14 +127,22 @@ const htmlAttribute = String.raw`[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=<>
 const htmlTag = String.raw`(?i:<(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++${htmlAttribute})*+[ \t]*+/?)>)`;
 // Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
 const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
-const tableDelimiter = String.raw`\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$`;
+// A single column needs at least one outer pipe to distinguish it from a setext underline.
+const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$`;
 const orderedMarker = '[0-9]{1,9}[.)]';
 const listMarker = `(?:[*+-]|${orderedMarker})`;
 const paragraphBreak = '(?:$|#{1,6}\\s|' + listMarker + '\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
-// After the quote's one padding column, a tab leaves 2, 1, 0 or 3 columns.
-// Leave the tab for the code rule if the following spaces complete the indent.
-const quotePadding = String.raw`(?:[ ]|\t(?!(?<=^>\t)[ ]{2}|(?<=^.>\t)[ ]{3}|(?<=^.{3}>\t)[ ]))?+`;
+// Count from the last tab stop, not the start of the enclosing quote. Leave the tab
+// for codeIndent when the padding plus indentation reaches five columns.
+const quoteTabs = [3, 2, 1, 4].map((width, offset) =>
+    String.raw`(?<=(?:^|\t)(?:[^\t]{4})*[^\t]{${offset}}>)[ ]{0,${width - 1}}\t(?![ ]{${5 - width}})`);
+const quotePadding = String.raw`(?:(?=[ ]{0,3}\t)(?:${quoteTabs.join('|')})|[ ])?+`;
+const linkDefinition = [
+    String.raw`(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)`,
+    String.raw`[ \t]*(?:(<)((?:\\[<>]|[^<>\n])*)(>)|(\S+?))`,
+    String.raw`[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$`,
+].join('');
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
@@ -198,6 +208,7 @@ const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, fencedCodeBlockIncludes()));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
+    text = text.replaceAll('{{fenceWhile}}', '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)');
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
     text = text.replaceAll('{{blockTags}}', blockTags);
@@ -209,6 +220,8 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
     text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{quotePadding}}', quotePadding);
+    text = text.replaceAll('{{linkDefinition}}', linkDefinition);
+    text = text.replaceAll('{{plainWords}}', String.raw`(?:[[:alnum:]]++(?:[ \t]++|$))*+`);
     text = text.replaceAll('{{intrawordStars}}', intrawordStars);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 

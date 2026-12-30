@@ -210,6 +210,41 @@ suite('Markdown scopes', () => {
         after: /^text\.html\.markdown meta\.paragraph/,
     });
 
+    check('one-column table delimiters require a pipe and end lazy quotes', [
+        '> | A |', '> | --- |', '> | quoted |', 'outside', '',
+        'B |', ':--- |', 'trailing |', '', '| C', '| ---:', '| leading', '',
+        '> text', '> -----', 'separate',
+    ], {
+        quoted: /markup\.quote.*markup\.table/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        trailing: /markup\.table/,
+        leading: /markup\.table/,
+        '-----': /^(?!.*markup\.table)/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('quoted link definitions do not start lazy paragraphs', [
+        '> [ref]: /url', 'outside', '', '> > [label]: <a b> "title"', 'separate', '',
+        '> [label]: not a destination', 'continued', '', '> [^note]: footnote', 'lazy',
+    ], {
+        '/url': /markup\.quote.*meta\.link\.reference\.def/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+        continued: /markup\.quote.*meta\.paragraph/,
+        lazy: /markup\.quote.*meta\.paragraph/,
+    });
+
+    check('four spaces cannot interrupt an open quote paragraph', [
+        '> foo', '>     - explicit', '    - lazy', '>     # heading', '    ***', '',
+        '> prose', '   - sibling',
+    ], {
+        '- explicit': /markup\.quote.*meta\.paragraph\.markdown$/,
+        '- lazy': /markup\.quote.*meta\.paragraph\.markdown$/,
+        '# heading': /markup\.quote.*meta\.paragraph\.markdown$/,
+        '***': /markup\.quote.*meta\.paragraph\.markdown$/,
+        sibling: /^text\.html\.markdown markup\.list/,
+    });
+
     check('only one to nine digits form an ordered list boundary', [
         '> first', '1234567890. continued', '123456789. sibling',
         '', 'A | B', '--- | ---', '1234567890) value | cell', '1) outside | text',
@@ -231,6 +266,26 @@ suite('Markdown scopes', () => {
         '**one**': /markup\.quote.*markup\.raw\.block/,
         two: /markup\.quote.*meta\.paragraph.*markup\.bold/,
         '**three**': /markup\.quote.*markup\.raw\.block/,
+    });
+
+    check('tab stops in nested quotes use the column of the innermost marker', [
+        '> > >\t  **literal**', 'outside', '', '> > >     **spaces**', '',
+        '> >\t  **prose**', '', '>\t>\t  **aftertab**',
+    ], {
+        '**literal**': /(markup\.quote\.markdown ){3}markup\.raw\.block/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        '**spaces**': /(markup\.quote\.markdown ){3}markup\.raw\.block/,
+        prose: /markup\.quote.*markup\.bold/,
+        '**aftertab**': /(markup\.quote\.markdown ){2}markup\.raw\.block/,
+    });
+
+    check('mixed indentation ends a quote only when it reaches the code column', [
+        '>    \t**literal**', 'outside', '', '>  \t**prose**', 'continued',
+    ], {
+        '**literal**': /markup\.quote.*markup\.raw\.block/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        prose: /markup\.quote.*markup\.bold/,
+        continued: /markup\.quote.*meta\.paragraph/,
     });
 
     check('standalone tags start HTML blocks only outside a quoted paragraph', [
@@ -518,6 +573,35 @@ suite('Markdown scopes', () => {
         nested: /markup\.list\.unnumbered.*meta\.embedded\.block\.markdown markup\.list\.numbered/,
         outside: /^text\.html\.markdown meta\.paragraph/,
         after: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('embedded lists do not extend the enclosing list fence', [
+        '- ~~~md', '  - item', 'outside', '', '- ```markdown', '  1. [x] done', 'separate', '',
+        '- ~~~md', '  - note <!-- start', 'unindented', '',
+        '~~~md', '- inner', 'continued', '~~~',
+    ], {
+        item: /meta\.embedded\.block\.markdown markup\.list\.unnumbered/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+        unindented: /^text\.html\.markdown meta\.paragraph/,
+        continued: /meta\.embedded\.block\.markdown markup\.list/,
+    });
+
+    check('math fences preserve math scopes and enclosing list boundaries', [
+        '```math', 'x^2', '```', 'after', '', '- ~~~math', '  \\alpha', 'outside',
+        '', '```mathematics', 'plain', '```',
+    ], {
+        x: /meta\.embedded\.math\.markdown/,
+        after: /^text\.html\.markdown meta\.paragraph/,
+        alpha: /meta\.embedded\.math\.markdown.*constant\.character\.math/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        plain: /markup\.fenced_code\.block\.markdown$/,
+    });
+
+    check('a backtick in the info string invalidates even a long opening fence', [
+        '`'.repeat(40) + 'text`', '**outside**',
+    ], {
+        outside: /^text\.html\.markdown meta\.paragraph\.markdown markup\.bold/,
     });
 
     check('only matching fences close the embedded grammar', [
