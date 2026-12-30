@@ -302,6 +302,7 @@ suite('Markdown scopes', () => {
     check('multiline inline tags retain boolean attributes and wrapped strings', [
         '<input', '  disabled', '/>', '**outside**', '',
         '<img', '  alt="value >', '  continued"', '  src="image.png"', '>', '# Next',
+        '', '<input title="first >', '  second"', '  readonly', '/>', '>quoted',
         '', '<img', '', '# Recovered',
     ], {
         disabled: /entity\.other\.attribute-name\.html/,
@@ -310,6 +311,9 @@ suite('Markdown scopes', () => {
         continued: /string\.quoted\.double\.html/,
         src: /entity\.other\.attribute-name\.html/,
         Next: /markup\.heading/,
+        second: /string\.quoted\.double\.html/,
+        readonly: /entity\.other\.attribute-name\.html/,
+        quoted: /markup\.quote.*meta\.paragraph/,
         Recovered: /markup\.heading/,
     });
 

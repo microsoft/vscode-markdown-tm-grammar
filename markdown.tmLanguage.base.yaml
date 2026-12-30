@@ -137,8 +137,8 @@ repository:
       - {include: text.html.derivative}
       while: (?:^|\G)(?!\s*$)
     # Let HTML track quoted values and the closing tag, but not beyond the paragraph.
-    - begin: (?:^|\G)[ ]{0,3}(?=<[a-zA-Z][\w-]*(?:[ \t][^<>]*)?$)
-      while: (?:^|\G)(?![ \t]*+(?:>[ \t]+\S|{{paragraphBreak}}))
+    - begin: (?:^|\G)[ ]{0,3}(?=<[a-zA-Z][\w-]*(?:[ \t](?:[^<>"']++|"[^"]*+"?|'[^']*+'?)*+)?$)
+      while: (?:^|\G)(?![ \t]*+(?:>(?![ \t]*$)|{{paragraphBreak}}))
       name: meta.paragraph.markdown
       patterns:
       - {include: '#inline'}
