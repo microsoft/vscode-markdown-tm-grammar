@@ -649,7 +649,7 @@
       <key>fenced_code_block_dosbatch</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bat|batch)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bat|batch|dosbatch)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1669,7 +1669,7 @@
       <key>fenced_code_block_ts</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(typescript|ts)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(typescript|ts|cts|mts)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>

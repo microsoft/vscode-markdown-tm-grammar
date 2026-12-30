@@ -227,6 +227,17 @@ suite('Markdown scopes', () => {
         Heading: /meta\.embedded\.block\.markdown markup\.heading/,
     });
 
+    check('TypeScript and Batchfile fence aliases select the bundled grammars', [
+        '```cts', 'const value: number = 1;', '```',
+        '```mts', 'let label: string = "text";', '```',
+        '```dosbatch', 'echo hello', '```', '# Outside',
+    ], {
+        number: /meta\.embedded\.block\.typescript .*support\.type\.primitive\.ts/,
+        string: /meta\.embedded\.block\.typescript .*support\.type\.primitive\.ts/,
+        echo: /meta\.embedded\.block\.dosbatch .*keyword\.command\.batchfile/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+    });
+
     check('only matching fences close the embedded grammar', [
         '````md', '```js', '42', '```', '**nested**', '`````', '# Outside',
         '', '> ```unknown', '> js', '> plain', '> ```', '', '- ~~~ts', '  ```', '  99', '  ~~~',
