@@ -124,6 +124,7 @@ const blockTags = 'address|article|aside|base|basefont|blockquote|body|caption|c
 const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:pre|script|style|textarea)(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
 const tableDelimiter = String.raw`\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$`;
 const paragraphBreak = '(?:$|#{1,6}\\s|[-+*]\\s|\\d+[.)]\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
+const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
 
@@ -139,28 +140,62 @@ const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}
       patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
     '4': {name: punctuation.definition.heading.markdown}`).join('\n');
 
-// A TextMate while rule can reuse captured spaces, but not the length of a
-// captured marker. CommonMark allows one to nine digits in an ordered marker.
-const lists = Array.from({ length: 10 }, (_, digits) => `- begin: (?:^|\\G)([ ]{0,3})(${digits ? `[0-9]{${digits}}[.)]` : '[*+-]'})(?:[ ]([ ]{1,3})(?=\\S)|[ \\t]|$)
+// Group markers by content column: a while rule cannot calculate the width of
+// a captured marker or expand tabs. Each tab advances to the next four-column stop.
+const lists: string[] = [];
+for (const ordered of [false, true]) {
+    const marker = ordered ? '[0-9]{1,9}[.)]' : '[*+-]';
+    const starts = new Map<number, string[]>();
+    for (let digits = Number(ordered); digits <= (ordered ? 9 : 0); digits++) {
+        for (let indent = 0; indent <= 3; indent++) {
+            const column = indent + digits + 1;
+            const prefix = `[ ]{${indent}}` + (ordered ? `[0-9]{${digits}}[.)]` : marker);
+            const tab = 4 - column % 4;
+            // Empty markers and padding over four columns use a single column.
+            const fallback = `(?!(?:[ ]{1,4}|[ ]{0,${tab - 1}}\\t[ ]{0,${4 - tab}})\\S)(?:[ \\t]|$)`;
+            for (let padding = 1; padding <= 4; padding++) {
+                const width = column + padding;
+                const spaces = `[ ]{${padding}}`;
+                const gap = padding >= tab ? `(?:${spaces}|[ ]{0,${tab - 1}}\\t[ ]{${padding - tab}})` : spaces;
+                const patterns = starts.get(width) ?? [];
+                patterns.push(prefix + (padding === 1 ? `(?:${gap}(?=\\S)|${fallback})` : gap + '(?=\\S)'));
+                starts.set(width, patterns);
+            }
+        }
+    }
+    for (const [width, patterns] of starts) {
+        const stops = Math.floor(width / 4);
+        const rest = width % 4;
+        const indent = (stops ? `${codeIndent}{${stops}}` : '')
+            + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
+        // A tab that crosses the content column already supplies part of a code indent.
+        const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
+        lists.push(`- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
   beginCaptures:
-    '2': {name: punctuation.definition.list.begin.markdown}
-  name: markup.list.${digits ? 'numbered' : 'unnumbered'}.markdown
-  while: (?:^|\\G)(?:[ \\t]*$|\\1[ ]{${digits + 2}}\\3|\\t)
+    '1': {name: punctuation.definition.list.begin.markdown}
+  name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
+  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G[ \\t]*+(?!>|{{paragraphBreak}})
   patterns:
   - {include: '#task'}
-  - {include: '#block'}
-  - {include: '#list_paragraph'}`).join('\n');
+  - begin: ${code}
+    while: ${code}
+    name: markup.raw.block.markdown
+  - {include: '#nested-block'}
+  - {include: '#list_paragraph'}`);
+    }
+}
 
 const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, fencedCodeBlockIncludes()));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
-    text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists));
+    text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
     text = text.replaceAll('{{blockTags}}', blockTags);
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
     text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
+    text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 
     const grammar = yaml.load(text);

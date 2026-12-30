@@ -108,6 +108,56 @@ suite('Markdown scopes', () => {
         Outside: /^text\.html\.markdown markup\.heading/,
     });
 
+    check('list padding and mixed indentation use four-column tab stops', [
+        '-\titem', '', '      **tabbed**', '', '        code',
+        '-   item', '', '      **spaced**', '', '        equivalent',
+        '1. item', '  \t**continued**', '', ' \t**second**',
+        '10.\titem', '', '  \t**third**', '',
+        '123.\titem', '', '   \t    **fourth**', '', '    outside',
+        '', '- item', '', '  \t**mixed**', '', '\t  tabcode',
+        '1. item', '', '  \t   orderedcode',
+        '-  \t  openingcode', '123.\twide', '', '  \toutercode',
+    ], {
+        tabbed: /markup\.list\.unnumbered.*markup\.bold/,
+        code: /markup\.list\.unnumbered.*markup\.raw\.block/,
+        spaced: /markup\.list\.unnumbered.*markup\.bold/,
+        equivalent: /markup\.list\.unnumbered.*markup\.raw\.block/,
+        continued: /markup\.list\.numbered.*markup\.bold/,
+        second: /markup\.list\.numbered.*markup\.bold/,
+        third: /markup\.list\.numbered.*markup\.bold/,
+        fourth: /markup\.list\.numbered.*markup\.bold/,
+        outside: /^text\.html\.markdown markup\.raw\.block/,
+        mixed: /markup\.list\.unnumbered.*markup\.bold/,
+        tabcode: /markup\.list\.unnumbered.*markup\.raw\.block/,
+        orderedcode: /markup\.list\.numbered.*markup\.raw\.block/,
+        openingcode: /markup\.list\.unnumbered.*markup\.raw\.block/,
+        outercode: /^text\.html\.markdown markup\.raw\.block/,
+    });
+
+    check('only paragraph continuations can omit list indentation', [
+        '1. item', '  continued', 'unindented', '   - **child**', '', '  outside', '',
+        '2. item', '  # Heading', '', '- first', 'lazy *text*', '', 'after', '',
+        '3. # Title', '  prose', '', '4. ```js', '   42', '   ```', '  end', '',
+        '5. item', '  - sibling', '  another', '6. item', '', '   paragraph', '  wrapped',
+        '', '123. wide', '    **deep**', '- - -',
+    ], {
+        continued: /markup\.list\.numbered.*meta\.paragraph/,
+        unindented: /markup\.list\.numbered.*meta\.paragraph/,
+        child: /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.bold/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        Heading: /^text\.html\.markdown markup\.heading/,
+        text: /markup\.list\.unnumbered.*markup\.italic/,
+        after: /^text\.html\.markdown meta\.paragraph/,
+        prose: /^text\.html\.markdown meta\.paragraph/,
+        42: /markup\.list\.numbered.*meta\.embedded\.block\.javascript/,
+        end: /^text\.html\.markdown meta\.paragraph/,
+        sibling: /^text\.html\.markdown markup\.list\.unnumbered/,
+        another: /^text\.html\.markdown markup\.list\.unnumbered/,
+        wrapped: /markup\.list\.numbered.*meta\.paragraph/,
+        deep: /markup\.list\.numbered.*markup\.bold/,
+        '- - -': /^text\.html\.markdown meta\.separator/,
+    });
+
     check('code requires four spaces beyond the empty list marker', [
         '*', '      code', '1.', '       ordered', '-', '     prose', '10.', '        tenth',
         '-   ~~~js', '    1', '      ~~~', '    **after**',

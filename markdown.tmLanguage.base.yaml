@@ -3,15 +3,32 @@ keyEquivalent: ^~M
 name: Markdown
 patterns:
 - {include: '#frontMatter'}
-- {include: '#block'}
+- {include: '#separator'}
+# Dispatch column-specific list rules only at a marker. Inside containers the
+# parent already supplies the start anchor, so use the nested rules directly.
+- begin: ^(?=[ ]{0,3}(?:[*+-]|[0-9]{1,9}[.)])(?:[ \t]|$))
+  end: (?=)
+  applyEndPatternLast: 1
+  patterns:
+  - {include: '#separator'}
+  - {include: '#lists'}
+- {include: '#other-block'}
+- {include: '#paragraph'}
 repository:
   block:
     patterns:
+    - {include: '#nested-block'}
+    - {include: '#paragraph'}
+  nested-block:
+    patterns:
     - {include: '#separator'}
+    - {include: '#lists'}
+    - {include: '#other-block'}
+  other-block:
+    patterns:
     - {include: '#heading'}
     - {include: '#quoted-paragraph'}
     - {include: '#blockquote'}
-    - {include: '#lists'}
     - {include: '#empty-fence'}
     - {include: '#fenced_code_block'}
     - {include: '#raw_block'}
@@ -19,7 +36,6 @@ repository:
     - {include: '#link-def'}
     - {include: '#html'}
     - {include: '#table'}
-    - {include: '#paragraph'}
   blockquote:
     begin: (^|\G)[ ]{0,3}(>) ?
     captures:
@@ -173,15 +189,6 @@ repository:
         \s*            # Optional whitespace
         $
     name: meta.link.reference.def.markdown
-  list_paragraph:
-    begin: (^|\G)(?=\S)(?![*+->]\s|[0-9]+\.\s)
-    name: meta.paragraph.markdown
-    patterns:
-    - {include: '#inline'}
-    - {include: text.html.derivative}
-    - {include: '#heading-setext'}
-    while: (^|\G)(?!\s*$|#|[ ]{0,3}([-*_>][ ]{2,}){3,}[ \t]*$\n?|[ ]{0,3}[*+->]|[
-      ]{0,3}[0-9]+\.)
   lists:
     patterns:
     {{lists}}
@@ -193,11 +200,22 @@ repository:
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
     while: (^|\G)((?=\s*[-=]{3,}\s*$)|[ ]{4,}(?=[^ \t\n]))
-  task:
+  list_paragraph: &listParagraph
     <<: *paragraph
+    patterns:
+    - {include: '#inline'}
+    - {include: text.html.derivative}
+    - {include: '#heading-setext'}
+    # Consuming the newline enables ^\G on the next line only for paragraph text.
+    - begin: \n
+      while: (?!)
+  task:
+    <<: *listParagraph
     begin: \G\[[ xX]\](?=\s)
-  raw_block: {begin: '(^|\G)([ ]{4}|\t)', name: markup.raw.block.markdown, while: '(^|\G)([
-      ]{4}|\t)'}
+  raw_block:
+    begin: (?:^|\G){{codeIndent}}
+    name: markup.raw.block.markdown
+    while: (?:^|\G){{codeIndent}}
   separator: {match: '(^|\G)[ ]{0,3}([\*\-\_])([ ]{0,2}\2){2,}[ \t]*$\n?', name: meta.separator.markdown}
   frontMatter:
     begin: \A(?=(-{3,}))
