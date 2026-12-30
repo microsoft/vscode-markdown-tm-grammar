@@ -8,7 +8,7 @@ VS Code markdown extension's TextMate grammar.
 
 The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
 
-- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` is treated as a footnote rather than a link definition.
+- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` starts a footnote rather than a link definition. Four-space or tab-indented continuations can span multiple paragraphs.
 - For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
 - Lazy blockquote continuation, multiline inline comments, and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
 - Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes such as `{ .python #id }`, and R Markdown chunks such as `{r, echo=FALSE}`. These select highlighting only; the grammar does not evaluate attributes or execute chunks.

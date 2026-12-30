@@ -50,6 +50,16 @@ suite('Markdown scopes', () => {
         'normal label': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
 
+    check('unmatched backtick runs stay literal in link labels', [
+        '[label ``foo ] bar ` end](url)', '[ref ``foo ] bar ` end][target]',
+        '[option`]', '', '[option`]: /dest',
+    ], {
+        'bar ` end](url)': /meta\.paragraph\.markdown$/,
+        'bar ` end][target]': /meta\.paragraph\.markdown$/,
+        'option`': /meta\.link\.reference\.markdown string\.other\.link\.title/,
+        '/dest': /meta\.link\.reference\.def.*markup\.underline\.link/,
+    });
+
     check('shortcut labels need text, but not a known definition', [
         '[two words] and [a\\] b]', '[with\ttab]', '[ ]', '- [x] done', '      with `code`', '      third **line**',
         '1. [ ] open', '       **ordered**', '-   [X] checked',
@@ -72,7 +82,8 @@ suite('Markdown scopes', () => {
     });
 
     check('footnotes take precedence over link definitions and retain inline Markdown', [
-        '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**', '', '    code',
+        '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**',
+        '', '    another **paragraph**', '   ', '\t*tabbed*', '', 'outside', '', '    code',
         '', '[^5]: **bold** and `inline`', '[^6]:',
     ], {
         '^1': /constant\.other\.reference/,
@@ -80,6 +91,9 @@ suite('Markdown scopes', () => {
         single: /meta\.link\.reference\.def\.markdown$/,
         text: /meta\.link\.reference\.def.*markup\.bold/,
         line: /meta\.link\.reference\.def.*markup\.bold/,
+        paragraph: /meta\.link\.reference\.def.*markup\.bold/,
+        tabbed: /meta\.link\.reference\.def.*markup\.italic/,
+        outside: /meta\.paragraph\.markdown$/,
         code: /markup\.raw\.block/,
         inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
         '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
@@ -120,6 +134,18 @@ suite('Markdown scopes', () => {
         'after setext': /^text\.html\.markdown meta\.paragraph/,
     });
 
+    check('only quoted paragraphs accept lazy continuations, not tables', [
+        '> paragraph', '<https://example.org> continued', '',
+        '> | A | B |', '> | - | - |', '> | x | y |', 'outside', '',
+        '> C | D', '> --- | ---', '> z | w', 'after',
+    ], {
+        'https://example.org': /markup\.quote.*meta\.link\.inet/,
+        x: /markup\.quote.*markup\.table/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        z: /markup\.quote.*markup\.table/,
+        after: /^text\.html\.markdown meta\.paragraph/,
+    });
+
     check('punctuation, escaped runs and intraword underscores', [
         'this*is.*a**simple.**case', '**foo.**bar **good** end', 'a*«word»*b',
         '\\*\\*\\**italics****', '_word_with_underscores_ after', '_a__b_', 'no_emphasis_here',
@@ -150,6 +176,21 @@ suite('Markdown scopes', () => {
         italic: /markup\.italic\.markdown$/,
         outside: /meta\.paragraph\.markdown$/,
         triple: /markup\.bold.*markup\.italic/,
+    });
+
+    check('literal star runs and shared emphasis closers', [
+        '**one **** two**', '*three ** four*', '*five** after', '*six**',
+        '*outer **inner***tail', '*foo**bar', '*before**adjacent**',
+    ], {
+        'one **** two': /markup\.bold\.markdown$/,
+        'three ** four': /markup\.italic\.markdown$/,
+        five: /markup\.italic\.markdown$/,
+        '* after': /meta\.paragraph\.markdown$/,
+        six: /markup\.italic\.markdown$/,
+        inner: /markup\.italic.*markup\.bold/,
+        tail: /meta\.paragraph\.markdown$/,
+        '*foo**bar': /meta\.paragraph\.markdown$/,
+        adjacent: /meta\.paragraph\.markdown markup\.bold/,
     });
 
     check('inline HTML, block HTML and multiline comments', [
@@ -190,9 +231,43 @@ suite('Markdown scopes', () => {
         Outside: /^text\.html\.markdown markup\.heading/,
     });
 
+    check('inline comments skip links, code and escapes and retain container formatting', [
+        '[open](url "a) <!-- delimiter")', 'ordinary **prose**',
+        '[more](a(b) "also <!-- literal")', 'Text `code` <!-- start', 'continued -->',
+        'escaped \\* <!-- note', 'second -->', '', '- See **docs** <!-- TODO', '  list -->',
+        '', '> Check *quote* <!-- TODO', '> quoted -->',
+    ], {
+        'a) <!-- delimiter': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        prose: /markup\.bold/,
+        'also <!-- literal': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        code: /markup\.inline\.raw/,
+        'continued -->': /comment\.block\.html/,
+        'second -->': /comment\.block\.html/,
+        docs: /markup\.list.*meta\.paragraph.*markup\.bold/,
+        'list -->': /markup\.list.*comment\.block\.html/,
+        quote: /markup\.quote.*meta\.paragraph.*markup\.italic/,
+        'quoted -->': /markup\.quote.*comment\.block\.html/,
+    });
+
+    check('multiline inline tags retain boolean attributes and wrapped strings', [
+        '<input', '  disabled', '/>', '**outside**', '',
+        '<img', '  alt="value >', '  continued"', '  src="image.png"', '>', '# Next',
+        '', '<img', '', '# Recovered',
+    ], {
+        disabled: /entity\.other\.attribute-name\.html/,
+        '/>': /punctuation\.definition\.tag\.end\.html/,
+        outside: /markup\.bold/,
+        continued: /string\.quoted\.double\.html/,
+        src: /entity\.other\.attribute-name\.html/,
+        Next: /markup\.heading/,
+        Recovered: /markup\.heading/,
+    });
+
     check('table cells without outer pipes start at the delimiter and end at a block', [
         'A | B', ':-- | --:', '*left* | **right**', 'escaped \\| pipe | `code`',
-        'one | _two_', '# Heading | not a row', '', 'ordinary | text',
+        'one | _two_', '<https://example.com> | value', '<span>first</span> | *cell*',
+        'last | **tail**', '# Heading | not a row', '', 'ordinary | text',
+        '', 'A | B', '--- | ---', '<div>block | not a row</div>', '**literal**',
     ], {
         'A | B': /meta\.paragraph\.markdown$/,
         ':--': /punctuation\.separator\.table/,
@@ -202,8 +277,12 @@ suite('Markdown scopes', () => {
         'escaped \\| pipe': /markup\.table\.markdown$/,
         code: /markup\.table.*markup\.inline\.raw/,
         two: /markup\.table.*markup\.italic/,
+        'https://example.com': /markup\.table.*meta\.link\.inet/,
+        cell: /markup\.table.*markup\.italic/,
+        tail: /markup\.table.*markup\.bold/,
         'Heading | not a row': /markup\.heading/,
         'ordinary | text': /meta\.paragraph\.markdown$/,
+        '**literal**': /^text\.html\.markdown$/,
     });
 
     check('R Markdown, MkDocs and Codebraid fence info strings', [

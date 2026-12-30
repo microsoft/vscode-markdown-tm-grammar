@@ -119,6 +119,14 @@ const fencedCodeBlockIncludes = (): string =>
         .map(language => fencedCodeBlockInclude(language.name))
         .join('\n');
 
+const blockTags = 'address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul';
+// Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
+const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:pre|script|style|textarea)(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
+const tableDelimiter = String.raw`\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$`;
+const paragraphBreak = '(?:$|#{1,6}\\s|[-+*]\\s|\\d+[.)]\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
+// Consume an unmatched run in full so a shorter suffix cannot start a code span.
+const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
+
 // Skip inline tokenization for plain titles. Only try a trailing whitespace
 // run after a non-space, even for very long gaps between words.
 const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}(#{${i + 1}})(?=[ \\t]|$)[ \\t]*+(?:([[:alnum:]]++(?:[ \\t]++[[:alnum:]]++)*+)|((?:.*?\\S)??))(?:(?:[ \\t]++|(?<=[ \\t]))(#+))?[ \\t]*+$
@@ -149,8 +157,11 @@ const buildGrammar = (): void => {
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists));
-    // Brackets inside code spans do not participate in link text balancing.
-    text = text.replaceAll('{{codeSpan}}', '(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>');
+    text = text.replaceAll('{{blockTags}}', blockTags);
+    text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
+    text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
+    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
+    text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 
     const grammar = yaml.load(text);
     const out = plist.build(grammar as plist.PlistObject);
