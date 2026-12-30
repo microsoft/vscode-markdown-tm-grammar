@@ -308,7 +308,7 @@
 		}
 	},
 	{
-		"c": "    ",
+		"c": "   ",
 		"t": "text.html.markdown markup.list.numbered.markdown",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
@@ -322,7 +322,7 @@
 		}
 	},
 	{
-		"c": "   ",
+		"c": "    ",
 		"t": "text.html.markdown markup.list.numbered.markdown markup.fenced_code.block.markdown meta.embedded.block.python",
 		"r": {
 			"dark_plus": "meta.embedded: #D4D4D4",

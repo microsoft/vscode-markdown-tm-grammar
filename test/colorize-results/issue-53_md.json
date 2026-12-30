@@ -1,7 +1,7 @@
 [
 	{
 		"c": "<",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.begin.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.begin.html",
 		"r": {
 			"dark_plus": "punctuation.definition.tag: #808080",
 			"light_plus": "punctuation.definition.tag: #800000",
@@ -15,7 +15,7 @@
 	},
 	{
 		"c": "StackLayout",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative entity.name.tag.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative entity.name.tag.html",
 		"r": {
 			"dark_plus": "entity.name.tag: #569CD6",
 			"light_plus": "entity.name.tag: #800000",
@@ -29,7 +29,7 @@
 	},
 	{
 		"c": " ",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
 			"light_plus": "default: #000000",
@@ -43,7 +43,7 @@
 	},
 	{
 		"c": "orientation",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html entity.other.attribute-name.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html entity.other.attribute-name.html",
 		"r": {
 			"dark_plus": "entity.other.attribute-name: #9CDCFE",
 			"light_plus": "entity.other.attribute-name: #E50000",
@@ -57,7 +57,7 @@
 	},
 	{
 		"c": "=",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html punctuation.separator.key-value.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html punctuation.separator.key-value.html",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
 			"light_plus": "default: #000000",
@@ -71,7 +71,7 @@
 	},
 	{
 		"c": "\"",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html punctuation.definition.string.begin.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html punctuation.definition.string.begin.html",
 		"r": {
 			"dark_plus": "string: #CE9178",
 			"light_plus": "string.quoted.double.html: #0000FF",
@@ -85,7 +85,7 @@
 	},
 	{
 		"c": "vertical",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html",
 		"r": {
 			"dark_plus": "string: #CE9178",
 			"light_plus": "string.quoted.double.html: #0000FF",
@@ -99,7 +99,7 @@
 	},
 	{
 		"c": "\"",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html punctuation.definition.string.end.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative meta.attribute.unrecognized.orientation.html string.quoted.double.html punctuation.definition.string.end.html",
 		"r": {
 			"dark_plus": "string: #CE9178",
 			"light_plus": "string.quoted.double.html: #0000FF",
@@ -113,7 +113,7 @@
 	},
 	{
 		"c": ">",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.end.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.end.html",
 		"r": {
 			"dark_plus": "punctuation.definition.tag: #808080",
 			"light_plus": "punctuation.definition.tag: #800000",
@@ -127,7 +127,7 @@
 	},
 	{
 		"c": "PascalCase",
-		"t": "text.html.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
 			"light_plus": "default: #000000",
@@ -141,7 +141,7 @@
 	},
 	{
 		"c": "</",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.begin.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.begin.html",
 		"r": {
 			"dark_plus": "punctuation.definition.tag: #808080",
 			"light_plus": "punctuation.definition.tag: #800000",
@@ -155,7 +155,7 @@
 	},
 	{
 		"c": "StackLayout",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative entity.name.tag.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative entity.name.tag.html",
 		"r": {
 			"dark_plus": "entity.name.tag: #569CD6",
 			"light_plus": "entity.name.tag: #800000",
@@ -169,7 +169,7 @@
 	},
 	{
 		"c": ">",
-		"t": "text.html.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.end.html",
+		"t": "text.html.markdown meta.paragraph.markdown meta.tag.other.unrecognized.html.derivative punctuation.definition.tag.end.html",
 		"r": {
 			"dark_plus": "punctuation.definition.tag: #808080",
 			"light_plus": "punctuation.definition.tag: #800000",

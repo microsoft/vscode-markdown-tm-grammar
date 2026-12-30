@@ -308,22 +308,22 @@
 		}
 	},
 	{
-		"c": "**",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown",
+		"c": "*",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown",
 		"r": {
-			"dark_plus": "markup.bold: #569CD6",
-			"light_plus": "markup.bold: #000080",
-			"dark_vs": "markup.bold: #569CD6",
-			"light_vs": "markup.bold: #000080",
+			"dark_plus": "default: #D4D4D4",
+			"light_plus": "default: #000000",
+			"dark_vs": "default: #D4D4D4",
+			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
-			"dark_modern": "markup.bold: #569CD6",
-			"hc_light": "markup.bold: #000080",
-			"light_modern": "markup.bold: #000080"
+			"dark_modern": "default: #CCCCCC",
+			"hc_light": "default: #292929",
+			"light_modern": "default: #3B3B3B"
 		}
 	},
 	{
-		"c": "*",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown punctuation.definition.italic.markdown",
+		"c": "**",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown punctuation.definition.bold.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -337,7 +337,7 @@
 	},
 	{
 		"c": "[",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown punctuation.definition.link.title.begin.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown punctuation.definition.link.title.begin.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -351,7 +351,7 @@
 	},
 	{
 		"c": "a link",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown string.other.link.title.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown string.other.link.title.markdown",
 		"r": {
 			"dark_plus": "string: #CE9178",
 			"light_plus": "string: #A31515",
@@ -365,7 +365,7 @@
 	},
 	{
 		"c": "]",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown punctuation.definition.link.title.end.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown punctuation.definition.link.title.end.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -379,7 +379,7 @@
 	},
 	{
 		"c": "(",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -393,7 +393,7 @@
 	},
 	{
 		"c": "http://example.com",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown markup.underline.link.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown markup.underline.link.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -407,21 +407,7 @@
 	},
 	{
 		"c": ")",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown",
-		"r": {
-			"dark_plus": "markup.bold: #569CD6",
-			"light_plus": "markup.bold: #000080",
-			"dark_vs": "markup.bold: #569CD6",
-			"light_vs": "markup.bold: #000080",
-			"hc_black": "default: #FFFFFF",
-			"dark_modern": "markup.bold: #569CD6",
-			"hc_light": "markup.bold: #000080",
-			"light_modern": "markup.bold: #000080"
-		}
-	},
-	{
-		"c": "*",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown markup.italic.markdown punctuation.definition.italic.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown meta.link.inline.markdown punctuation.definition.metadata.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -435,7 +421,7 @@
 	},
 	{
 		"c": "**",
-		"t": "text.html.markdown meta.paragraph.markdown markup.bold.markdown punctuation.definition.bold.markdown",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown markup.bold.markdown punctuation.definition.bold.markdown",
 		"r": {
 			"dark_plus": "markup.bold: #569CD6",
 			"light_plus": "markup.bold: #000080",
@@ -445,6 +431,20 @@
 			"dark_modern": "markup.bold: #569CD6",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
+		}
+	},
+	{
+		"c": "*",
+		"t": "text.html.markdown meta.paragraph.markdown markup.italic.markdown punctuation.definition.italic.markdown",
+		"r": {
+			"dark_plus": "default: #D4D4D4",
+			"light_plus": "default: #000000",
+			"dark_vs": "default: #D4D4D4",
+			"light_vs": "default: #000000",
+			"hc_black": "default: #FFFFFF",
+			"dark_modern": "default: #CCCCCC",
+			"hc_light": "default: #292929",
+			"light_modern": "default: #3B3B3B"
 		}
 	}
 ]

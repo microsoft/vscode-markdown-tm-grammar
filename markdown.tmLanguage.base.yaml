@@ -9,10 +9,13 @@ repository:
     patterns:
     - {include: '#separator'}
     - {include: '#heading'}
+    - {include: '#quoted-paragraph'}
     - {include: '#blockquote'}
     - {include: '#lists'}
+    - {include: '#empty-fence'}
     - {include: '#fenced_code_block'}
     - {include: '#raw_block'}
+    - {include: '#footnote-def'}
     - {include: '#link-def'}
     - {include: '#html'}
     - {include: '#table'}
@@ -25,74 +28,40 @@ repository:
     patterns:
     - {include: '#block'}
     while: (^|\G)\s*(>) ?
+  # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
+  quoted-paragraph:
+    begin: (^|\G)[ ]{0,3}(>)[ \t]?+(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*(?:$|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|<|(?:[-*_][ \t]*){3,}$|[=-]+[ \t]*$))
+    while: (^|\G)(?>[ ]{0,3}(>)[ \t]?|)(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*(?:$|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|<|(?:[-*_][ \t]*){3,}$|[=-]+[ \t]*$))
+    captures:
+      '2': {name: punctuation.definition.quote.begin.markdown}
+    name: markup.quote.markdown
+    patterns:
+    - {include: '#block'}
 {{languageDefinitions}}
   fenced_code_block:
+    # Only dispatch language rules on fence lines. Each child stays active until
+    # a matching run (same character, at least as long) exposes the closing fence.
+    begin: (?:^|\G)[ ]{0,3}(?=`{3,}+[^`]*$|~{3})
+    end: (?:^|\G)[ ]{0,3}(`{3,}|~{3,})[ \t]*$
+    endCaptures:
+      '1': {name: punctuation.definition.markdown}
+    name: markup.fenced_code.block.markdown
     patterns:
     {{languageIncludes}}
-    - {include: '#fenced_code_block_unknown'}
-  fenced_code_block_unknown:
-    begin: (^|\G)(\s*)(`{3,}|~{3,})\s*(?=([^`]*)?$)
-    beginCaptures:
-      '3': {name: punctuation.definition.markdown}
-      '4': {name: fenced_code.block.language}
-    end: (^|\G)(\2|\s{0,3})(\3)\s*$
-    endCaptures:
-      '3': {name: punctuation.definition.markdown}
+    - begin: \G((`|~)\2{2,})[ \t]*([\s\S]*)
+      beginCaptures:
+        '1': {name: punctuation.definition.markdown}
+        '3': {name: fenced_code.block.language}
+      while: (^|\G)(?![ ]{0,3}\1\2*[ \t]*$)
+  empty-fence:
+    begin: (^|\G)[ ]{0,3}((`|~)\3{2,})[ \t]*$
+    end: (^|\G)[ ]{0,3}(\2\3*)[ \t]*$
+    captures:
+      '2': {name: punctuation.definition.markdown}
     name: markup.fenced_code.block.markdown
   heading:
-    match: (?:^|\G)[ ]{0,3}(#{1,6}\s+(.*?)(\s+#{1,6})?\s*)$
-    captures:
-      '1':
-        patterns:
-        - match: (#{6})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.6.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-        - match: (#{5})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.5.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-        - match: (#{4})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.4.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-        - match: (#{3})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.3.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-        - match: (#{2})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.2.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-        - match: (#{1})\s+(.*?)(?:\s+(#+))?\s*$
-          name: 'heading.1.markdown'
-          captures:
-            '1': {name: punctuation.definition.heading.markdown}
-            '2':
-              name: entity.name.section.markdown
-              patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
-            '3': {name: punctuation.definition.heading.markdown}
-    name: markup.heading.markdown
+    patterns:
+    {{headings}}
   heading-setext:
     patterns:
     - {match: '^(={3,})(?=[ \t]*$\n?)', name: markup.heading.setext.1.markdown}
@@ -105,6 +74,20 @@ repository:
         '2': {name: punctuation.definition.comment.html}
       end: (-->)
       name: comment.block.html
+    # An inline comment can outlive the line-scoped paragraph, but not a blank line.
+    - begin: (?:^|\G)(?=[^<]*+<!--)((?:[^`\\<\]]++|\]\([^)]*+\)|\](?!\())++)(<!--)(?!.*-->)
+      beginCaptures:
+        '1': {patterns: [{include: '#paragraph'}]}
+        '2': {name: comment.block.html}
+      contentName: comment.block.html
+      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*(?:$|#{1,6}\s|>|[-+*]\s|\d+[.)]\s|`{3}|~{3}|<|[-*_]{3}))
+      endCaptures:
+        '1': {name: comment.block.html}
+        '2':
+          name: meta.paragraph.markdown
+          patterns:
+          - {include: '#inline'}
+          - {include: text.html.derivative}
     - begin: (?i)(^|\G)\s*(?=<(script|style|pre)(\s|$|>)(?!.*?</(script|style|pre)>))
       end: (?i)(.*)((</)(script|style|pre)(>))
       endCaptures:
@@ -118,14 +101,40 @@ repository:
         patterns:
         - {include: text.html.derivative}
         while: (?i)^(?!.*</(script|style|pre)>)
-    - begin: (?i)(^|\G)\s*(?=</?[a-zA-Z]+[^\s/&gt;]*(\s|$|/?>))
+    # A block tag may be followed by text. Other tags must stand alone (CommonMark 4.6).
+    - begin: >-
+        (?ix)(^|\G)[ ]{0,3}(?=</?
+          (?:
+            (?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s|/?>|$)
+          | [a-z][a-z0-9-]*(?:[ \t]+[a-z_:][\w.:-]*(?:[ \t]*=[ \t]*(?:[^ \t"'=<>`]+|"[^"]*"|'[^']*'))?)*[ \t]*/?>[ \t]*$
+          ))
       patterns:
+      # Retokenize complete SVG tags without carrying the HTML grammar's \G attribute state to the next line.
+      - match: (?i)(<svg(?=[ \t>])(?:[^>"']++|"[^"]*"|'[^']*')*>)[ \t]*$
+        captures:
+          '1': {patterns: [{include: 'text.html.basic#svg'}]}
       - {include: text.html.derivative}
-      while: ^(?!\s*$)
-    - begin: (^|\G)\s*(?=(<[a-zA-Z0-9\-](/?>|\s.*?>)|</[a-zA-Z0-9\-]>)\s*$)
+      while: (?:^|\G)(?!\s*$)
+    # Keep the HTML tokenizer alive for attributes on later lines, without
+    # treating the lines after a completed inline tag as part of an HTML block.
+    - begin: (?:^|\G)[ ]{0,3}(?=<[a-zA-Z][\w-]*(?:[ \t][^<>]*)?$)
+      while: (?:^|\G)(?=[ \t]*(?:/?>|[a-zA-Z_:][\w.:-]*[ \t]*=))
+      name: meta.paragraph.markdown
       patterns:
+      - {include: '#inline'}
       - {include: text.html.derivative}
-      while: ^(?!\s*$)
+  footnote-def:
+    begin: (?:^|\G)[ ]{0,3}(\[)(\^[^\s\[\]]+)(\])(:)
+    while: (?:^|\G)(?:[ ]{4}|\t)(?=.*\S)
+    name: meta.link.reference.def.markdown
+    beginCaptures:
+      '1': {name: punctuation.definition.constant.markdown}
+      '2': {name: constant.other.reference.link.markdown}
+      '3': {name: punctuation.definition.constant.markdown}
+      '4': {name: punctuation.separator.key-value.markdown}
+    patterns:
+    - {include: '#inline'}
+    - {include: text.html.derivative}
   link-def:
     captures:
       '1': {name: punctuation.definition.constant.markdown}
@@ -147,8 +156,8 @@ repository:
       '17': {name: punctuation.definition.string.end.markdown}
     match: >
       (?x)
-        \s*            # Leading whitespace
-        (\[)([^]]+?)(\])(:)    # Reference name
+        (?:^|\G)[ ]{0,3}
+        (\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)    # Reference name
         [ \t]*          # Optional whitespace
         (?:(<)((?:\\[<>]|[^<>\n])*)(>)|(\S+?))      # The url
         [ \t]*          # Optional whitespace
@@ -171,24 +180,8 @@ repository:
       ]{0,3}[0-9]+\.)
   lists:
     patterns:
-    - begin: (^|\G)([ ]{0,3})([*+-])([ \t])
-      beginCaptures:
-        '3': {name: punctuation.definition.list.begin.markdown}
-      comment: Currently does not support un-indented second lines.
-      name: markup.list.unnumbered.markdown
-      patterns:
-      - {include: '#block'}
-      - {include: '#list_paragraph'}
-      while: ((^|\G)([ ]{2,4}|\t))|(^[ \t]*$)
-    - begin: (^|\G)([ ]{0,3})([0-9]+[\.\)])([ \t])
-      beginCaptures:
-        '3': {name: punctuation.definition.list.begin.markdown}
-      name: markup.list.numbered.markdown
-      patterns:
-      - {include: '#block'}
-      - {include: '#list_paragraph'}
-      while: ((^|\G)([ ]{2,4}|\t))|(^[ \t]*$)
-  paragraph:
+    {{lists}}
+  paragraph: &paragraph
     begin: (^|\G)[ ]{0,3}(?=[^ \t\n])
     name: meta.paragraph.markdown
     patterns:
@@ -196,6 +189,9 @@ repository:
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
     while: (^|\G)((?=\s*[-=]{3,}\s*$)|[ ]{4,}(?=[^ \t\n]))
+  task:
+    <<: *paragraph
+    begin: \G\[[ xX]\](?=\s)
   raw_block: {begin: '(^|\G)([ ]{4}|\t)', name: markup.raw.block.markdown, while: '(^|\G)([
       ]{4}|\t)'}
   separator: {match: '(^|\G)[ ]{0,3}([\*\-\_])([ ]{0,2}\2){2,}[ \t]*$\n?', name: meta.separator.markdown}
@@ -216,17 +212,18 @@ repository:
       - {include: source.yaml}
   table:
     name: markup.table.markdown
-    begin: (^|\G)(\|)(?=[^|].+\|\s*$)
+    # A header without outer pipes cannot be identified before its delimiter row.
+    begin: (^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?=\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$))
     beginCaptures:
       '2': {name: punctuation.definition.table.markdown}
-    while: (^|\G)(?=\|)
+    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|<)(?=[^|]*\|)
     patterns:
     - match: \|
       name: punctuation.definition.table.markdown
-    - match: (?<=\|)\s*(:?-+:?)\s*(?=\|)
+    - match: (?:^|\G|(?<=\|))[ \t]*(:?-+:?)[ \t]*(?=\||$)
       captures:
         '1': {name: punctuation.separator.table.markdown}
-    - match: (?<=\|)\s*(?=\S)((\\\||[^|])+)(?<=\S)\s*(?=\|)
+    - match: (?:^|\G|(?<=\|))[ \t]*+(?=\S)((?:\\.|[^\\|\n]|\\$)+?)(?<=\S)[ \t]*+(?=\||$)
       captures:
         '1':
           patterns:
@@ -235,8 +232,10 @@ repository:
     patterns:
     - {include: '#ampersand'}
     - {include: '#bracket'}
-    - {include: '#bold'}
+    - {include: '#simple-italic'}
+    - {include: '#simple-bold'}
     - {include: '#italic'}
+    - {include: '#bold'}
     - {include: '#raw'}
     - {include: '#strikethrough'}
     - {include: '#escape'}
@@ -252,13 +251,28 @@ repository:
     comment: "Markdown will convert this for us. We match it so that the HTML grammar will not mark it up as invalid."
     match: '&(?!([a-zA-Z0-9]+|#[0-9]+|#x[0-9a-fA-F]+);)'
     name: meta.other.valid-ampersand.markdown
+  # No recursive tokenization or dynamic end pattern is needed for plain words.
+  simple-italic:
+    match: (?<!\w)(_)(?:[^\W_]++(?:_++[^\W_]++)*+)(_)(?!\w)
+    name: markup.italic.markdown
+    captures:
+      '1': {name: punctuation.definition.italic.markdown}
+      '2': {name: punctuation.definition.italic.markdown}
+  simple-bold:
+    match: (\*\*)[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\*\*)
+    name: markup.bold.markdown
+    captures:
+      '1': {name: punctuation.definition.bold.markdown}
+      '2': {name: punctuation.definition.bold.markdown}
   bold:
     begin: >
       (?x)
-      (?<open>(\*\*(?=\w)|(?<!\w)\*\*|(?<!\w)\b__))(?=\S)
+      (?<open>(\*\*(?=\*{0,2}[^\s\p{P}\p{S}])|(?<!\w)\*\*|(?<!\w)\b__))(?=\S)
       (?=
         (
-          <[^>]*+>              # HTML tags
+          (?<=\*\*)\*\*(?=[^*\s])[^*]++(?<=\S)\*\*(?=\*\*)  # Nested strong emphasis
+          | [^_*<`\\\[]++
+          | <[^>]*+>              # HTML tags
           | (?<raw>`+)([^`]|(?!(?<!`)\k<raw>(?!`))`)*+\k<raw>
                             # Raw
           | \\[\\`*_{}\[\]()#.!+\->]?+      # Escapes
@@ -289,14 +303,16 @@ repository:
               )
             )
           )
-          | (?!(?<=\S)\k<open>).            # Everything besides
-                            # style closer
+          | (?<=\s)\*\*(?=[^*\s])[^*]++(?<=\S)\*\*   # Nested strong
+          | (?<=[^\W_])_++(?=[^\W_])
+          | (?<=\s)\k<open>(?=\s)
+          | (?!\k<open>).
         )++
-        (?<=\S)(?=__\b|\*\*)\k<open>                # Close
+        (?<=\S)(?=__\b|___|\*\*)(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])\k<open>
       )
     captures:
       '1': {name: punctuation.definition.bold.markdown}
-    end: (?<=\S)(\1)
+    end: (?<=\S)(?!(?<=\*\*)\G\*\*)(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])(?!(?<=\w)_++[^\W_])(\1)
     name: markup.bold.markdown
     patterns:
     - applyEndPatternLast: 1
@@ -388,10 +404,11 @@ repository:
   italic:
     begin: >
       (?x)
-      (?<open>(\*(?=\w)|(?<!\w)\*|(?<!\w)\b_))(?=\S)                # Open
+      (?!__|\*\*(?!\*[^*]))(?<!\w\*)(?<open>(?<!\w)[_*]|(?<![^\W_]__)(?<=__)_|\*(?=[^\s\p{P}\p{S}]))(?=\S)
         (?=
           (
-            <[^>]*+>              # HTML tags
+            [^_*<`\\\[]++
+            | <[^>]*+>              # HTML tags
             | (?<raw>`+)([^`]|(?!(?<!`)\k<raw>(?!`))`)*+\k<raw>
                               # Raw
             | \\[\\`*_{}\[\]()#.!+\->]?+      # Escapes
@@ -422,15 +439,18 @@ repository:
                 )
               )
             )
-            | \k<open>\k<open>                   # Must be bold closer
-            | (?!(?<=\S)\k<open>).            # Everything besides
-                              # style closer
+            | (?<=[^\W_])_++(?=[^\W_])       # Intraword underscores
+            | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
+            | __(?=[^_\s])[^_]++(?<=\S)__
+            | (?<=\s)\k<open>(?=\s)
+            | (?!\k<open>)(?:_|\*++)
+            | [<`\\\[]
           )++
-          (?<=\S)(?=_\b|\*)\k<open>                # Close
+          (?<=\S)(?=_\b|__|\*(?!\*(?!\*)))(?!(?<=[\p{P}\p{S}])\*++[^\s\p{P}\p{S}])\k<open>
         )
     captures:
       '1': {name: punctuation.definition.italic.markdown}
-    end: (?<=\S)(\1)((?!\1)|(?=\1\1))
+    end: (?<=\S)(?!(?<=[\p{P}\p{S}])\*++[^\s\p{P}\p{S}])(?!(?<=\w)_++[^\W_])(\1)(?!(?<=\*)\*(?!\*))
     name: markup.italic.markdown
     patterns:
     - applyEndPatternLast: 1
@@ -442,6 +462,7 @@ repository:
     - {include: '#ampersand'}
     - {include: '#bracket'}
     - {include: '#raw'}
+    - {include: '#simple-bold'}
     - {include: '#bold'}
     - {include: '#image-inline'}
     - {include: '#link-inline'}
@@ -501,7 +522,7 @@ repository:
       '21': {name: punctuation.definition.metadata.markdown}
     match: >
       (?x)
-        (\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])
+        (\[)(?<square>(?:[^\[\]\\`]|\\.|\[\g<square>\]|{{codeSpan}}|`)*+)(\])
                       # Match the link text.
         (\()            # Opening paren for url
           # The url
@@ -535,7 +556,7 @@ repository:
       '5': {name: punctuation.definition.constant.begin.markdown}
       '6': {name: constant.other.reference.link.markdown}
       '7': {name: punctuation.definition.constant.end.markdown}
-    match: (?<![\]\\])(\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])(\[)([^\]]*+)(\])
+    match: (?<![\]\\])(\[)(?<square>(?:[^\[\]\\`]|\\.|\[\g<square>\]|{{codeSpan}}|`)*+)(\])(\[)([^\]]*+)(\])
     name: meta.link.reference.markdown
   link-ref-literal:
     captures:
@@ -550,8 +571,16 @@ repository:
     captures:
       '1': {name: punctuation.definition.link.title.begin.markdown}
       '2': {name: string.other.link.title.markdown}
-      '3': {name: punctuation.definition.link.title.end.markdown}
-    match: (?<![\]\\])(\[)((?:[^\s\[\]\\]|\\[\[\]])+?)((?<!\\)\])
+      '3':
+        name: string.other.link.title.markdown
+        patterns:
+        - {include: '#inline'}
+        - {include: text.html.derivative}
+      '5': {name: punctuation.definition.link.title.end.markdown}
+    # Avoid recursive tokenization for labels with no inline markup.
+    match: >-
+      (?x)(?<![\]\\])(\[)(?![ \t]*\])
+      (?:((?>(?:[^\[\]\\*_<`~]|\\.){1,999}))(?=\])|((?>(?:[^\[\]\\`]|\\.|{{codeSpan}}){1,999})))(\])
     name: meta.link.reference.markdown
   raw:
     captures:

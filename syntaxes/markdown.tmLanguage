@@ -40,6 +40,10 @@
           </dict>
           <dict>
             <key>include</key>
+            <string>#quoted-paragraph</string>
+          </dict>
+          <dict>
+            <key>include</key>
             <string>#blockquote</string>
           </dict>
           <dict>
@@ -48,11 +52,19 @@
           </dict>
           <dict>
             <key>include</key>
+            <string>#empty-fence</string>
+          </dict>
+          <dict>
+            <key>include</key>
             <string>#fenced_code_block</string>
           </dict>
           <dict>
             <key>include</key>
             <string>#raw_block</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#footnote-def</string>
           </dict>
           <dict>
             <key>include</key>
@@ -96,3245 +108,2260 @@
         <key>while</key>
         <string>(^|\G)\s*(&gt;) ?</string>
       </dict>
+      <key>quoted-paragraph</key>
+      <dict>
+        <key>begin</key>
+        <string>(^|\G)[ ]{0,3}(&gt;)[ \t]?+(?![ ]{4}|\t|(?:[ ]{0,3}&gt;[ \t]?)*+[ \t]*(?:$|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|&lt;|(?:[-*_][ \t]*){3,}$|[=-]+[ \t]*$))</string>
+        <key>while</key>
+        <string>(^|\G)(?&gt;[ ]{0,3}(&gt;)[ \t]?|)(?!(?:[ ]{0,3}&gt;[ \t]?)*+[ \t]*(?:$|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|&lt;|(?:[-*_][ \t]*){3,}$|[=-]+[ \t]*$))</string>
+        <key>captures</key>
+        <dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.quote.begin.markdown</string>
+          </dict>
+        </dict>
+        <key>name</key>
+        <string>markup.quote.markdown</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>#block</string>
+          </dict>
+        </array>
+      </dict>
       <key>fenced_code_block_css</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(css|css.erb)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(css|css.erb)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.css</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.css</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.css</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.css</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_basic</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(html|htm|shtml|xhtml|inc|tmpl|tpl)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(html|htm|shtml|xhtml|inc|tmpl|tpl)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.html</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.html</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.html.basic</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.html.basic</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_ini</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(ini|conf)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(ini|conf)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.ini</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.ini</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.ini</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.ini</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_java</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(java|bsh)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(java|bsh)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.java</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.java</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.java</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.java</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_lua</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(lua)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(lua)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.lua</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.lua</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.lua</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.lua</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_makefile</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(Makefile|makefile|GNUmakefile|OCamlMakefile)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(Makefile|makefile|GNUmakefile|OCamlMakefile)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.makefile</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.makefile</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.makefile</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.makefile</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_perl</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(perl|pl|pm|pod|t|PL|psgi|vcl)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(perl|pl|pm|pod|t|PL|psgi|vcl)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.perl</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.perl</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.perl</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.perl</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_r</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(R|r|s|S|Rprofile|\{\.r.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*(?:\.|(?=r\b)))|\.?)(r|s|Rprofile)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.r</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.r</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.r</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.r</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_ruby</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.ruby</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.ruby</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.ruby</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.ruby</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_php</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(php|php3|php4|php5|phpt|phtml|aw|ctp)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(php|php3|php4|php5|phpt|phtml|aw|ctp)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.php</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.php</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.html.basic</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>source.php</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.html.basic</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>source.php</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_sql</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(sql|ddl|dml)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(sql|ddl|dml)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.sql</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.sql</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.sql</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.sql</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_vs_net</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(vb)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(vb)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.vs_net</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.vs_net</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.asp.vb.net</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.asp.vb.net</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_xml</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.xml</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.xml</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.xml</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.xml</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_xsl</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(xsl|xslt)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(xsl|xslt)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.xsl</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.xsl</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.xml.xsl</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.xml.xsl</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_yaml</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(yaml|yml)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(yaml|yml)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.yaml</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.yaml</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.yaml</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.yaml</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_dosbatch</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(bat|batch)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bat|batch)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.dosbatch</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.dosbatch</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.batchfile</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.batchfile</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_clojure</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(clj|cljs|clojure)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(clj|cljs|clojure)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.clojure</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.clojure</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.clojure</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.clojure</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_coffee</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(coffee|Cakefile|coffee.erb)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(coffee|Cakefile|coffee.erb)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.coffee</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.coffee</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.coffee</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.coffee</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_c</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(c|h)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(c|h)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.c</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.c</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.c</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.c</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_cpp</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(cpp|c\+\+|cxx)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(cpp|c\+\+|cxx)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.cpp source.cpp</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.cpp source.cpp</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.cpp</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.cpp</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_diff</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(patch|diff|rej)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(patch|diff|rej)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.diff</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.diff</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.diff</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.diff</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_dockerfile</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(dockerfile|Dockerfile)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(dockerfile|Dockerfile)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.dockerfile</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.dockerfile</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.dockerfile</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.dockerfile</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_git_commit</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(COMMIT_EDITMSG|MERGE_MSG)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(COMMIT_EDITMSG|MERGE_MSG)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.git_commit</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.git_commit</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.git-commit</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.git-commit</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_git_rebase</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(git-rebase-todo)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(git-rebase-todo)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.git_rebase</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.git_rebase</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.git-rebase</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.git-rebase</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_go</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(go|golang)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(go|golang)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.go</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.go</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.go</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.go</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_groovy</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(groovy|gvy)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(groovy|gvy)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.groovy</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.groovy</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.groovy</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.groovy</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_pug</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(jade|pug)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jade|pug)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.pug</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.pug</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.pug</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.pug</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_ignore</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(gitignore|ignore)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(gitignore|ignore)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.ignore</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.ignore</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.ignore</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.ignore</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_js</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(js|jsx|javascript|es6|mjs|cjs|dataviewjs|\{\.js.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(js|jsx|javascript|es6|mjs|cjs|dataviewjs)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.javascript</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.javascript</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.js</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.js</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_js_regexp</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(regexp)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(regexp)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.js_regexp</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.js_regexp</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.js.regexp</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.js.regexp</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_json</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.json</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.json</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.json</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.json</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_jsonc</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(jsonc)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jsonc)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.jsonc</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.jsonc</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.json.comments</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.json.comments</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_jsonl</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(jsonl|jsonlines)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jsonl|jsonlines)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.jsonl</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.jsonl</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.json.lines</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.json.lines</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_less</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(less)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(less)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.less</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.less</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.css.less</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.css.less</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_objc</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(objectivec|objective-c|mm|objc|obj-c|m|h)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(objectivec|objective-c|mm|objc|obj-c|m|h)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.objc</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.objc</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.objc</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.objc</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_swift</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(swift)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(swift)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.swift</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.swift</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.swift</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.swift</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_scss</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(scss)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(scss)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.scss</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.scss</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.css.scss</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.css.scss</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_perl6</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(perl6|p6|pl6|pm6|nqp)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(perl6|p6|pl6|pm6|nqp)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.perl6</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.perl6</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.perl.6</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.perl.6</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_powershell</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(powershell|ps1|psm1|psd1|pwsh)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(powershell|ps1|psm1|psd1|pwsh)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.powershell</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.powershell</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.powershell</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.powershell</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_python</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi|\{\.python.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.python</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.python</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.python</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.python</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_julia</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(julia|\{\.julia.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(julia)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.julia</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.julia</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.julia</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.julia</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_regexp_python</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(re)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(re)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.regexp_python</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.regexp_python</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.regexp.python</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.regexp.python</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_rust</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(rust|rs|\{\.rust.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(rust|rs)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.rust</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.rust</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.rust</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.rust</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_scala</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(scala|sbt)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(scala|sbt)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.scala</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.scala</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.scala</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.scala</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_shell</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init|\{\.bash.+?\})((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.shellscript</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.shellscript</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.shell</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.shell</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_ts</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(typescript|ts)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(typescript|ts)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.typescript</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.typescript</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.ts</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.ts</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_tsx</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(tsx)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(tsx)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.typescriptreact</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.typescriptreact</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.tsx</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.tsx</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_csharp</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(cs|csharp|c#)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(cs|csharp|c#)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.csharp</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.csharp</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.cs</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.cs</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_fsharp</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(fs|fsharp|f#)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(fs|fsharp|f#)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.fsharp</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.fsharp</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.fsharp</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.fsharp</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_dart</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(dart)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(dart)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.dart</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.dart</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.dart</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.dart</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_handlebars</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(handlebars|hbs)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(handlebars|hbs)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.handlebars</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.handlebars</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.html.handlebars</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.html.handlebars</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_markdown</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(markdown|md)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(markdown|md|juliamarkdown)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.markdown</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>text.html.markdown</string>
+          </dict>
+        </array>
+      </dict>
+      <key>fenced_code_block_hlsl</key>
+      <dict>
+        <key>begin</key>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(hlsl)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
+          <key>3</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.markdown</string>
+          </dict>
+          <key>4</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.attributes.markdown</string>
+          </dict>
         </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.hlsl</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.markdown</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.html.markdown</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.hlsl</string>
+          </dict>
+        </array>
+      </dict>
+      <key>fenced_code_block_properties</key>
+      <dict>
+        <key>begin</key>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(properties)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.markdown</string>
+          </dict>
+          <key>3</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.markdown</string>
+          </dict>
+          <key>4</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.attributes.markdown</string>
+          </dict>
+        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.properties</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>source.ini</string>
+          </dict>
+        </array>
+      </dict>
+      <key>fenced_code_block_raku</key>
+      <dict>
+        <key>begin</key>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(raku)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.markdown</string>
+          </dict>
+          <key>3</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.markdown</string>
+          </dict>
+          <key>4</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.attributes.markdown</string>
+          </dict>
+        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.raku</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>source.perl.6</string>
+          </dict>
+        </array>
+      </dict>
+      <key>fenced_code_block_shaderlab</key>
+      <dict>
+        <key>begin</key>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(shaderlab)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.markdown</string>
+          </dict>
+          <key>3</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.markdown</string>
+          </dict>
+          <key>4</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.attributes.markdown</string>
+          </dict>
+        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.shaderlab</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>source.shaderlab</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_log</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(log)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(log)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.log</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.log</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.log</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.log</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_erlang</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(erlang)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(erlang)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.erlang</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.erlang</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.erlang</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.erlang</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_elixir</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(elixir)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(elixir)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.elixir</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.elixir</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.elixir</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.elixir</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_latex</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(latex|tex)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(latex|tex)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.latex</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.latex</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.tex.latex</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.tex.latex</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_bibtex</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(bibtex)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bibtex)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.bibtex</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.bibtex</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>text.bibtex</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>text.bibtex</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_twig</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(twig)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(twig)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.twig</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.twig</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.twig</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.twig</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_yang</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(yang)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(yang)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.yang</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.yang</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.yang</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.yang</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_abap</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(abap)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(abap)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.abap</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.abap</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.abap</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.abap</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block_restructuredtext</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?i:(restructuredtext|rst)((\s+|:|,|\{|\?)[^`]*)?$)</string>
-        <key>name</key>
-        <string>markup.fenced_code.block.markdown</string>
-        <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(restructuredtext|rst)([ \t:,{?][\s\S]*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
-          <key>3</key>
+          <key>1</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>5</key>
+          <key>4</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
           </dict>
         </dict>
-        <key>endCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-        </dict>
+        <key>while</key>
+        <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+        <key>contentName</key>
+        <string>meta.embedded.block.restructuredtext</string>
         <key>patterns</key>
         <array>
           <dict>
-            <key>begin</key>
-            <string>(^|\G)(\s*)(.*)</string>
-            <key>while</key>
-            <string>(^|\G)(?!\s*([`~]{3,})\s*$)</string>
-            <key>contentName</key>
-            <string>meta.embedded.block.restructuredtext</string>
-            <key>patterns</key>
-            <array>
-              <dict>
-                <key>include</key>
-                <string>source.rst</string>
-              </dict>
-            </array>
+            <key>include</key>
+            <string>source.rst</string>
           </dict>
         </array>
       </dict>
       <key>fenced_code_block</key>
       <dict>
+        <key>begin</key>
+        <string>(?:^|\G)[ ]{0,3}(?=`{3,}+[^`]*$|~{3})</string>
+        <key>end</key>
+        <string>(?:^|\G)[ ]{0,3}(`{3,}|~{3,})[ \t]*$</string>
+        <key>endCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.markdown</string>
+          </dict>
+        </dict>
+        <key>name</key>
+        <string>markup.fenced_code.block.markdown</string>
         <key>patterns</key>
         <array>
           <dict>
@@ -3547,6 +2574,22 @@
           </dict>
           <dict>
             <key>include</key>
+            <string>#fenced_code_block_hlsl</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#fenced_code_block_properties</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#fenced_code_block_raku</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#fenced_code_block_shaderlab</string>
+          </dict>
+          <dict>
+            <key>include</key>
             <string>#fenced_code_block_log</string>
           </dict>
           <dict>
@@ -3582,33 +2625,35 @@
             <string>#fenced_code_block_restructuredtext</string>
           </dict>
           <dict>
-            <key>include</key>
-            <string>#fenced_code_block_unknown</string>
+            <key>begin</key>
+            <string>\G((`|~)\2{2,})[ \t]*([\s\S]*)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>fenced_code.block.language</string>
+              </dict>
+            </dict>
+            <key>while</key>
+            <string>(^|\G)(?![ ]{0,3}\1\2*[ \t]*$)</string>
           </dict>
         </array>
       </dict>
-      <key>fenced_code_block_unknown</key>
+      <key>empty-fence</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)(\s*)(`{3,}|~{3,})\s*(?=([^`]*)?$)</string>
-        <key>beginCaptures</key>
-        <dict>
-          <key>3</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.markdown</string>
-          </dict>
-          <key>4</key>
-          <dict>
-            <key>name</key>
-            <string>fenced_code.block.language</string>
-          </dict>
-        </dict>
+        <string>(^|\G)[ ]{0,3}((`|~)\3{2,})[ \t]*$</string>
         <key>end</key>
-        <string>(^|\G)(\2|\s{0,3})(\3)\s*$</string>
-        <key>endCaptures</key>
+        <string>(^|\G)[ ]{0,3}(\2\3*)[ \t]*$</string>
+        <key>captures</key>
         <dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.markdown</string>
@@ -3619,229 +2664,249 @@
       </dict>
       <key>heading</key>
       <dict>
-        <key>match</key>
-        <string>(?:^|\G)[ ]{0,3}(#{1,6}\s+(.*?)(\s+#{1,6})?\s*)$</string>
-        <key>captures</key>
-        <dict>
-          <key>1</key>
+        <key>patterns</key>
+        <array>
           <dict>
-            <key>patterns</key>
-            <array>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{1})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.1.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
               <dict>
-                <key>match</key>
-                <string>(#{6})\s+(.*?)(?:\s+(#+))?\s*$</string>
                 <key>name</key>
-                <string>heading.6.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                  <key>2</key>
-                  <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
-                  </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
+                <string>punctuation.definition.heading.markdown</string>
               </dict>
+              <key>2</key>
               <dict>
-                <key>match</key>
-                <string>(#{5})\s+(.*?)(?:\s+(#+))?\s*$</string>
                 <key>name</key>
-                <string>heading.5.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                  <key>2</key>
-                  <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
-                  </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
+                <string>entity.name.section.markdown</string>
               </dict>
+              <key>3</key>
               <dict>
-                <key>match</key>
-                <string>(#{4})\s+(.*?)(?:\s+(#+))?\s*$</string>
                 <key>name</key>
-                <string>heading.4.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
                   <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
+                    <key>include</key>
+                    <string>#inline</string>
                   </dict>
-                  <key>2</key>
                   <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
                   </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
+                </array>
               </dict>
+              <key>4</key>
               <dict>
-                <key>match</key>
-                <string>(#{3})\s+(.*?)(?:\s+(#+))?\s*$</string>
                 <key>name</key>
-                <string>heading.3.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                  <key>2</key>
-                  <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
-                  </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
+                <string>punctuation.definition.heading.markdown</string>
               </dict>
-              <dict>
-                <key>match</key>
-                <string>(#{2})\s+(.*?)(?:\s+(#+))?\s*$</string>
-                <key>name</key>
-                <string>heading.2.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                  <key>2</key>
-                  <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
-                  </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
-              </dict>
-              <dict>
-                <key>match</key>
-                <string>(#{1})\s+(.*?)(?:\s+(#+))?\s*$</string>
-                <key>name</key>
-                <string>heading.1.markdown</string>
-                <key>captures</key>
-                <dict>
-                  <key>1</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                  <key>2</key>
-                  <dict>
-                    <key>name</key>
-                    <string>entity.name.section.markdown</string>
-                    <key>patterns</key>
-                    <array>
-                      <dict>
-                        <key>include</key>
-                        <string>#inline</string>
-                      </dict>
-                      <dict>
-                        <key>include</key>
-                        <string>text.html.derivative</string>
-                      </dict>
-                    </array>
-                  </dict>
-                  <key>3</key>
-                  <dict>
-                    <key>name</key>
-                    <string>punctuation.definition.heading.markdown</string>
-                  </dict>
-                </dict>
-              </dict>
-            </array>
+            </dict>
           </dict>
-        </dict>
-        <key>name</key>
-        <string>markup.heading.markdown</string>
+          <dict>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{2})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.2.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{3})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.3.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{4})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.4.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{5})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.5.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+            </dict>
+          </dict>
+          <dict>
+            <key>match</key>
+            <string>(?:^|\G)[ ]{0,3}(#{6})(?=[ \t]|$)[ \t]*+(?:([[:alnum:]]++(?:[ \t]++[[:alnum:]]++)*+)|((?:.*?\S)??))(?:(?:[ \t]++|(?&lt;=[ \t]))(#+))?[ \t]*+$</string>
+            <key>name</key>
+            <string>markup.heading.markdown heading.6.markdown</string>
+            <key>captures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+              </dict>
+              <key>3</key>
+              <dict>
+                <key>name</key>
+                <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>4</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.heading.markdown</string>
+              </dict>
+            </dict>
+          </dict>
+        </array>
       </dict>
       <key>heading-setext</key>
       <dict>
@@ -3885,6 +2950,56 @@
             <string>(--&gt;)</string>
             <key>name</key>
             <string>comment.block.html</string>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[^&lt;]*+&lt;!--)((?:[^`\\&lt;\]]++|\]\([^)]*+\)|\](?!\())++)(&lt;!--)(?!.*--&gt;)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#paragraph</string>
+                  </dict>
+                </array>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>comment.block.html</string>
+              </dict>
+            </dict>
+            <key>contentName</key>
+            <string>comment.block.html</string>
+            <key>end</key>
+            <string>(--&gt;)(.*)|(?:^|\G)(?&lt;!&lt;!--)(?=[ \t]*(?:$|#{1,6}\s|&gt;|[-+*]\s|\d+[.)]\s|`{3}|~{3}|&lt;|[-*_]{3}))</string>
+            <key>endCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>comment.block.html</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>meta.paragraph.markdown</string>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
+            </dict>
           </dict>
           <dict>
             <key>begin</key>
@@ -3943,29 +3058,99 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?i)(^|\G)\s*(?=&lt;/?[a-zA-Z]+[^\s/&amp;gt;]*(\s|$|/?&gt;))</string>
+            <string>(?ix)(^|\G)[ ]{0,3}(?=&lt;/?
+  (?:
+    (?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s|/?&gt;|$)
+  | [a-z][a-z0-9-]*(?:[ \t]+[a-z_:][\w.:-]*(?:[ \t]*=[ \t]*(?:[^ \t"'=&lt;&gt;`]+|"[^"]*"|'[^']*'))?)*[ \t]*/?&gt;[ \t]*$
+  ))</string>
             <key>patterns</key>
             <array>
+              <dict>
+                <key>match</key>
+                <string>(?i)(&lt;svg(?=[ \t&gt;])(?:[^&gt;"']++|"[^"]*"|'[^']*')*&gt;)[ \t]*$</string>
+                <key>captures</key>
+                <dict>
+                  <key>1</key>
+                  <dict>
+                    <key>patterns</key>
+                    <array>
+                      <dict>
+                        <key>include</key>
+                        <string>text.html.basic#svg</string>
+                      </dict>
+                    </array>
+                  </dict>
+                </dict>
+              </dict>
               <dict>
                 <key>include</key>
                 <string>text.html.derivative</string>
               </dict>
             </array>
             <key>while</key>
-            <string>^(?!\s*$)</string>
+            <string>(?:^|\G)(?!\s*$)</string>
           </dict>
           <dict>
             <key>begin</key>
-            <string>(^|\G)\s*(?=(&lt;[a-zA-Z0-9\-](/?&gt;|\s.*?&gt;)|&lt;/[a-zA-Z0-9\-]&gt;)\s*$)</string>
+            <string>(?:^|\G)[ ]{0,3}(?=&lt;[a-zA-Z][\w-]*(?:[ \t][^&lt;&gt;]*)?$)</string>
+            <key>while</key>
+            <string>(?:^|\G)(?=[ \t]*(?:/?&gt;|[a-zA-Z_:][\w.:-]*[ \t]*=))</string>
+            <key>name</key>
+            <string>meta.paragraph.markdown</string>
             <key>patterns</key>
             <array>
+              <dict>
+                <key>include</key>
+                <string>#inline</string>
+              </dict>
               <dict>
                 <key>include</key>
                 <string>text.html.derivative</string>
               </dict>
             </array>
-            <key>while</key>
-            <string>^(?!\s*$)</string>
+          </dict>
+        </array>
+      </dict>
+      <key>footnote-def</key>
+      <dict>
+        <key>begin</key>
+        <string>(?:^|\G)[ ]{0,3}(\[)(\^[^\s\[\]]+)(\])(:)</string>
+        <key>while</key>
+        <string>(?:^|\G)(?:[ ]{4}|\t)(?=.*\S)</string>
+        <key>name</key>
+        <string>meta.link.reference.def.markdown</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.constant.markdown</string>
+          </dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>constant.other.reference.link.markdown</string>
+          </dict>
+          <key>3</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.constant.markdown</string>
+          </dict>
+          <key>4</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.separator.key-value.markdown</string>
+          </dict>
+        </dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>#inline</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>text.html.derivative</string>
           </dict>
         </array>
       </dict>
@@ -4061,8 +3246,8 @@
         </dict>
         <key>match</key>
         <string>(?x)
-  \s*            # Leading whitespace
-  (\[)([^]]+?)(\])(:)    # Reference name
+  (?:^|\G)[ ]{0,3}
+  (\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)    # Reference name
   [ \t]*          # Optional whitespace
   (?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))      # The url
   [ \t]*          # Optional whitespace
@@ -4107,21 +3292,25 @@
         <array>
           <dict>
             <key>begin</key>
-            <string>(^|\G)([ ]{0,3})([*+-])([ \t])</string>
+            <string>(?:^|\G)([ ]{0,3})([*+-])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
             <key>beginCaptures</key>
             <dict>
-              <key>3</key>
+              <key>2</key>
               <dict>
                 <key>name</key>
                 <string>punctuation.definition.list.begin.markdown</string>
               </dict>
             </dict>
-            <key>comment</key>
-            <string>Currently does not support un-indented second lines.</string>
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{2}\3|\t)</string>
             <key>patterns</key>
             <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
               <dict>
                 <key>include</key>
                 <string>#block</string>
@@ -4131,15 +3320,13 @@
                 <string>#list_paragraph</string>
               </dict>
             </array>
-            <key>while</key>
-            <string>((^|\G)([ ]{2,4}|\t))|(^[ \t]*$)</string>
           </dict>
           <dict>
             <key>begin</key>
-            <string>(^|\G)([ ]{0,3})([0-9]+[\.\)])([ \t])</string>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{1}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
             <key>beginCaptures</key>
             <dict>
-              <key>3</key>
+              <key>2</key>
               <dict>
                 <key>name</key>
                 <string>punctuation.definition.list.begin.markdown</string>
@@ -4147,8 +3334,14 @@
             </dict>
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{3}\3|\t)</string>
             <key>patterns</key>
             <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
               <dict>
                 <key>include</key>
                 <string>#block</string>
@@ -4158,8 +3351,254 @@
                 <string>#list_paragraph</string>
               </dict>
             </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{2}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>((^|\G)([ ]{2,4}|\t))|(^[ \t]*$)</string>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{4}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{3}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{5}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{4}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{6}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{5}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{7}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{6}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{8}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{7}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{9}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{8}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{10}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)([ ]{0,3})([0-9]{9}[.)])(?:[ ]([ ]{1,3})(?=\S)|[ \t]|$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ \t]*$|\1[ ]{11}\3|\t)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#task</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#block</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#list_paragraph</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
@@ -4167,6 +3606,30 @@
       <dict>
         <key>begin</key>
         <string>(^|\G)[ ]{0,3}(?=[^ \t\n])</string>
+        <key>name</key>
+        <string>meta.paragraph.markdown</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>#inline</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>text.html.derivative</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#heading-setext</string>
+          </dict>
+        </array>
+        <key>while</key>
+        <string>(^|\G)((?=\s*[-=]{3,}\s*$)|[ ]{4,}(?=[^ \t\n]))</string>
+      </dict>
+      <key>task</key>
+      <dict>
+        <key>begin</key>
+        <string>\G\[[ xX]\](?=\s)</string>
         <key>name</key>
         <string>meta.paragraph.markdown</string>
         <key>patterns</key>
@@ -4256,7 +3719,7 @@
         <key>name</key>
         <string>markup.table.markdown</string>
         <key>begin</key>
-        <string>(^|\G)(\|)(?=[^|].+\|\s*$)</string>
+        <string>(^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?=\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$))</string>
         <key>beginCaptures</key>
         <dict>
           <key>2</key>
@@ -4266,7 +3729,7 @@
           </dict>
         </dict>
         <key>while</key>
-        <string>(^|\G)(?=\|)</string>
+        <string>(^|\G)[ ]{0,3}(?![ \t]|&gt;|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|&lt;)(?=[^|]*\|)</string>
         <key>patterns</key>
         <array>
           <dict>
@@ -4277,7 +3740,7 @@
           </dict>
           <dict>
             <key>match</key>
-            <string>(?&lt;=\|)\s*(:?-+:?)\s*(?=\|)</string>
+            <string>(?:^|\G|(?&lt;=\|))[ \t]*(:?-+:?)[ \t]*(?=\||$)</string>
             <key>captures</key>
             <dict>
               <key>1</key>
@@ -4289,7 +3752,7 @@
           </dict>
           <dict>
             <key>match</key>
-            <string>(?&lt;=\|)\s*(?=\S)((\\\||[^|])+)(?&lt;=\S)\s*(?=\|)</string>
+            <string>(?:^|\G|(?&lt;=\|))[ \t]*+(?=\S)((?:\\.|[^\\|\n]|\\$)+?)(?&lt;=\S)[ \t]*+(?=\||$)</string>
             <key>captures</key>
             <dict>
               <key>1</key>
@@ -4320,11 +3783,19 @@
           </dict>
           <dict>
             <key>include</key>
-            <string>#bold</string>
+            <string>#simple-italic</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#simple-bold</string>
           </dict>
           <dict>
             <key>include</key>
             <string>#italic</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#bold</string>
           </dict>
           <dict>
             <key>include</key>
@@ -4381,12 +3852,54 @@
         <key>name</key>
         <string>meta.other.valid-ampersand.markdown</string>
       </dict>
+      <key>simple-italic</key>
+      <dict>
+        <key>match</key>
+        <string>(?&lt;!\w)(_)(?:[^\W_]++(?:_++[^\W_]++)*+)(_)(?!\w)</string>
+        <key>name</key>
+        <string>markup.italic.markdown</string>
+        <key>captures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.italic.markdown</string>
+          </dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.italic.markdown</string>
+          </dict>
+        </dict>
+      </dict>
+      <key>simple-bold</key>
+      <dict>
+        <key>match</key>
+        <string>(\*\*)[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\*\*)</string>
+        <key>name</key>
+        <string>markup.bold.markdown</string>
+        <key>captures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.bold.markdown</string>
+          </dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.bold.markdown</string>
+          </dict>
+        </dict>
+      </dict>
       <key>bold</key>
       <dict>
         <key>begin</key>
-        <string>(?x) (?&lt;open&gt;(\*\*(?=\w)|(?&lt;!\w)\*\*|(?&lt;!\w)\b__))(?=\S) (?=
+        <string>(?x) (?&lt;open&gt;(\*\*(?=\*{0,2}[^\s\p{P}\p{S}])|(?&lt;!\w)\*\*|(?&lt;!\w)\b__))(?=\S) (?=
   (
-    &lt;[^&gt;]*+&gt;              # HTML tags
+    (?&lt;=\*\*)\*\*(?=[^*\s])[^*]++(?&lt;=\S)\*\*(?=\*\*)  # Nested strong emphasis
+    | [^_*&lt;`\\\[]++
+    | &lt;[^&gt;]*+&gt;              # HTML tags
     | (?&lt;raw&gt;`+)([^`]|(?!(?&lt;!`)\k&lt;raw&gt;(?!`))`)*+\k&lt;raw&gt;
                       # Raw
     | \\[\\`*_{}\[\]()#.!+\-&gt;]?+      # Escapes
@@ -4417,10 +3930,12 @@
         )
       )
     )
-    | (?!(?&lt;=\S)\k&lt;open&gt;).            # Everything besides
-                      # style closer
+    | (?&lt;=\s)\*\*(?=[^*\s])[^*]++(?&lt;=\S)\*\*   # Nested strong
+    | (?&lt;=[^\W_])_++(?=[^\W_])
+    | (?&lt;=\s)\k&lt;open&gt;(?=\s)
+    | (?!\k&lt;open&gt;).
   )++
-  (?&lt;=\S)(?=__\b|\*\*)\k&lt;open&gt;                # Close
+  (?&lt;=\S)(?=__\b|___|\*\*)(?!(?&lt;=[\p{P}\p{S}&amp;&amp;[^*]])\*++[^\s\p{P}\p{S}])\k&lt;open&gt;
 )
 </string>
         <key>captures</key>
@@ -4432,7 +3947,7 @@
           </dict>
         </dict>
         <key>end</key>
-        <string>(?&lt;=\S)(\1)</string>
+        <string>(?&lt;=\S)(?!(?&lt;=\*\*)\G\*\*)(?!(?&lt;=[\p{P}\p{S}&amp;&amp;[^*]])\*++[^\s\p{P}\p{S}])(?!(?&lt;=\w)_++[^\W_])(\1)</string>
         <key>name</key>
         <string>markup.bold.markdown</string>
         <key>patterns</key>
@@ -4691,10 +4206,11 @@
       <key>italic</key>
       <dict>
         <key>begin</key>
-        <string>(?x) (?&lt;open&gt;(\*(?=\w)|(?&lt;!\w)\*|(?&lt;!\w)\b_))(?=\S)                # Open
+        <string>(?x) (?!__|\*\*(?!\*[^*]))(?&lt;!\w\*)(?&lt;open&gt;(?&lt;!\w)[_*]|(?&lt;![^\W_]__)(?&lt;=__)_|\*(?=[^\s\p{P}\p{S}]))(?=\S)
   (?=
     (
-      &lt;[^&gt;]*+&gt;              # HTML tags
+      [^_*&lt;`\\\[]++
+      | &lt;[^&gt;]*+&gt;              # HTML tags
       | (?&lt;raw&gt;`+)([^`]|(?!(?&lt;!`)\k&lt;raw&gt;(?!`))`)*+\k&lt;raw&gt;
                         # Raw
       | \\[\\`*_{}\[\]()#.!+\-&gt;]?+      # Escapes
@@ -4725,11 +4241,14 @@
           )
         )
       )
-      | \k&lt;open&gt;\k&lt;open&gt;                   # Must be bold closer
-      | (?!(?&lt;=\S)\k&lt;open&gt;).            # Everything besides
-                        # style closer
+      | (?&lt;=[^\W_])_++(?=[^\W_])       # Intraword underscores
+      | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
+      | __(?=[^_\s])[^_]++(?&lt;=\S)__
+      | (?&lt;=\s)\k&lt;open&gt;(?=\s)
+      | (?!\k&lt;open&gt;)(?:_|\*++)
+      | [&lt;`\\\[]
     )++
-    (?&lt;=\S)(?=_\b|\*)\k&lt;open&gt;                # Close
+    (?&lt;=\S)(?=_\b|__|\*(?!\*(?!\*)))(?!(?&lt;=[\p{P}\p{S}])\*++[^\s\p{P}\p{S}])\k&lt;open&gt;
   )
 </string>
         <key>captures</key>
@@ -4741,7 +4260,7 @@
           </dict>
         </dict>
         <key>end</key>
-        <string>(?&lt;=\S)(\1)((?!\1)|(?=\1\1))</string>
+        <string>(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*++[^\s\p{P}\p{S}])(?!(?&lt;=\w)_++[^\W_])(\1)(?!(?&lt;=\*)\*(?!\*))</string>
         <key>name</key>
         <string>markup.italic.markdown</string>
         <key>patterns</key>
@@ -4776,6 +4295,10 @@
           <dict>
             <key>include</key>
             <string>#raw</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#simple-bold</string>
           </dict>
           <dict>
             <key>include</key>
@@ -4989,7 +4512,7 @@
         </dict>
         <key>match</key>
         <string>(?x)
-  (\[)((?&lt;square&gt;[^\[\]\\]|\\.|\[\g&lt;square&gt;*+\])*+)(\])
+  (\[)(?&lt;square&gt;(?:[^\[\]\\`]|\\.|\[\g&lt;square&gt;\]|(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`)*+)(\])
                 # Match the link text.
   (\()            # Opening paren for url
     # The url
@@ -5070,7 +4593,7 @@
           </dict>
         </dict>
         <key>match</key>
-        <string>(?&lt;![\]\\])(\[)((?&lt;square&gt;[^\[\]\\]|\\.|\[\g&lt;square&gt;*+\])*+)(\])(\[)([^\]]*+)(\])</string>
+        <string>(?&lt;![\]\\])(\[)(?&lt;square&gt;(?:[^\[\]\\`]|\\.|\[\g&lt;square&gt;\]|(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`)*+)(\])(\[)([^\]]*+)(\])</string>
         <key>name</key>
         <string>meta.link.reference.markdown</string>
       </dict>
@@ -5126,11 +4649,27 @@
           <key>3</key>
           <dict>
             <key>name</key>
+            <string>string.other.link.title.markdown</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#inline</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>text.html.derivative</string>
+              </dict>
+            </array>
+          </dict>
+          <key>5</key>
+          <dict>
+            <key>name</key>
             <string>punctuation.definition.link.title.end.markdown</string>
           </dict>
         </dict>
         <key>match</key>
-        <string>(?&lt;![\]\\])(\[)((?:[^\s\[\]\\]|\\[\[\]])+?)((?&lt;!\\)\])</string>
+        <string>(?x)(?&lt;![\]\\])(\[)(?![ \t]*\]) (?:((?&gt;(?:[^\[\]\\*_&lt;`~]|\\.){1,999}))(?=\])|((?&gt;(?:[^\[\]\\`]|\\.|(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;){1,999})))(\])</string>
         <key>name</key>
         <string>meta.link.reference.markdown</string>
       </dict>

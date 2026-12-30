@@ -19,7 +19,7 @@ const languages: Language[] = [
     { name: 'lua', language: 'lua', identifiers: ['lua'], source: 'source.lua' },
     { name: 'makefile', language: 'makefile', identifiers: ['Makefile', 'makefile', 'GNUmakefile', 'OCamlMakefile'], source: 'source.makefile' },
     { name: 'perl', language: 'perl', identifiers: ['perl', 'pl', 'pm', 'pod', 't', 'PL', 'psgi', 'vcl'], source: 'source.perl' },
-    { name: 'r', language: 'r', identifiers: ['R', 'r', 's', 'S', 'Rprofile', '\\{\\.r.+?\\}'], source: 'source.r' },
+    { name: 'r', identifiers: ['r', 's', 'Rprofile'], source: 'source.r' },
     { name: 'ruby', language: 'ruby', identifiers: ['ruby', 'rb', 'rbx', 'rjs', 'Rakefile', 'rake', 'cgi', 'fcgi', 'gemspec', 'irbrc', 'Capfile', 'ru', 'prawn', 'Cheffile', 'Gemfile', 'Guardfile', 'Hobofile', 'Vagrantfile', 'Appraisals', 'Rantfile', 'Berksfile', 'Berksfile.lock', 'Thorfile', 'Puppetfile'], source: 'source.ruby' },
     // Left to its own devices, the PHP grammar will match HTML as a combination of operators
     // and constants. Therefore, HTML must take precedence over PHP in order to get proper
@@ -44,7 +44,7 @@ const languages: Language[] = [
     { name: 'pug', language: 'pug', identifiers: ['jade', 'pug'], source: 'text.pug' },
 
     { name: 'ignore', language: 'ignore', identifiers: ['gitignore', 'ignore'], source: 'source.ignore' },
-    { name: 'js', language: 'javascript', identifiers: ['js', 'jsx', 'javascript', 'es6', 'mjs', 'cjs', 'dataviewjs', '\\{\\.js.+?\\}'], source: 'source.js' },
+    { name: 'js', language: 'javascript', identifiers: ['js', 'jsx', 'javascript', 'es6', 'mjs', 'cjs', 'dataviewjs'], source: 'source.js' },
     { name: 'js_regexp', identifiers: ['regexp'], source: 'source.js.regexp' },
     { name: 'json', language: 'json', identifiers: ['json', 'json5', 'sublime-settings', 'sublime-menu', 'sublime-keymap', 'sublime-mousemap', 'sublime-theme', 'sublime-build', 'sublime-project', 'sublime-completions'], source: 'source.json' },
     { name: 'jsonc', language: 'jsonc', identifiers: ['jsonc'], source: 'source.json.comments' },
@@ -56,19 +56,23 @@ const languages: Language[] = [
 
     { name: 'perl6', language: 'perl6', identifiers: ['perl6', 'p6', 'pl6', 'pm6', 'nqp'], source: 'source.perl.6' },
     { name: 'powershell', language: 'powershell', identifiers: ['powershell', 'ps1', 'psm1', 'psd1', 'pwsh'], source: 'source.powershell' },
-    { name: 'python', language: 'python', identifiers: ['python', 'py', 'py3', 'rpy', 'pyw', 'cpy', 'SConstruct', 'Sconstruct', 'sconstruct', 'SConscript', 'gyp', 'gypi', '\\{\\.python.+?\\}'], source: 'source.python' },
-    { name: 'julia', language: 'julia', identifiers: ['julia', '\\{\\.julia.+?\\}'], source: 'source.julia' },
+    { name: 'python', language: 'python', identifiers: ['python', 'py', 'py3', 'rpy', 'pyw', 'cpy', 'SConstruct', 'Sconstruct', 'sconstruct', 'SConscript', 'gyp', 'gypi'], source: 'source.python' },
+    { name: 'julia', identifiers: ['julia'], source: 'source.julia' },
     { name: 'regexp_python', identifiers: ['re'], source: 'source.regexp.python' },
-    { name: 'rust', language: 'rust', identifiers: ['rust', 'rs', '\\{\\.rust.+?\\}'], source: 'source.rust' },
+    { name: 'rust', identifiers: ['rust', 'rs'], source: 'source.rust' },
     { name: 'scala', language: 'scala', identifiers: ['scala', 'sbt'], source: 'source.scala' },
-    { name: 'shell', language: 'shellscript', identifiers: ['shell', 'sh', 'bash', 'zsh', 'bashrc', 'bash_profile', 'bash_login', 'profile', 'bash_logout', '.textmate_init', '\\{\\.bash.+?\\}'], source: 'source.shell' },
+    { name: 'shell', language: 'shellscript', identifiers: ['shell', 'sh', 'bash', 'zsh', 'bashrc', 'bash_profile', 'bash_login', 'profile', 'bash_logout', '.textmate_init'], source: 'source.shell' },
     { name: 'ts', language: 'typescript', identifiers: ['typescript', 'ts'], source: 'source.ts' },
     { name: 'tsx', language: 'typescriptreact', identifiers: ['tsx'], source: 'source.tsx' },
     { name: 'csharp', language: 'csharp', identifiers: ['cs', 'csharp', 'c#'], source: 'source.cs' },
     { name: 'fsharp', language: 'fsharp', identifiers: ['fs', 'fsharp', 'f#'], source: 'source.fsharp' },
     { name: 'dart', language: 'dart', identifiers: ['dart'], source: 'source.dart' },
     { name: 'handlebars', language: 'handlebars', identifiers: ['handlebars', 'hbs'], source: 'text.html.handlebars' },
-    { name: 'markdown', language: 'markdown', identifiers: ['markdown', 'md'], source: 'text.html.markdown' },
+    { name: 'markdown', language: 'markdown', identifiers: ['markdown', 'md', 'juliamarkdown'], source: 'text.html.markdown' },
+    { name: 'hlsl', identifiers: ['hlsl'], source: 'source.hlsl' },
+    { name: 'properties', identifiers: ['properties'], source: 'source.ini' },
+    { name: 'raku', identifiers: ['raku'], source: 'source.perl.6' },
+    { name: 'shaderlab', identifiers: ['shaderlab'], source: 'source.shaderlab' },
     { name: 'log', language: 'log', identifiers: ['log'], source: 'text.log' },
     { name: 'erlang', language: 'erlang', identifiers: ['erlang'], source: 'source.erlang' },
     { name: 'elixir', language: 'elixir', identifiers: ['elixir'], source: 'source.elixir' },
@@ -80,40 +84,20 @@ const languages: Language[] = [
     { name: 'restructuredtext', language: 'restructuredtext', identifiers: ['restructuredtext', 'rst'], source: 'source.rst' },
 ];
 
-const fencedCodeBlockDefinition = (name: string, identifiers: string[], sourceScope: string | string[], language: string | undefined, additionalContentName: string[] | undefined): string => {
-    if (!Array.isArray(sourceScope)) {
-        sourceScope = [sourceScope];
-    }
-
-    language = language || name;
-
-    const scopes = sourceScope.map(scope =>
-        `- { include: '${scope}' }`).join('\n');
-
-    let contentName = `meta.embedded.block.${language}`;
-    if (additionalContentName) {
-        contentName += ` ${additionalContentName.join(' ')}`;
-    }
-
+const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name, additionalContentName = [] }: Language): string => {
+    const scopes = [source].flat().map(scope => `- { include: '${scope}' }`).join('\n');
+    // Braces require a dot before the language (MkDocs/Codebraid), except for R Markdown chunks.
+    const prefix = name === 'r' ? '\\{[ \\t]*(?:\\.|(?=r\\b))' : '\\{[ \\t]*\\.';
     return `fenced_code_block_${name}:
-  begin:
-    (^|\\G)(\\s*)(\`{3,}|~{3,})\\s*(?i:(${identifiers.join('|')})((\\s+|:|,|\\{|\\?)[^\`]*)?$)
-  name:
-    markup.fenced_code.block.markdown
-  end:
-    (^|\\G)(\\2|\\s{0,3})(\\3)\\s*$
+  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifiers.join('|')})([ \\t:,{?][\\s\\S]*)?(?(2)\\}(?:[ \\t].*)?))$
   beginCaptures:
-    '3': {name: 'punctuation.definition.markdown'}
-    '4': {name: 'fenced_code.block.language.markdown'}
-    '5': {name: 'fenced_code.block.language.attributes.markdown'}
-  endCaptures:
-    '3': {name: 'punctuation.definition.markdown'}
+    '1': {name: 'punctuation.definition.markdown'}
+    '3': {name: 'fenced_code.block.language.markdown'}
+    '4': {name: 'fenced_code.block.language.attributes.markdown'}
+  while: (?:^|\\G)(?![ ]{0,3}\\1(?:(?<=\`)\`*|(?<=~)~*)[ \\t]*$)
+  contentName: ${['meta.embedded.block.' + language, ...additionalContentName].join(' ')}
   patterns:
-    - begin: (^|\\G)(\\s*)(.*)
-      while: (^|\\G)(?!\\s*([\`~]{3,})\\s*$)
-      contentName: ${contentName}
-      patterns:
-${indent(4, scopes)}
+${indent(1, scopes)}
 `;
 };
 
@@ -127,7 +111,7 @@ const fencedCodeBlockInclude = (name: string): string =>
 
 const fencedCodeBlockDefinitions = (): string =>
     languages
-        .map(language => fencedCodeBlockDefinition(language.name, language.identifiers, language.source, language.language, language.additionalContentName))
+        .map(fencedCodeBlockDefinition)
         .join('\n');
 
 const fencedCodeBlockIncludes = (): string =>
@@ -135,10 +119,38 @@ const fencedCodeBlockIncludes = (): string =>
         .map(language => fencedCodeBlockInclude(language.name))
         .join('\n');
 
+// Skip inline tokenization for plain titles. Only try a trailing whitespace
+// run after a non-space, even for very long gaps between words.
+const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}(#{${i + 1}})(?=[ \\t]|$)[ \\t]*+(?:([[:alnum:]]++(?:[ \\t]++[[:alnum:]]++)*+)|((?:.*?\\S)??))(?:(?:[ \\t]++|(?<=[ \\t]))(#+))?[ \\t]*+$
+  name: markup.heading.markdown heading.${i + 1}.markdown
+  captures:
+    '1': {name: punctuation.definition.heading.markdown}
+    '2': {name: entity.name.section.markdown}
+    '3':
+      name: entity.name.section.markdown
+      patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
+    '4': {name: punctuation.definition.heading.markdown}`).join('\n');
+
+// A TextMate while rule can reuse captured spaces, but not the length of a
+// captured marker. CommonMark allows one to nine digits in an ordered marker.
+const lists = Array.from({ length: 10 }, (_, digits) => `- begin: (?:^|\\G)([ ]{0,3})(${digits ? `[0-9]{${digits}}[.)]` : '[*+-]'})(?:[ ]([ ]{1,3})(?=\\S)|[ \\t]|$)
+  beginCaptures:
+    '2': {name: punctuation.definition.list.begin.markdown}
+  name: markup.list.${digits ? 'numbered' : 'unnumbered'}.markdown
+  while: (?:^|\\G)(?:[ \\t]*$|\\1[ ]{${digits + 2}}\\3|\\t)
+  patterns:
+  - {include: '#task'}
+  - {include: '#block'}
+  - {include: '#list_paragraph'}`).join('\n');
+
 const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, fencedCodeBlockIncludes()));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
+    text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
+    text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists));
+    // Brackets inside code spans do not participate in link text balancing.
+    text = text.replaceAll('{{codeSpan}}', '(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>');
 
     const grammar = yaml.load(text);
     const out = plist.build(grammar as plist.PlistObject);

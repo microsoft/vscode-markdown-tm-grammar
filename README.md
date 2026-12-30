@@ -4,6 +4,15 @@
 
 VS Code markdown extension's TextMate grammar.
 
+### Highlighting and Markdown dialects
+
+The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
+
+- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` is treated as a footnote rather than a link definition.
+- For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
+- Lazy blockquote continuation, multiline inline comments, and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
+- Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes such as `{ .python #id }`, and R Markdown chunks such as `{r, echo=FALSE}`. These select highlighting only; the grammar does not evaluate attributes or execute chunks.
+
 ## Contributing
 
 The main grammar is stored in `syntaxes/markdown.tmLanguage`. This file is generated from `markdown.tmLanguage.base.yaml`:
@@ -30,5 +39,7 @@ npm run test
 ```
 
 The test cases are stored as markdown files under `test/colorize-fixtures`. Grammar test results are stored under `test/colorize-results`, which are automatically generated from the fixtures.
+
+`test/grammar.test.js` also checks individual token scopes independently of the installed themes.
 
 To test the grammar in VS Code, select the `Launch Extension` configuration in the VS Code debugger and run.

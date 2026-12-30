@@ -1,0 +1,240 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { commands, Uri } = require('vscode');
+
+suite('Markdown scopes', () => {
+    let folder;
+    suiteSetup(() => { folder = fs.mkdtempSync(path.join(os.tmpdir(), 'markdown-scopes-')); });
+    suiteTeardown(() => {
+        fs.unlinkSync(path.join(folder, 'example.md'));
+        fs.rmdirSync(folder);
+    });
+
+    // Use the same tokenizer as the colorization fixtures, but check scopes independently
+    // of theme colors. Keep whitespace-only lines explicit in the test input.
+    function check(name, lines, expected) {
+        test(name, async () => {
+            const file = path.join(folder, 'example.md');
+            fs.writeFileSync(file, lines.join('\n'));
+            const tokens = await commands.executeCommand('_workbench.captureSyntaxTokens', Uri.file(file));
+            for (const [text, pattern] of Object.entries(expected)) {
+                const token = tokens.find(token => token.c.trim() === text);
+                assert.ok(token, `Missing token: ${text}`);
+                assert.match(token.t, pattern, `${text}: ${token.t}`);
+            }
+        });
+    }
+
+    check('inline code does not start a reference definition', [
+        '[test `[test]:` test](destination)',
+        '[\\[escaped\\]]: https://example.com',
+        '[a `]` b](url) and `code` outside', '[c ``[`` d](url2)', 'Press [Ctrl + `]`] or `x` now',
+    ], {
+        '[test]:': /meta\.link\.inline.*markup\.inline\.raw/,
+        destination: /markup\.underline\.link/,
+        '\\[escaped\\]': /meta\.link\.reference\.def.*constant\.other\.reference/,
+        url: /meta\.link\.inline.*markup\.underline\.link/,
+        url2: /meta\.link\.inline.*markup\.underline\.link/,
+        code: /meta\.paragraph\.markdown markup\.inline\.raw/,
+        x: /meta\.paragraph\.markdown markup\.inline\.raw/,
+    });
+
+    check('shortcut labels need text, but not a known definition', [
+        '[two words] and [a\\] b]', '[ ]', '- [x] done', '      with `code`', '      third **line**',
+        '1. [ ] open', '       **ordered**', '-   [X] checked',
+        '', '[two words]: /url', '[note: use `npm i` and **bold** first]', '[see <https://a.b/c> for *more*]',
+    ], {
+        'two words': /meta\.link\.reference\.markdown string\.other\.link\.title/,
+        'a\\] b': /meta\.link\.reference\.markdown/,
+        '[ ]': /meta\.paragraph\.markdown$/,
+        '[x] done': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        '[ ] open': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        '[X] checked': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        code: /markup\.list\.unnumbered.*markup\.inline\.raw/,
+        line: /markup\.list\.unnumbered.*markup\.bold/,
+        ordered: /markup\.list\.numbered.*markup\.bold/,
+        'npm i': /link\.reference.*markup\.inline\.raw/,
+        bold: /link\.reference.*markup\.bold/,
+        'https://a.b/c': /link\.reference.*meta\.link\.inet/,
+        more: /link\.reference.*markup\.italic/,
+    });
+
+    check('footnotes take precedence over link definitions and retain inline Markdown', [
+        '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**', '', '    code',
+    ], {
+        '^1': /constant\.other\.reference/,
+        'a link': /meta\.link\.reference\.def.*meta\.link\.inline/,
+        single: /meta\.link\.reference\.def\.markdown$/,
+        text: /meta\.link\.reference\.def.*markup\.bold/,
+        line: /meta\.link\.reference\.def.*markup\.bold/,
+        code: /markup\.raw\.block/,
+    });
+
+    check('nested lists survive whitespace-only lines', [
+        '1.\t## First', '\t1.\t## Second', '\t', '\t\t1.\t## Third', '\t\t',
+        '\t\t\t~~~yaml', '\t\t\tkey: 42', '\t\t\t~~~', '', '# Outside',
+    ], {
+        Third: /(markup\.list\.numbered\.markdown ){3}markup\.heading/,
+        key: /(markup\.list\.numbered\.markdown ){3}.*meta\.embedded\.block\.yaml/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+    });
+
+    check('code requires four spaces beyond the empty list marker', [
+        '*', '      code', '1.', '       ordered', '-', '     prose', '10.', '        tenth',
+        '-   ~~~js', '    1', '      ~~~', '    **after**',
+    ], {
+        code: /list\.unnumbered.*markup\.raw\.block/,
+        ordered: /list\.numbered.*markup\.raw\.block/,
+        prose: /list\.unnumbered.*meta\.paragraph/,
+        tenth: /list\.numbered.*markup\.raw\.block/,
+        after: /list\.unnumbered.*markup\.bold/,
+    });
+
+    check('lazy continuation keeps the nested paragraph, not the next block', [
+        '> one', '>> two', '> three', 'four', '# Outside', '> # Heading', 'after',
+        '', '> ```js', '> 42', '> ```', 'unquoted', '', '>     code', 'next',
+        '', '> _ _ _', 'after rule', '', '> Title', '> ===', 'after setext',
+    ], {
+        three: /(markup\.quote\.markdown ){2}meta\.paragraph/,
+        four: /(markup\.quote\.markdown ){2}meta\.paragraph/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+        after: /^text\.html\.markdown meta\.paragraph/,
+        unquoted: /^text\.html\.markdown meta\.paragraph/,
+        next: /^text\.html\.markdown meta\.paragraph/,
+        'after rule': /^text\.html\.markdown meta\.paragraph/,
+        'after setext': /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('punctuation, escaped runs and intraword underscores', [
+        'this*is.*a**simple.**case', '**foo.**bar **good** end', 'a*«word»*b',
+        '\\*\\*\\**italics****', '_word_with_underscores_ after', 'no_emphasis_here',
+        '_a **nested** b_c_', '*left***right**', '_a __strong__ b_', '__strong_emphasis__',
+        '*2 * 3* and **2 ** 3**', '_match **/*.ts files_', '****double**** plain',
+        '***both** italic* outside', '___triple___',
+    ], {
+        'this*is.*a**simple.**case': /meta\.paragraph\.markdown$/,
+        '**foo.**bar': /meta\.paragraph\.markdown$/,
+        'a*«word»*b': /meta\.paragraph\.markdown$/,
+        good: /markup\.bold/,
+        italics: /markup\.italic/,
+        word_with_underscores: /markup\.italic/,
+        after: /meta\.paragraph\.markdown$/,
+        no_emphasis_here: /meta\.paragraph\.markdown$/,
+        nested: /markup\.italic.*markup\.bold/,
+        left: /markup\.italic/,
+        right: /markup\.bold/,
+        strong: /markup\.italic.*markup\.bold/,
+        strong_emphasis: /markup\.bold/,
+        '2 * 3': /markup\.italic/,
+        '2 ** 3': /markup\.bold/,
+        'match **/*.ts files': /markup\.italic/,
+        double: /markup\.bold.*markup\.bold/,
+        plain: /meta\.paragraph\.markdown$/,
+        both: /markup\.italic.*markup\.bold/,
+        italic: /markup\.italic\.markdown$/,
+        outside: /meta\.paragraph\.markdown$/,
+        triple: /markup\.bold.*markup\.italic/,
+    });
+
+    check('inline HTML, block HTML and multiline comments', [
+        '<a href="dzdz"></a>', '# Title', '<font color="purple">**inside**</font> and **outside**',
+        '', '<div></div>', '**literal**', '', 'ABC <!-- DEF', 'GHI --> *after*', 'JKL',
+        '', '`<!--`', 'ordinary', '', 'before <!-- missing', '', '# Resumed',
+        '', '<img', '  src="a.png"', '  alt="some *text* here"', '/>', '**next**',
+        '<https://example.org><me@example.org>',
+        '', '[open](url "the <!-- delimiter")', 'ordinary **words**',
+        '[open](url) before <!-- real', 'still --> **resumed**',
+    ], {
+        Title: /markup\.heading/,
+        inside: /markup\.bold/,
+        outside: /markup\.bold/,
+        '**literal**': /^text\.html\.markdown$/,
+        'GHI -->': /comment\.block\.html/,
+        after: /markup\.italic/,
+        JKL: /meta\.paragraph\.markdown$/,
+        ordinary: /meta\.paragraph\.markdown$/,
+        Resumed: /markup\.heading/,
+        src: /entity\.other\.attribute-name\.html/,
+        'some *text* here': /string\.quoted\.double\.html/,
+        next: /markup\.bold/,
+        'https://example.org': /meta\.link\.inet/,
+        'me@example.org': /meta\.link\.email/,
+        'the <!-- delimiter': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        words: /markup\.bold/,
+        'still -->': /comment\.block\.html/,
+        resumed: /markup\.bold/,
+    });
+
+    check('SVG children retain tag scopes and the HTML block ends at a blank line', [
+        '<figure>', '  <svg viewBox="0 0 10 10">', '    <rect width="5" />', '  </svg>', '</figure>',
+        '', '<svg>', '  <circle />', '', '# Outside',
+    ], {
+        rect: /entity\.name\.tag\.html$/,
+        circle: /entity\.name\.tag\.html$/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+    });
+
+    check('table cells without outer pipes start at the delimiter and end at a block', [
+        'A | B', ':-- | --:', '*left* | **right**', 'escaped \\| pipe | `code`',
+        'one | _two_', '# Heading | not a row', '', 'ordinary | text',
+    ], {
+        'A | B': /meta\.paragraph\.markdown$/,
+        ':--': /punctuation\.separator\.table/,
+        '--:': /punctuation\.separator\.table/,
+        left: /markup\.table.*markup\.italic/,
+        right: /markup\.table.*markup\.bold/,
+        'escaped \\| pipe': /markup\.table\.markdown$/,
+        code: /markup\.table.*markup\.inline\.raw/,
+        two: /markup\.table.*markup\.italic/,
+        'Heading | not a row': /markup\.heading/,
+        'ordinary | text': /meta\.paragraph\.markdown$/,
+    });
+
+    check('R Markdown, MkDocs and Codebraid fence info strings', [
+        '```{r}', '11', '```', '```{r label}', '12', '```', '~~~{r, echo=FALSE}', '13', '~~~',
+        '``` .python title="Title"', '14', '```', '```{ .python #id .class }', '15', '```',
+        '```{.rust .cb.run}', '16', '```', '```{python}', '17', '```', '```{.pythonista}', '18', '```',
+        '~~~{.python #foo} title="foo"', '19', '~~~',
+    ], {
+        11: /meta\.embedded\.block\.r /,
+        12: /meta\.embedded\.block\.r /,
+        13: /meta\.embedded\.block\.r /,
+        14: /meta\.embedded\.block\.python /,
+        15: /meta\.embedded\.block\.python /,
+        16: /meta\.embedded\.block\.rust /,
+        17: /markup\.fenced_code\.block\.markdown$/,
+        18: /markup\.fenced_code\.block\.markdown$/,
+        19: /meta\.embedded\.block\.python /,
+    });
+
+    check('additional built-in fence languages', [
+        '```hlsl', 'float4 value;', '```', '```properties', 'key=value', '```',
+        '```raku', 'say 1;', '```', '```shaderlab', 'Shader "demo" {}', '```',
+        '```juliamarkdown', '# Heading', '```',
+    ], {
+        float4: /meta\.embedded\.block\.hlsl .*\.hlsl/,
+        key: /meta\.embedded\.block\.properties .*\.ini/,
+        say: /meta\.embedded\.block\.raku .*\.perl/,
+        Shader: /meta\.embedded\.block\.shaderlab .*\.shaderlab/,
+        Heading: /meta\.embedded\.block\.markdown markup\.heading/,
+    });
+
+    check('only matching fences close the embedded grammar', [
+        '````md', '```js', '42', '```', '**nested**', '`````', '# Outside',
+        '', '> ```unknown', '> js', '> plain', '> ```', '', '- ~~~ts', '  ```', '  99', '  ~~~',
+    ], {
+        42: /meta\.embedded\.block\.markdown .*meta\.embedded\.block\.javascript/,
+        nested: /meta\.embedded\.block\.markdown .*markup\.bold/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+        plain: /markup\.quote.*markup\.fenced_code\.block\.markdown$/,
+        99: /markup\.list.*meta\.embedded\.block\.typescript/,
+    });
+});
