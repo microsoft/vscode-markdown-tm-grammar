@@ -4,9 +4,8 @@ name: Markdown
 patterns:
 - {include: '#frontMatter'}
 - {include: '#separator'}
-# Dispatch column-specific list rules only at a marker. Inside containers the
-# parent already supplies the start anchor, so use the nested rules directly.
-- begin: ^(?=[ ]{0,3}(?:[*+-]|[0-9]{1,9}[.)])(?:[ \t]|$))
+# Embedded Markdown can start after a list or quote prefix.
+- begin: (?:^|\G)(?=[ ]{0,3}{{listMarker}}(?:[ \t]|$))
   end: (?=)
   applyEndPatternLast: 1
   patterns:
@@ -37,26 +36,28 @@ repository:
     - {include: '#html'}
     - {include: '#table'}
   blockquote:
-    begin: (^|\G)[ ]{0,3}(>) ?
+    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
     patterns:
     - {include: '#block'}
-    while: (^|\G)\s*(>) ?
+    while: (^|\G)\s*(>){{quotePadding}}
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
-    begin: (^|\G)[ ]{0,3}(>)[ \t]?+(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*+(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$))
-    while: (^|\G)(?>[ ]{0,3}(>)[ \t]?|(?![ ]{0,3}{{htmlTag}}[ \t]*$))(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
+    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*+(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$))
+    while: (^|\G)(?:[ ]{0,3}(>)[ \t]?)?+(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
     patterns:
-    # A type-7 tag with an explicit quote marker continues the existing paragraph.
+    # A type-7 tag cannot interrupt an existing paragraph, even on a lazy line.
     - match: \G[ ]{0,3}{{htmlTag}}[ \t]*$
       captures:
         '0': {name: meta.paragraph.markdown, patterns: [{include: text.html.derivative}]}
-    - {include: '#block'}
+    # The paragraph boundary already excluded list markers and separators.
+    - {include: '#other-block'}
+    - {include: '#paragraph'}
 {{languageDefinitions}}
   fenced_code_block:
     # Only dispatch language rules on fence lines. Each child stays active until
@@ -100,8 +101,8 @@ repository:
         ((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
           | {{htmlTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
           | \]\((?:[^()"'\\]++|\\.|"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|(?<paren>\((?:[^()\\]++|\\.|\g<paren>)*+\)))*+\)
-          | \](?!\()
-        )++)(<!--)(?!.*-->)
+          | \] | <(?!!--)
+        )++)(<!--(?!.*-->).*\n)
       beginCaptures:
         '1': &commentParagraph
           name: meta.paragraph.markdown
@@ -110,11 +111,16 @@ repository:
           - {include: text.html.derivative}
         '4': {name: comment.block.html}
       contentName: comment.block.html
-      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*+(?:>|{{paragraphBreak}}))
+      end: (-->)(.*)|(?:^|\G)(?<!\n)(?=[ \t]*+(?:>|{{paragraphBreak}}))
       endCaptures:
         '1': {name: comment.block.html}
         '2': *commentParagraph
-    - begin: (?i)(^|\G)\s*(?=<(?:{{rawTags}})(?:\s|$|>)(?!.*?</(?:{{rawTags}})>))
+      patterns:
+      # Like the opener, consume the newline to enable ^\G for lazy list continuations.
+      - &paragraphContinuation
+        begin: \n
+        while: (?!)
+    - begin: (?i)(^|\G)\s*(?=<(?:{{rawTags}})(?:\s|$|>))
       end: (?i)(.*)((</)({{rawTags}})(>))
       endCaptures:
         '1': { patterns: [ {include: text.html.derivative} ]}
@@ -206,9 +212,7 @@ repository:
     - {include: '#inline'}
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
-    # Consuming the newline enables ^\G on the next line only for paragraph text.
-    - begin: \n
-      while: (?!)
+    - *paragraphContinuation
   task:
     <<: *listParagraph
     begin: \G\[[ xX]\](?=\s)
@@ -238,7 +242,7 @@ repository:
     begin: (^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?={{tableDelimiter}}))
     beginCaptures:
       '2': {name: punctuation.definition.table.markdown}
-    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|[-+*]\s|\d+[.)]\s|`{3}|~{3}|{{htmlInterrupt}})(?=[^|]*\|)
+    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|{{listMarker}}\s|`{3}|~{3}|{{htmlInterrupt}})(?=[^|]*\|)
     patterns:
     - match: \|
       name: punctuation.definition.table.markdown

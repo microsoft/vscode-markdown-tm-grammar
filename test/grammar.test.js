@@ -210,15 +210,39 @@ suite('Markdown scopes', () => {
         after: /^text\.html\.markdown meta\.paragraph/,
     });
 
+    check('only one to nine digits form an ordered list boundary', [
+        '> first', '1234567890. continued', '123456789. sibling',
+        '', 'A | B', '--- | ---', '1234567890) value | cell', '1) outside | text',
+    ], {
+        '1234567890. continued': /markup\.quote.*meta\.paragraph/,
+        sibling: /^text\.html\.markdown markup\.list\.numbered/,
+        cell: /markup\.table\.markdown$/,
+        'outside | text': /^text\.html\.markdown markup\.list\.numbered/,
+    });
+
+    check('a tab after a quote marker contributes its remaining columns to code indentation', [
+        '>\t  **literal**', 'outside', '', '>     **spaces**', '',
+        '>\t **paragraph**', '', ' >\t   **one**', '', '  >\t   **two**', '', '   >\t **three**',
+    ], {
+        '**literal**': /markup\.quote.*markup\.raw\.block/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        '**spaces**': /markup\.quote.*markup\.raw\.block/,
+        paragraph: /markup\.quote.*meta\.paragraph.*markup\.bold/,
+        '**one**': /markup\.quote.*markup\.raw\.block/,
+        two: /markup\.quote.*meta\.paragraph.*markup\.bold/,
+        '**three**': /markup\.quote.*markup\.raw\.block/,
+    });
+
     check('standalone tags start HTML blocks only outside a quoted paragraph', [
         '> <span>', 'outside', '', '>> <i title="a > b">', 'unquoted',
-        '', '> text', '> <em>', '**continued**', '', '> paragraph', '<span>', 'separate',
+        '', '> text', '> <em>', '**continued**', '', '> paragraph', '<b>', '**lazy**',
     ], {
         outside: /^text\.html\.markdown meta\.paragraph\.markdown$/,
         unquoted: /^text\.html\.markdown meta\.paragraph\.markdown$/,
         em: /markup\.quote.*meta\.paragraph.*entity\.name\.tag\.html/,
         continued: /markup\.quote.*meta\.paragraph.*markup\.bold/,
-        separate: /^text\.html\.markdown$/,
+        b: /markup\.quote.*meta\.paragraph.*entity\.name\.tag\.html/,
+        lazy: /markup\.quote.*meta\.paragraph.*markup\.bold/,
     });
 
     check('punctuation, escaped runs and intraword underscores', [
@@ -348,10 +372,23 @@ suite('Markdown scopes', () => {
         'quoted -->': /markup\.quote.*comment\.block\.html/,
     });
 
+    check('only inline comments allow lazy continuation in a list', [
+        '- note <!-- start', 'continued --> **after**', '', '- more <!-- start', 'middle', 'end -->',
+        '', '- <!-- block', 'outside', '', '- note <!-- start', '', 'separate',
+    ], {
+        'continued -->': /markup\.list.*comment\.block\.html/,
+        after: /markup\.list.*meta\.paragraph.*markup\.bold/,
+        middle: /markup\.list.*comment\.block\.html/,
+        'end -->': /markup\.list.*comment\.block\.html/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+    });
+
     check('multiline comments follow inline HTML, autolinks and closed comments', [
         'Text <em title="a > b">x</em> <!-- start', 'tag -->',
         '<https://example.org> <!-- start', 'link -->', 'Text <!-- done --> <!-- next', 'second -->',
         '<i title="<!-- not a comment">x</i>', '**ordinary**',
+        'a < b <!-- start', 'comparison -->', 'Text [label](unfinished <!-- start', 'unfinished -->',
         '', '<div>block <!-- start', 'block body -->', '**literal**',
     ], {
         'tag -->': /comment\.block\.html/,
@@ -359,6 +396,8 @@ suite('Markdown scopes', () => {
         'link -->': /comment\.block\.html/,
         'second -->': /comment\.block\.html/,
         ordinary: /markup\.bold/,
+        'comparison -->': /comment\.block\.html/,
+        'unfinished -->': /comment\.block\.html/,
         '**literal**': /^text\.html\.markdown$/,
     });
 
@@ -375,11 +414,18 @@ suite('Markdown scopes', () => {
         after: /markup\.bold/,
     });
 
-    check('textarea is raw HTML through its closing tag', [
+    check('raw HTML suppresses Markdown through the closing line only', [
         '<textarea>first', '**literal**', '</textarea>', '**after**',
+        '', '<pre>**preformatted**</pre>', '**resumed**', '', '<textarea>**input**</textarea>', '*next*',
+        '', 'Inline <pre>**inline**</pre>',
     ], {
         '**literal**': /^text\.html\.markdown$/,
         after: /^text\.html\.markdown meta\.paragraph\.markdown markup\.bold/,
+        '**preformatted**': /^text\.html\.markdown$/,
+        resumed: /meta\.paragraph.*markup\.bold/,
+        '**input**': /^text\.html\.markdown$/,
+        next: /meta\.paragraph.*markup\.italic/,
+        inline: /meta\.paragraph.*markup\.bold/,
     });
 
     check('multiline inline tags retain boolean attributes and wrapped strings', [
@@ -462,6 +508,16 @@ suite('Markdown scopes', () => {
         string: /meta\.embedded\.block\.typescript .*support\.type\.primitive\.ts/,
         echo: /meta\.embedded\.block\.dosbatch .*keyword\.command\.batchfile/,
         Outside: /^text\.html\.markdown markup\.heading/,
+    });
+
+    check('embedded Markdown lists start after the outer container prefix', [
+        '> ```md', '> - quoted', '> ```', 'outside', '',
+        '- ~~~markdown', '  1. nested', '  ~~~', 'after',
+    ], {
+        quoted: /markup\.quote.*meta\.embedded\.block\.markdown markup\.list\.unnumbered/,
+        nested: /markup\.list\.unnumbered.*meta\.embedded\.block\.markdown markup\.list\.numbered/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        after: /^text\.html\.markdown meta\.paragraph/,
     });
 
     check('only matching fences close the embedded grammar', [

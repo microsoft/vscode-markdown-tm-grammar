@@ -126,8 +126,13 @@ const htmlTag = String.raw`(?i:<(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[
 // Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
 const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
 const tableDelimiter = String.raw`\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$`;
-const paragraphBreak = '(?:$|#{1,6}\\s|[-+*]\\s|\\d+[.)]\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
+const orderedMarker = '[0-9]{1,9}[.)]';
+const listMarker = `(?:[*+-]|${orderedMarker})`;
+const paragraphBreak = '(?:$|#{1,6}\\s|' + listMarker + '\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
+// After the quote's one padding column, a tab leaves 2, 1, 0 or 3 columns.
+// Leave the tab for the code rule if the following spaces complete the indent.
+const quotePadding = String.raw`(?:[ ]|\t(?!(?<=^>\t)[ ]{2}|(?<=^.>\t)[ ]{3}|(?<=^.{3}>\t)[ ]))?+`;
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
@@ -148,7 +153,7 @@ const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}
 // a captured marker or expand tabs. Each tab advances to the next four-column stop.
 const lists: string[] = [];
 for (const ordered of [false, true]) {
-    const marker = ordered ? '[0-9]{1,9}[.)]' : '[*+-]';
+    const marker = ordered ? orderedMarker : '[*+-]';
     const starts = new Map<number, string[]>();
     for (let digits = Number(ordered); digits <= (ordered ? 9 : 0); digits++) {
         for (let indent = 0; indent <= 3; indent++) {
@@ -200,8 +205,10 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{htmlTag}}', htmlTag);
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
+    text = text.replaceAll('{{listMarker}}', listMarker);
     text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
     text = text.replaceAll('{{codeIndent}}', codeIndent);
+    text = text.replaceAll('{{quotePadding}}', quotePadding);
     text = text.replaceAll('{{intrawordStars}}', intrawordStars);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 
