@@ -1,9 +1,9 @@
 fileTypes: [md, mdown, markdown, markdn]
 keyEquivalent: ^~M
 name: Markdown
-# A newline in embedded Markdown must not signal a lazy paragraph to an outer list.
+# Suppress lazy list signals from embedded Markdown, but let inner languages end line comments.
 injections:
-  'L:markup.list meta.embedded.block.markdown':
+  'L:markup.list meta.embedded.block.markdown (meta.paragraph.markdown | comment.block.html)':
     patterns: [{match: '\n'}]
 patterns:
 - {include: '#frontMatter'}
@@ -66,7 +66,7 @@ repository:
   fenced_code_block:
     # Only dispatch language rules on fence lines. Each child stays active until
     # a matching run (same character, at least as long) exposes the closing fence.
-    begin: (?:^|\G)[ ]{0,3}(?=(?>`{3,})[^`]*$|~{3})
+    begin: (?:^|\G)[ ]{0,3}(?={{fenceOpener}})
     end: (?:^|\G)[ ]{0,3}(`{3,}|~{3,})[ \t]*$
     endCaptures:
       '1': {name: punctuation.definition.markdown}
@@ -104,7 +104,11 @@ repository:
         (?x)(?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})
         ({{plainWords}})((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
           | {{htmlTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
-          | \]\((?:[^()"'\\]++|\\.|"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|(?<paren>\((?:[^()\\]++|\\.|\g<paren>)*+\)))*+\)
+          | \]\([ \t]*+
+            (?: <(?:[^<>\\\n]++|\\.)*+>
+              | (?:[^\s()\\]++|\\.|(?<paren>\((?:[^\s()\\]++|\\.|\g<paren>)*+\)))*+ )
+            (?:[ \t]++(?: "(?:[^"\\]++|\\.)*+" | '(?:[^'\\]++|\\.)*+' | \((?:[^()\\]++|\\.)*+\) ))?+
+            [ \t]*+\)
           | \] | <(?!!--)
         )*+)(<!--)(?!.*-->)
       beginCaptures:
@@ -116,7 +120,7 @@ repository:
           - {include: text.html.derivative}
         '5': {name: comment.block.html}
       contentName: comment.block.html
-      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*+(?:>|{{paragraphBreak}}))
+      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*+$|[ ]{0,3}(?:>|{{paragraphBreak}}))
       endCaptures:
         '1': {name: comment.block.html}
         '2': *commentParagraph
@@ -149,7 +153,7 @@ repository:
       while: (?:^|\G)(?!\s*$)
     # Let HTML track quoted values and the closing tag, but not beyond the paragraph.
     - begin: (?:^|\G)[ ]{0,3}(?=<[a-zA-Z][\w-]*(?:[ \t](?:[^<>"']++|"[^"]*+"?|'[^']*+'?)*+)?$)
-      while: (?:^|\G)(?![ \t]*+(?:>(?![ \t]*$)|{{paragraphBreak}}))
+      while: (?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:>(?![ \t]*$)|{{paragraphBreak}}))
       name: meta.paragraph.markdown
       patterns:
       - {include: '#inline'}
@@ -198,7 +202,7 @@ repository:
     - {include: '#inline'}
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
-    while: (^|\G)((?=\s*[-=]{3,}\s*$)|[ ]{4,}(?=[^ \t\n]))
+    while: (^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|{{codeIndent}}[ \t]*+(?=\S))
   list_paragraph: &listParagraph
     <<: *paragraph
     patterns:
@@ -213,7 +217,7 @@ repository:
     begin: (?:^|\G){{codeIndent}}
     name: markup.raw.block.markdown
     while: (?:^|\G){{codeIndent}}
-  separator: {match: '(^|\G)[ ]{0,3}([\*\-\_])([ ]{0,2}\2){2,}[ \t]*$\n?', name: meta.separator.markdown}
+  separator: {match: '(^|\G)[ ]{0,3}{{thematicBreak}}\n?', name: meta.separator.markdown}
   frontMatter:
     begin: \A(?=(-{3,}))
     end: ^ {,3}\1-*[ \t]*$|^[ \t]*\.{3}$
@@ -232,10 +236,11 @@ repository:
   table:
     name: markup.table.markdown
     # A header without outer pipes cannot be identified before its delimiter row.
-    begin: (^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?={{tableDelimiter}}))
+    # A list marker on this line leaves no preceding header for a delimiter.
+    begin: (^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?={{tableDelimiter}})(?<!{{listMarker}}[ \t]{1,4}))
     beginCaptures:
       '2': {name: punctuation.definition.table.markdown}
-    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|{{listMarker}}\s|`{3}|~{3}|{{htmlInterrupt}})(?=[^|]*\|)
+    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|{{listMarker}}\s|{{fenceOpener}}|{{htmlInterrupt}})(?=[^|]*\|)
     patterns:
     - match: \|
       name: punctuation.definition.table.markdown

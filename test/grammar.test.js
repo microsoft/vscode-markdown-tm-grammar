@@ -162,6 +162,17 @@ suite('Markdown scopes', () => {
         '- - -': /^text\.html\.markdown meta\.separator/,
     });
 
+    check('wide list markers preserve indented lazy paragraphs until the content column', [
+        '1234. item', '    # continued', '     - still text', '      # Nested',
+        '', '1234. item', '\t- tabbed', '   # Outside',
+    ], {
+        '# continued': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        '- still text': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        Nested: /markup\.list\.numbered.*markup\.heading/,
+        '- tabbed': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        Outside: /^text\.html\.markdown markup\.heading/,
+    });
+
     check('code requires four spaces beyond the empty list marker', [
         '*', '      code', '1.', '       ordered', '-', '     prose', '10.', '        tenth',
         '-   ~~~js', '    1', '      ~~~', '    **after**',
@@ -198,6 +209,17 @@ suite('Markdown scopes', () => {
         'after setext': /^text\.html\.markdown meta\.paragraph/,
     });
 
+    check('backtick spans do not interrupt lazy paragraphs or table rows', [
+        '> text', '```quoted```', '', '- text', '````listed````', '',
+        'A | B', '--- | ---', '```cell``` | other', 'next | row', '```js', '42', '```',
+    ], {
+        quoted: /markup\.quote.*markup\.inline\.raw/,
+        listed: /markup\.list.*markup\.inline\.raw/,
+        cell: /markup\.table.*markup\.inline\.raw/,
+        row: /markup\.table/,
+        42: /meta\.embedded\.block\.javascript/,
+    });
+
     check('only quoted paragraphs accept lazy continuations, not tables', [
         '> paragraph', '<https://example.org> continued', '',
         '> | A | B |', '> | - | - |', '> | x | y |', 'outside', '',
@@ -221,6 +243,19 @@ suite('Markdown scopes', () => {
         leading: /markup\.table/,
         '-----': /^(?!.*markup\.table)/,
         separate: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('a delimiter cannot start a table immediately after a list marker', [
+        'A | B', '- | -', 'first | second', '', 'A |', '- |', 'single |', '',
+        '1. | ---', 'ordered', '', 'A | B', '-|-', 'compact | row', '',
+        '- A | B', '  -|-', '  nested | body',
+    ], {
+        '| -': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        'first | second': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        'single |': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        ordered: /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        compact: /markup\.table/,
+        nested: /markup\.list.*markup\.table/,
     });
 
     check('quoted link definitions do not start lazy paragraphs', [
@@ -427,6 +462,19 @@ suite('Markdown scopes', () => {
         'quoted -->': /markup\.quote.*comment\.block\.html/,
     });
 
+    check('quotes in link destinations do not expose comment openers in titles', [
+        `[link](https://example.com/it's "a <!-- title")`, '**ordinary**', '',
+        `[other](<a b's> 'another <!-- title')`, '**outside**', '',
+        `[nested](a(b(c)'s) (literal <!-- text)) <!-- real`, 'continued -->',
+    ], {
+        'a <!-- title': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        ordinary: /markup\.bold/,
+        'another <!-- title': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        outside: /markup\.bold/,
+        'literal <!-- text': /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        'continued -->': /comment\.block\.html/,
+    });
+
     check('only inline comments allow lazy continuation in a list', [
         '- note <!-- start', 'continued --> **after**', '', '- more <!-- start', 'middle', 'end -->',
         '', '- <!-- block', 'outside', '', '- note <!-- start', '', 'separate',
@@ -466,6 +514,32 @@ suite('Markdown scopes', () => {
         resumed: /markup\.bold/,
         Heading: /markup\.heading/,
         quoted: /markup\.quote.*meta\.paragraph/,
+        after: /markup\.bold/,
+    });
+
+    check('mixed thematic and setext markers do not break paragraphs', [
+        'Text <!-- start', '*-*', '=-=', 'end -->', '',
+        '> first', '*-*', 'quoted', '', '- second', '=-=', 'listed', '_ _ _', 'outside',
+    ], {
+        '*-*': /comment\.block\.html/,
+        '=-=': /comment\.block\.html/,
+        'end -->': /comment\.block\.html/,
+        quoted: /markup\.quote.*meta\.paragraph/,
+        listed: /markup\.list.*meta\.paragraph/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('indented markers do not end inline comments or wrapped attributes', [
+        'Text <!-- start', '    # hidden', '\t- hidden', 'end -->', '',
+        '<img alt="first', '    # wrapped', 'last">', '',
+        'Text <!-- start', '   # Heading', 'Text <!-- start', '    ', '**after**',
+    ], {
+        '# hidden': /comment\.block\.html/,
+        '- hidden': /comment\.block\.html/,
+        'end -->': /comment\.block\.html/,
+        '# wrapped': /string\.quoted\.double\.html/,
+        last: /string\.quoted\.double\.html/,
+        Heading: /markup\.heading/,
         after: /markup\.bold/,
     });
 
@@ -578,13 +652,24 @@ suite('Markdown scopes', () => {
     check('embedded lists do not extend the enclosing list fence', [
         '- ~~~md', '  - item', 'outside', '', '- ```markdown', '  1. [x] done', 'separate', '',
         '- ~~~md', '  - note <!-- start', 'unindented', '',
+        '- ~~~md', '  ```md', '  - nested', 'following', '',
         '~~~md', '- inner', 'continued', '~~~',
     ], {
         item: /meta\.embedded\.block\.markdown markup\.list\.unnumbered/,
         outside: /^text\.html\.markdown meta\.paragraph/,
         separate: /^text\.html\.markdown meta\.paragraph/,
         unindented: /^text\.html\.markdown meta\.paragraph/,
+        following: /^text\.html\.markdown meta\.paragraph/,
         continued: /meta\.embedded\.block\.markdown markup\.list/,
+    });
+
+    check('nested Lua fences retain their line comment terminators', [
+        '- ~~~md', '  ```lua', '  -- note', '  local x = 42', '  ```', '  ~~~', 'outside',
+    ], {
+        note: /meta\.embedded\.block\.lua comment\.line\.double-dash\.lua/,
+        local: /meta\.embedded\.block\.lua keyword\.local\.lua/,
+        42: /meta\.embedded\.block\.lua constant\.numeric/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
     });
 
     check('math fences preserve math scopes and enclosing list boundaries', [

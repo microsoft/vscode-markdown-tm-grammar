@@ -131,7 +131,9 @@ const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|
 const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$`;
 const orderedMarker = '[0-9]{1,9}[.)]';
 const listMarker = `(?:[*+-]|${orderedMarker})`;
-const paragraphBreak = '(?:$|#{1,6}\\s|' + listMarker + '\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
+const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
+const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
+const paragraphBreak = String.raw`(?:$|#{1,6}\s|${listMarker}\s|${fenceOpener}|${thematicBreak}|(?:=+|-+)[ \t]*$|${htmlInterrupt}|${tableDelimiter})`;
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
@@ -189,11 +191,12 @@ for (const ordered of [false, true]) {
             + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
         // A tab that crosses the content column already supplies part of a code indent.
         const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
+        // Leave four-column lazy indentation for the paragraph, so a marker after it stays text.
         lists.push(`- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
   beginCaptures:
     '1': {name: punctuation.definition.list.begin.markdown}
   name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
-  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G[ \\t]*+(?!>|{{paragraphBreak}})
+  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?:(?={{codeIndent}})|[ ]*+(?!>|{{paragraphBreak}}))
   patterns:
   - {include: '#task'}
   - begin: ${code}
@@ -217,6 +220,8 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
     text = text.replaceAll('{{listMarker}}', listMarker);
+    text = text.replaceAll('{{fenceOpener}}', fenceOpener);
+    text = text.replaceAll('{{thematicBreak}}', thematicBreak);
     text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
     text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{quotePadding}}', quotePadding);
