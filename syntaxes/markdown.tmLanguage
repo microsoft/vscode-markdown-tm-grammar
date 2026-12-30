@@ -4002,6 +4002,10 @@
           </dict>
           <dict>
             <key>include</key>
+            <string>#simple-italic</string>
+          </dict>
+          <dict>
+            <key>include</key>
             <string>#italic</string>
           </dict>
           <dict>
@@ -4572,6 +4576,14 @@
               </dict>
               <dict>
                 <key>include</key>
+                <string>#simple-bold</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#simple-italic</string>
+              </dict>
+              <dict>
+                <key>include</key>
                 <string>#bold</string>
               </dict>
               <dict>
@@ -4753,6 +4765,14 @@
               <dict>
                 <key>include</key>
                 <string>#raw</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#simple-bold</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#simple-italic</string>
               </dict>
               <dict>
                 <key>include</key>

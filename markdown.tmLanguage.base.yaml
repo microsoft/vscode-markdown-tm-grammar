@@ -330,6 +330,7 @@ repository:
     - {include: '#bracket'}
     - {include: '#raw'}
     - {include: '#bold'}
+    - {include: '#simple-italic'}
     - {include: '#italic'}
     - {include: '#image-inline'}
     - {include: '#link-inline'}
@@ -500,6 +501,8 @@ repository:
         name: string.other.link.title.markdown
         patterns:
         - {include: '#raw'}
+        - {include: '#simple-bold'}
+        - {include: '#simple-italic'}
         - {include: '#bold'}
         - {include: '#italic'}
         - {include: '#strikethrough'}
@@ -554,6 +557,8 @@ repository:
         name: string.other.link.title.markdown
         patterns:
         - {include: '#raw'}
+        - {include: '#simple-bold'}
+        - {include: '#simple-italic'}
         - {include: '#bold'}
         - {include: '#italic'}
         - {include: '#strikethrough'}
