@@ -37,6 +37,7 @@ suite('Markdown scopes', () => {
         '[test `[test]:` test](destination)',
         '[\\[escaped\\]]: https://example.com',
         '[a `]` b](url) and `code` outside', '[c ``[`` d](url2)', 'Press [Ctrl + `]`] or `x` now',
+        '', '[`[T]:`](a)', '', '[normal label]: /target',
     ], {
         '[test]:': /meta\.link\.inline.*markup\.inline\.raw/,
         destination: /markup\.underline\.link/,
@@ -45,14 +46,17 @@ suite('Markdown scopes', () => {
         url2: /meta\.link\.inline.*markup\.underline\.link/,
         code: /meta\.paragraph\.markdown markup\.inline\.raw/,
         x: /meta\.paragraph\.markdown markup\.inline\.raw/,
+        '[T]:': /meta\.link\.inline.*markup\.inline\.raw/,
+        'normal label': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
 
     check('shortcut labels need text, but not a known definition', [
-        '[two words] and [a\\] b]', '[ ]', '- [x] done', '      with `code`', '      third **line**',
+        '[two words] and [a\\] b]', '[with\ttab]', '[ ]', '- [x] done', '      with `code`', '      third **line**',
         '1. [ ] open', '       **ordered**', '-   [X] checked',
         '', '[two words]: /url', '[note: use `npm i` and **bold** first]', '[see <https://a.b/c> for *more*]',
     ], {
         'two words': /meta\.link\.reference\.markdown string\.other\.link\.title/,
+        'with\ttab': /meta\.link\.reference\.markdown string\.other\.link\.title/,
         'a\\] b': /meta\.link\.reference\.markdown/,
         '[ ]': /meta\.paragraph\.markdown$/,
         '[x] done': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
@@ -69,6 +73,7 @@ suite('Markdown scopes', () => {
 
     check('footnotes take precedence over link definitions and retain inline Markdown', [
         '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**', '', '    code',
+        '', '[^5]: **bold** and `inline`', '[^6]:',
     ], {
         '^1': /constant\.other\.reference/,
         'a link': /meta\.link\.reference\.def.*meta\.link\.inline/,
@@ -76,6 +81,8 @@ suite('Markdown scopes', () => {
         text: /meta\.link\.reference\.def.*markup\.bold/,
         line: /meta\.link\.reference\.def.*markup\.bold/,
         code: /markup\.raw\.block/,
+        inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
+        '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
 
     check('nested lists survive whitespace-only lines', [
@@ -115,7 +122,7 @@ suite('Markdown scopes', () => {
 
     check('punctuation, escaped runs and intraword underscores', [
         'this*is.*a**simple.**case', '**foo.**bar **good** end', 'a*«word»*b',
-        '\\*\\*\\**italics****', '_word_with_underscores_ after', 'no_emphasis_here',
+        '\\*\\*\\**italics****', '_word_with_underscores_ after', '_a__b_', 'no_emphasis_here',
         '_a **nested** b_c_', '*left***right**', '_a __strong__ b_', '__strong_emphasis__',
         '*2 * 3* and **2 ** 3**', '_match **/*.ts files_', '****double**** plain',
         '***both** italic* outside', '___triple___',
@@ -126,6 +133,7 @@ suite('Markdown scopes', () => {
         good: /markup\.bold/,
         italics: /markup\.italic/,
         word_with_underscores: /markup\.italic/,
+        a__b: /markup\.italic/,
         after: /meta\.paragraph\.markdown$/,
         no_emphasis_here: /meta\.paragraph\.markdown$/,
         nested: /markup\.italic.*markup\.bold/,
@@ -203,6 +211,7 @@ suite('Markdown scopes', () => {
         '``` .python title="Title"', '14', '```', '```{ .python #id .class }', '15', '```',
         '```{.rust .cb.run}', '16', '```', '```{python}', '17', '```', '```{.pythonista}', '18', '```',
         '~~~{.python #foo} title="foo"', '19', '~~~',
+        '``` { .sh #id .class1 .class2 hl_lines="1 3" title="My Title" }', 'echo hello', '```',
     ], {
         11: /meta\.embedded\.block\.r /,
         12: /meta\.embedded\.block\.r /,
@@ -213,6 +222,7 @@ suite('Markdown scopes', () => {
         17: /markup\.fenced_code\.block\.markdown$/,
         18: /markup\.fenced_code\.block\.markdown$/,
         19: /meta\.embedded\.block\.python /,
+        echo: /meta\.embedded\.block\.shellscript /,
     });
 
     check('additional built-in fence languages', [
