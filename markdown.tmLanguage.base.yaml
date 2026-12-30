@@ -46,12 +46,16 @@ repository:
     while: (^|\G)\s*(>) ?
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
-    begin: (^|\G)[ ]{0,3}(>)[ \t]?+(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
-    while: (^|\G)(?>[ ]{0,3}(>)[ \t]?|)(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
+    begin: (^|\G)[ ]{0,3}(>)[ \t]?+(?![ ]{4}|\t|(?:[ ]{0,3}>[ \t]?)*+[ \t]*+(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$))
+    while: (^|\G)(?>[ ]{0,3}(>)[ \t]?|(?![ ]{0,3}{{htmlTag}}[ \t]*$))(?!(?:[ ]{0,3}>[ \t]?)*+[ \t]*+{{paragraphBreak}})
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
     patterns:
+    # A type-7 tag with an explicit quote marker continues the existing paragraph.
+    - match: \G[ ]{0,3}{{htmlTag}}[ \t]*$
+      captures:
+        '0': {name: meta.paragraph.markdown, patterns: [{include: text.html.derivative}]}
     - {include: '#block'}
 {{languageDefinitions}}
   fenced_code_block:
@@ -64,7 +68,7 @@ repository:
     name: markup.fenced_code.block.markdown
     patterns:
     {{languageIncludes}}
-    - begin: \G((`|~)\2{2,})[ \t]*([\s\S]*)
+    - begin: \G((`|~)\2{2,})[ \t]*(.*)
       beginCaptures:
         '1': {name: punctuation.definition.markdown}
         '3': {name: fenced_code.block.language}
@@ -92,8 +96,9 @@ repository:
       name: comment.block.html
     # An inline comment can outlive the line-scoped paragraph, but not a blank line.
     - begin: >-
-        (?x)(?:^|\G)(?=.*<!--)
+        (?x)(?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})
         ((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
+          | {{htmlTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
           | \]\((?:[^()"'\\]++|\\.|"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|(?<paren>\((?:[^()\\]++|\\.|\g<paren>)*+\)))*+\)
           | \](?!\()
         )++)(<!--)(?!.*-->)
@@ -105,12 +110,12 @@ repository:
           - {include: text.html.derivative}
         '4': {name: comment.block.html}
       contentName: comment.block.html
-      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*(?:$|#{1,6}\s|>|[-+*]\s|\d+[.)]\s|`{3}|~{3}|<|[-*_]{3}))
+      end: (-->)(.*)|(?:^|\G)(?<!<!--)(?=[ \t]*+(?:>|{{paragraphBreak}}))
       endCaptures:
         '1': {name: comment.block.html}
         '2': *commentParagraph
-    - begin: (?i)(^|\G)\s*(?=<(script|style|pre)(\s|$|>)(?!.*?</(script|style|pre)>))
-      end: (?i)(.*)((</)(script|style|pre)(>))
+    - begin: (?i)(^|\G)\s*(?=<(?:{{rawTags}})(?:\s|$|>)(?!.*?</(?:{{rawTags}})>))
+      end: (?i)(.*)((</)({{rawTags}})(>))
       endCaptures:
         '1': { patterns: [ {include: text.html.derivative} ]}
         '2': {name: meta.tag.structure.$4.end.html}
@@ -121,14 +126,9 @@ repository:
       - begin: (\s*|$)
         patterns:
         - {include: text.html.derivative}
-        while: (?i)^(?!.*</(script|style|pre)>)
+        while: (?i)^(?!.*</(?:{{rawTags}})>)
     # A block tag may be followed by text. Other tags must stand alone (CommonMark 4.6).
-    - begin: >-
-        (?ix)(^|\G)[ ]{0,3}(?=</?
-          (?:
-            (?:{{blockTags}})(?:\s|/?>|$)
-          | [a-z][a-z0-9-]*(?:[ \t]+[a-z_:][\w.:-]*(?:[ \t]*=[ \t]*(?:[^ \t"'=<>`]+|"[^"]*"|'[^']*'))?)*[ \t]*/?>[ \t]*$
-          ))
+    - begin: (^|\G)[ ]{0,3}(?=(?i:</?(?:{{blockTags}})(?:\s|/?>|$))|{{htmlTag}}[ \t]*$)
       patterns:
       # Retokenize complete SVG tags without carrying the HTML grammar's \G attribute state to the next line.
       - match: (?i)(<svg(?=[ \t>])(?:[^>"']++|"[^"]*"|'[^']*')*>)[ \t]*$
@@ -145,7 +145,7 @@ repository:
       - {include: text.html.derivative}
   footnote-def:
     begin: (?:^|\G)[ ]{0,3}(\[)(\^[^\s\[\]]+)(\])(:)
-    while: (?:^|\G)(?:[ \t]*$|[ ]{4}|\t)
+    while: (?:^|\G)(?:[ \t]*$|{{codeIndent}})
     name: meta.link.reference.def.markdown
     beginCaptures:
       '1': {name: punctuation.definition.constant.markdown}
@@ -275,13 +275,13 @@ repository:
     name: meta.other.valid-ampersand.markdown
   # No recursive tokenization or dynamic end pattern is needed for plain words.
   simple-italic:
-    match: (?<!\w)(_)(?:[^\W_]++(?:_++[^\W_]++)*+)(_)(?!\w)
+    match: (?<!\w)([_*])(?<!\*\*)[^\W_]++(?:_++[^\W_]++)*+(\1)(?!\w|(?<=\*)\*)
     name: markup.italic.markdown
     captures:
       '1': {name: punctuation.definition.italic.markdown}
       '2': {name: punctuation.definition.italic.markdown}
   simple-bold:
-    match: (\*\*)[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\*\*)
+    match: (\*\*|__(?<!\w__))[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\1)(?!(?<=__)\w)
     name: markup.bold.markdown
     captures:
       '1': {name: punctuation.definition.bold.markdown}
@@ -338,6 +338,8 @@ repository:
     name: markup.bold.markdown
     patterns:
     - match: (?<=\s)\*++(?=\s)
+    # In **a*b**c* the pair closes bold before the final star can close italics.
+    - match: (?<!\*)\*(?=[^\s\p{P}\p{S}][^*]*+{{intrawordStars}})
     - applyEndPatternLast: 1
       begin: (?=<[^>]*?>)
       end: (?<=>)
@@ -428,7 +430,7 @@ repository:
   italic:
     begin: >
       (?x)
-      (?!__|\*\*(?!\*[^*]))(?<!\w\*)(?<open>(?<!\w)[_*]|(?<![^\W_]__)(?<=__)_|\*(?=[^\s\p{P}\p{S}]))(?=\S)
+      (?!__|\*\*(?!\*[^*]))(?<!\w\*)(?<open>(?<!\w)[_*]|(?<![^\W_]__)(?<=__)_|(?<intraword>\*(?=[^\s\p{P}\p{S}])))(?=\S)
         (?=
           (
             [^_*<`\\\[]++
@@ -464,12 +466,14 @@ repository:
               )
             )
             | (?<=[^\W_])_++(?=[^\W_])       # Intraword underscores
+            | {{intrawordStars}}(?=[^*]++(?<=\S)\*(?!\*))  # Literal pair in *foo**bar*
             | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
             | __(?=[^_\s])[^_]++(?<=\S)__
             | (?<=\s)(?:\*++|\k<open>)(?=\s)
             | (?!\k<open>)(?:_|\*++)
             | [<`\\\[]
           )++
+          (?(<intraword>)(?!\*\*(?!\*)))     # CommonMark rule of three
           (?<=\S)(?=_\b|__|\*(?!\*[^*\s\p{P}\p{S}]))(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])\k<open>
         )
     captures:
@@ -478,6 +482,7 @@ repository:
     name: markup.italic.markdown
     patterns:
     - match: (?<=\s)\*++(?=\s)
+    - match: '{{intrawordStars}}(?=[^*]++(?<=\S)\*(?!\*))'
     - applyEndPatternLast: 1
       begin: (?=<[^>]*?>)
       end: (?<=>)

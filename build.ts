@@ -89,7 +89,7 @@ const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name,
     // Braces require a dot before the language (MkDocs/Codebraid), except for R Markdown chunks.
     const prefix = name === 'r' ? '\\{[ \\t]*(?:\\.|(?=r\\b))' : '\\{[ \\t]*\\.';
     return `fenced_code_block_${name}:
-  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifiers.join('|')})([ \\t:,{?][\\s\\S]*)?(?(2)\\}(?:[ \\t].*)?))$
+  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifiers.join('|')})([ \\t:,{?].*)?(?(2)\\}(?:[ \\t].*)?))$
   beginCaptures:
     '1': {name: 'punctuation.definition.markdown'}
     '3': {name: 'fenced_code.block.language.markdown'}
@@ -120,11 +120,15 @@ const fencedCodeBlockIncludes = (): string =>
         .join('\n');
 
 const blockTags = 'address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul';
+const rawTags = 'pre|script|style|textarea';
+const htmlAttribute = String.raw`[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=<>\x60]++|"[^"]*+"|'[^']*+'))?+`;
+const htmlTag = String.raw`(?i:<(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++${htmlAttribute})*+[ \t]*+/?)>)`;
 // Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
-const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:pre|script|style|textarea)(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
+const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
 const tableDelimiter = String.raw`\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)+\|?[ \t]*$`;
 const paragraphBreak = '(?:$|#{1,6}\\s|[-+*]\\s|\\d+[.)]\\s|`{3}|~{3}|(?:[-*_][ \\t]*){3,}$|[=-]+[ \\t]*$|' + htmlInterrupt + '|' + tableDelimiter + ')';
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
+const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
 
@@ -192,10 +196,13 @@ const buildGrammar = (): void => {
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
     text = text.replaceAll('{{blockTags}}', blockTags);
+    text = text.replaceAll('{{rawTags}}', rawTags);
+    text = text.replaceAll('{{htmlTag}}', htmlTag);
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
     text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
     text = text.replaceAll('{{codeIndent}}', codeIndent);
+    text = text.replaceAll('{{intrawordStars}}', intrawordStars);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 
     const grammar = yaml.load(text);

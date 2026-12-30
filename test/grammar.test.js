@@ -84,6 +84,7 @@ suite('Markdown scopes', () => {
     check('footnotes take precedence over link definitions and retain inline Markdown', [
         '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**',
         '', '    another **paragraph**', '   ', '\t*tabbed*', '', 'outside', '', '    code',
+        '', '[^4]: mixed', ' \t**continued**', '  \t**wrapped**', '', '   \t**third**',
         '', '[^5]: **bold** and `inline`', '[^6]:',
     ], {
         '^1': /constant\.other\.reference/,
@@ -95,6 +96,9 @@ suite('Markdown scopes', () => {
         tabbed: /meta\.link\.reference\.def.*markup\.italic/,
         outside: /meta\.paragraph\.markdown$/,
         code: /markup\.raw\.block/,
+        continued: /meta\.link\.reference\.def.*markup\.bold/,
+        wrapped: /meta\.link\.reference\.def.*markup\.bold/,
+        third: /meta\.link\.reference\.def.*markup\.bold/,
         inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
         '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
@@ -169,6 +173,16 @@ suite('Markdown scopes', () => {
         after: /list\.unnumbered.*markup\.bold/,
     });
 
+    check('list fences do not make unindented prose a lazy continuation', [
+        '- ~~~js title="x"', 'outside', '', '- ```unknown', 'unindented',
+        '', '- ~~~js title="y"', '  42', '  ~~~', 'after',
+    ], {
+        outside: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        unindented: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        42: /markup\.list\.unnumbered.*meta\.embedded\.block\.javascript/,
+        after: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+    });
+
     check('lazy continuation keeps the nested paragraph, not the next block', [
         '> one', '>> two', '> three', 'four', '# Outside', '> # Heading', 'after',
         '', '> ```js', '> 42', '> ```', 'unquoted', '', '>     code', 'next',
@@ -196,12 +210,23 @@ suite('Markdown scopes', () => {
         after: /^text\.html\.markdown meta\.paragraph/,
     });
 
+    check('standalone tags start HTML blocks only outside a quoted paragraph', [
+        '> <span>', 'outside', '', '>> <i title="a > b">', 'unquoted',
+        '', '> text', '> <em>', '**continued**', '', '> paragraph', '<span>', 'separate',
+    ], {
+        outside: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        unquoted: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        em: /markup\.quote.*meta\.paragraph.*entity\.name\.tag\.html/,
+        continued: /markup\.quote.*meta\.paragraph.*markup\.bold/,
+        separate: /^text\.html\.markdown$/,
+    });
+
     check('punctuation, escaped runs and intraword underscores', [
         'this*is.*a**simple.**case', '**foo.**bar **good** end', 'a*«word»*b',
         '\\*\\*\\**italics****', '_word_with_underscores_ after', '_a__b_', 'no_emphasis_here',
         '_a **nested** b_c_', '*left***right**', '_a __strong__ b_', '__strong_emphasis__',
         '*2 * 3* and **2 ** 3**', '_match **/*.ts files_', '****double**** plain',
-        '***both** italic* outside', '___triple___',
+        '***both** italic* outside', '___triple___', '__two words__', '__not__bold', 'not__either__',
     ], {
         'this*is.*a**simple.**case': /meta\.paragraph\.markdown$/,
         '**foo.**bar': /meta\.paragraph\.markdown$/,
@@ -226,6 +251,9 @@ suite('Markdown scopes', () => {
         italic: /markup\.italic\.markdown$/,
         outside: /meta\.paragraph\.markdown$/,
         triple: /markup\.bold.*markup\.italic/,
+        'two words': /markup\.bold\.markdown$/,
+        '__not__bold': /meta\.paragraph\.markdown$/,
+        'not__either__': /meta\.paragraph\.markdown$/,
     });
 
     check('literal star runs and shared emphasis closers', [
@@ -241,6 +269,27 @@ suite('Markdown scopes', () => {
         tail: /meta\.paragraph\.markdown$/,
         '*foo**bar': /meta\.paragraph\.markdown$/,
         adjacent: /meta\.paragraph\.markdown markup\.bold/,
+    });
+
+    check('intraword stars do not split emphasis or borrow a bold closer', [
+        '*foo**bar* plain', '*one**two* between *three**four*', '*outer**nested**end*',
+        '**a*b** after', '**2*3** and **more** done',
+        '**x*y*z**', '**with *inner*** tail', '**count*size**units*',
+    ], {
+        'foo**bar': /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        plain: /meta\.paragraph\.markdown$/,
+        'one**two': /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        between: /meta\.paragraph\.markdown$/,
+        nested: /markup\.italic.*markup\.bold/,
+        'a*b': /meta\.paragraph\.markdown markup\.bold\.markdown$/,
+        after: /meta\.paragraph\.markdown$/,
+        '2*3': /meta\.paragraph\.markdown markup\.bold\.markdown$/,
+        more: /meta\.paragraph\.markdown markup\.bold\.markdown$/,
+        done: /meta\.paragraph\.markdown$/,
+        y: /markup\.bold.*markup\.italic/,
+        inner: /markup\.bold.*markup\.italic/,
+        tail: /meta\.paragraph\.markdown$/,
+        'units*': /meta\.paragraph\.markdown$/,
     });
 
     check('inline HTML, block HTML and multiline comments', [
@@ -297,6 +346,40 @@ suite('Markdown scopes', () => {
         'list -->': /markup\.list.*comment\.block\.html/,
         quote: /markup\.quote.*meta\.paragraph.*markup\.italic/,
         'quoted -->': /markup\.quote.*comment\.block\.html/,
+    });
+
+    check('multiline comments follow inline HTML, autolinks and closed comments', [
+        'Text <em title="a > b">x</em> <!-- start', 'tag -->',
+        '<https://example.org> <!-- start', 'link -->', 'Text <!-- done --> <!-- next', 'second -->',
+        '<i title="<!-- not a comment">x</i>', '**ordinary**',
+        '', '<div>block <!-- start', 'block body -->', '**literal**',
+    ], {
+        'tag -->': /comment\.block\.html/,
+        'https://example.org': /meta\.link\.inet/,
+        'link -->': /comment\.block\.html/,
+        'second -->': /comment\.block\.html/,
+        ordinary: /markup\.bold/,
+        '**literal**': /^text\.html\.markdown$/,
+    });
+
+    check('only paragraph breaks interrupt multiline inline comments', [
+        'Text <!-- start', '<https://example.org> more', '<b>hidden</b>', '***note*** --> **resumed**',
+        'Text <!-- start', '# Heading', 'Text <!-- start', '> quoted', '', 'Text <!-- start', '---', '**after**',
+    ], {
+        '<https://example.org> more': /comment\.block\.html/,
+        '<b>hidden</b>': /comment\.block\.html/,
+        '***note*** -->': /comment\.block\.html/,
+        resumed: /markup\.bold/,
+        Heading: /markup\.heading/,
+        quoted: /markup\.quote.*meta\.paragraph/,
+        after: /markup\.bold/,
+    });
+
+    check('textarea is raw HTML through its closing tag', [
+        '<textarea>first', '**literal**', '</textarea>', '**after**',
+    ], {
+        '**literal**': /^text\.html\.markdown$/,
+        after: /^text\.html\.markdown meta\.paragraph\.markdown markup\.bold/,
     });
 
     check('multiline inline tags retain boolean attributes and wrapped strings', [
