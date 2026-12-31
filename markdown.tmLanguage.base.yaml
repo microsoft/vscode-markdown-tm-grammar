@@ -49,7 +49,7 @@ repository:
     while: (^|\G)\s*(>){{quotePadding}}
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
-    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$|(?!\[\^[^\s\[\]]+\]:){{linkDefinition}})))
+    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{blockBreak}}|{{htmlTag}}[ \t]*$|(?!\[\^[^\s\[\]]+\]:){{linkDefinition}})))
     while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}})?+(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}{{quoteParagraphBreak}}))
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
@@ -61,7 +61,7 @@ repository:
         '0': {name: meta.paragraph.markdown, patterns: [{include: text.html.derivative}]}
     # The paragraph boundary already excluded list markers and separators.
     - {include: '#other-block'}
-    - {include: '#paragraph'}
+    - {include: '#container-paragraph'}
 {{languageDefinitions}}
   fenced_code_block:
     # Only dispatch language rules on fence lines. Each child stays active until
@@ -164,6 +164,10 @@ repository:
       '3': {name: punctuation.definition.constant.markdown}
       '4': {name: punctuation.separator.key-value.markdown}
     patterns:
+    # The footnote consumes the first four columns. Only a new paragraph can start indented code.
+    - begin: (?:^|\G)[ \t]*$
+      while: (?:^|\G)(?={{codeIndent}})
+      patterns: [{include: '#raw_block'}]
     - {include: '#empty-fence'}
     - {include: '#fenced_code_block'}
     - {include: '#inline'}
@@ -201,12 +205,17 @@ repository:
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
     while: (^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|{{codeIndent}}[ \t]*+(?=\S))
-  list_paragraph:
+  container-paragraph:
     <<: *paragraph
+    # On lazy lines \G is still at column zero. Consume an indented underline's newline
+    # so the following line cannot continue the list lazily.
+    while: \G(?!^)[ ]{0,3}(?:(=+)|(-+))[ \t]*$\n?|(?:^|\G){{codeIndent}}[ \t]*+(?=\S)
+    whileCaptures:
+      '1': {name: markup.heading.setext.1.markdown}
+      '2': {name: markup.heading.setext.2.markdown}
     patterns:
     - {include: '#inline'}
     - {include: text.html.derivative}
-    - {include: '#heading-setext'}
     - *paragraphContinuation
   raw_block:
     begin: (?:^|\G){{codeIndent}}
@@ -396,7 +405,7 @@ repository:
       '21': {name: punctuation.definition.metadata.markdown}
     match: >
       (?x)
-        (\!\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])
+        (\!\[){{linkLabel}}(\])
                       # Match the link text.
         (\()            # Opening paren for url
           # The url
@@ -422,7 +431,7 @@ repository:
       '5': {name: punctuation.definition.constant.markdown}
       '6': {name: constant.other.reference.link.markdown}
       '7': {name: punctuation.definition.constant.markdown}
-    match: (\!\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])[ ]?(\[)(.*?)(\])
+    match: (\!\[){{linkLabel}}(\])[ ]?(\[)(.*?)(\])
     name: meta.image.reference.markdown
   italic:
     begin: >
@@ -551,7 +560,7 @@ repository:
       '21': {name: punctuation.definition.metadata.markdown}
     match: >
       (?x)
-        (\[)(?<square>(?:[^\[\]\\`]|\\.|\[\g<square>\]|{{codeOrTicks}})*+)(\])
+        (\[){{linkLabel}}(\])
                       # Match the link text.
         (\()            # Opening paren for url
           # The url
@@ -587,7 +596,7 @@ repository:
       '5': {name: punctuation.definition.constant.begin.markdown}
       '6': {name: constant.other.reference.link.markdown}
       '7': {name: punctuation.definition.constant.end.markdown}
-    match: (?<![\]\\])(\[)(?<square>(?:[^\[\]\\`]|\\.|\[\g<square>\]|{{codeOrTicks}})*+)(\])(\[)([^\]]*+)(\])
+    match: (?<![\]\\])(\[){{linkLabel}}(\])(\[)([^\]]*+)(\])
     name: meta.link.reference.markdown
   link-ref-literal:
     captures:

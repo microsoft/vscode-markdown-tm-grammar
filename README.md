@@ -8,7 +8,7 @@ VS Code markdown extension's TextMate grammar.
 
 The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
 
-- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs.
+- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs. After a blank line, four more columns start indented code.
 - For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
 - List indentation uses four-column tab stops relative to each item.
 - Multiline inline comments and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.

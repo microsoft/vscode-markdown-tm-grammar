@@ -144,9 +144,13 @@ const taskMarker = String.raw`(?:\G(?=\[)(?<=${listMarker}[ \t]{1,4})\[[ xX]\](?
 const paragraphPrefix = String.raw`${taskMarker}(?:[[:alnum:]]++(?:[ \t]++|$))*+`;
 const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
 const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
-const paragraphBreak = (marker: string) => String.raw`(?:$|#{1,6}\s|${marker}\s|${fenceOpener}|${thematicBreak}|(?:=+|-+)[ \t]*$|${htmlInterrupt}|${tableDelimiter})`;
-// Capture 2 in the quoted paragraph's while rule is the explicit > on this line.
-const quoteListMarker = String.raw`(?(2)(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${listMarker})`;
+const paragraphBreak = (boundary: string) => String.raw`(?:$|#{1,6}\s|${boundary}|${fenceOpener}|${thematicBreak}|${htmlInterrupt}|${tableDelimiter})`;
+const setext = String.raw`(?:=+|-+)[ \t]*$`;
+// Any list marker can end a container, but only a nonempty bullet or ordered start at 1 interrupts prose.
+const listBoundary = String.raw`${listMarker}\s`;
+const paragraphBoundary = String.raw`(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${setext}`;
+// Capture 2 is the explicit > on this line. A lazy continuation cannot be a setext underline.
+const quoteBoundary = `(?(2)(?:${paragraphBoundary})|${listBoundary})`;
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
@@ -161,6 +165,7 @@ const linkDefinition = [
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
+const linkLabel = String.raw`(?<square>(?:[^\[\]\\\x60]|\\.|\[\g<square>\]|${codeOrTicks})*+)`;
 
 // Stop at the first open comment or wrapped tag, skipping literal '<' inside inline syntax.
 const inlineBeforeHtml = [
@@ -214,18 +219,18 @@ for (const ordered of [false, true]) {
             + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
         // A tab that crosses the content column already supplies part of a code indent.
         const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
-        // Leave four-column lazy indentation for the paragraph, so a marker after it stays text.
+        // Leave lazy indentation for the paragraph so only real content indentation advances \G.
         lists.push(`- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
   beginCaptures:
     '1': {name: punctuation.definition.list.begin.markdown}
   name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
-  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?:(?={{codeIndent}})|[ ]*+(?!>|{{paragraphBreak}}))
+  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?={{codeIndent}}|[ ]*+(?!>|{{lazyBreak}}))
   patterns:
   - begin: ${code}
     while: ${code}
     name: markup.raw.block.markdown
   - {include: '#nested-block'}
-  - {include: '#list_paragraph'}`);
+  - {include: '#container-paragraph'}`);
     }
 }
 
@@ -247,14 +252,17 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{listMarker}}', listMarker);
     text = text.replaceAll('{{fenceOpener}}', fenceOpener);
     text = text.replaceAll('{{thematicBreak}}', thematicBreak);
-    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak(listMarker));
-    text = text.replaceAll('{{quoteParagraphBreak}}', paragraphBreak(quoteListMarker));
+    text = text.replaceAll('{{blockBreak}}', paragraphBreak(`${listBoundary}|${setext}`));
+    text = text.replaceAll('{{lazyBreak}}', paragraphBreak(listBoundary));
+    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak(paragraphBoundary));
+    text = text.replaceAll('{{quoteParagraphBreak}}', paragraphBreak(quoteBoundary));
     text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{quotePadding}}', quotePadding);
     text = text.replaceAll('{{linkDefinition}}', linkDefinition);
     text = text.replaceAll('{{paragraphPrefix}}', paragraphPrefix);
     text = text.replaceAll('{{intrawordStars}}', intrawordStars);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
+    text = text.replaceAll('{{linkLabel}}', linkLabel);
 
     const grammar = yaml.load(text);
     const out = plist.build(grammar as plist.PlistObject);

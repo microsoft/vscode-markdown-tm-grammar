@@ -50,6 +50,17 @@ suite('Markdown scopes', () => {
         'normal label': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
 
+    check('code spans can contain brackets in inline and reference image labels', [
+        '![a `]` b](image.png "title")', '![c ``]`` d][picture]', '![plain](other.png)',
+    ], {
+        'a `]` b': /meta\.image\.inline.*string\.other\.link\.description/,
+        'image.png': /meta\.image\.inline.*markup\.underline\.link\.image/,
+        title: /meta\.image\.inline.*string\.other\.link\.description\.title/,
+        'c ``]`` d': /meta\.image\.reference.*string\.other\.link\.description/,
+        picture: /meta\.image\.reference.*constant\.other\.reference\.link/,
+        'other.png': /meta\.image\.inline.*markup\.underline\.link\.image/,
+    });
+
     check('unmatched backtick runs stay literal in link labels', [
         '[label ``foo ] bar ` end](url)', '[ref ``foo ] bar ` end][target]',
         '[option`]', '', '[option`]: /dest',
@@ -112,6 +123,19 @@ suite('Markdown scopes', () => {
         third: /meta\.link\.reference\.def.*markup\.bold/,
         inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
         '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
+    });
+
+    check('indented footnote code needs a paragraph break and four extra columns', [
+        '[^n]: note', '        **wrapped**', '', '        **literal**', '\t\t*more*',
+        '    **resumed**', '   ', '    **paragraph**', '', ' \t  \t`code`', 'outside',
+    ], {
+        wrapped: /meta\.link\.reference\.def.*markup\.bold/,
+        '**literal**': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
+        '*more*': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
+        resumed: /meta\.link\.reference\.def.*markup\.bold/,
+        paragraph: /meta\.link\.reference\.def.*markup\.bold/,
+        '`code`': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
     });
 
     check('footnotes dispatch indented fences before inline Markdown', [
@@ -229,6 +253,27 @@ suite('Markdown scopes', () => {
         next: /^text\.html\.markdown meta\.paragraph/,
         'after rule': /^text\.html\.markdown meta\.paragraph/,
         'after setext': /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('lazy setext underlines stay paragraph text, but thematic breaks end the container', [
+        '> foo', 'bar', '===', 'still quoted', '---', 'outside', '',
+        '- foo', 'bar', '====', '--', 'still listed', '- - -', 'separate', '',
+        '- title', ' ==', '      =', '  =====', 'after heading', '', 'title', '======',
+    ], {
+        '===': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        'still quoted': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        '---': /^text\.html\.markdown meta\.separator/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        '====': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        '--': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        'still listed': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        '- - -': /^text\.html\.markdown meta\.separator/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+        '==': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        '=': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        '=====': /markup\.list\.unnumbered.*markup\.heading\.setext\.1/,
+        'after heading': /^text\.html\.markdown meta\.paragraph/,
+        '======': /^text\.html\.markdown meta\.paragraph.*markup\.heading\.setext\.1/,
     });
 
     check('backtick spans do not interrupt lazy paragraphs or table rows', [
@@ -603,6 +648,19 @@ suite('Markdown scopes', () => {
         quoted: /markup\.quote.*meta\.paragraph/,
         listed: /markup\.list.*meta\.paragraph/,
         outside: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('only ordered starts at one interrupt wrapped attributes and inline comments', [
+        '<img alt="first', '2. still attribute">', '', 'Text <!-- start', '2) still comment --> **resumed**',
+        '', 'Text <!-- start', '01. interrupt', '', '<img alt="first', '1) ordered',
+        '', '- item', '2. separate',
+    ], {
+        '2. still attribute': /string\.quoted\.double\.html/,
+        '2) still comment -->': /comment\.block\.html/,
+        resumed: /markup\.bold/,
+        interrupt: /^text\.html\.markdown markup\.list\.numbered/,
+        ordered: /^text\.html\.markdown markup\.list\.numbered/,
+        separate: /^text\.html\.markdown markup\.list\.numbered/,
     });
 
     check('indented markers do not end inline comments or wrapped attributes', [
