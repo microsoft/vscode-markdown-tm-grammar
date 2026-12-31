@@ -171,9 +171,9 @@
       <key>quoted-paragraph</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:(?:[ ]{4}|[ ]{0,3}\t)|[ ]{0,3}(?:(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)[ \t]*$|(?!\[\^[^\s\[\]]+\]:)(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)[ \t]*(?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$)))</string>
+        <string>(^|\G)[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:(?:[ ]{4}|[ ]{0,3}\t)|[ ]{0,3}(?:(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)[ \t]*$|(?!\[\^[^\s\[\]]+\]:)(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)[ \t]*(?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$)))</string>
         <key>while</key>
-        <string>(^|\G)(?:[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+        <string>(^|\G)(?:[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?(2)(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|(?:[*+-]|[0-9]{1,9}[.)]))\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
         <key>captures</key>
         <dict>
           <key>2</key>
@@ -218,7 +218,7 @@
       <key>fenced_code_block_css</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(css|css.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(css|css.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -252,7 +252,7 @@
       <key>fenced_code_block_basic</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(html|htm|shtml|xhtml|inc|tmpl|tpl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(html|htm|shtml|xhtml|inc|tmpl|tpl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -286,7 +286,7 @@
       <key>fenced_code_block_ini</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(ini|conf)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ini|conf)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -320,7 +320,7 @@
       <key>fenced_code_block_java</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(java|bsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(java|bsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -354,7 +354,7 @@
       <key>fenced_code_block_lua</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(lua)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(lua)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -388,7 +388,7 @@
       <key>fenced_code_block_makefile</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(Makefile|makefile|GNUmakefile|OCamlMakefile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(Makefile|makefile|GNUmakefile|OCamlMakefile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -422,7 +422,7 @@
       <key>fenced_code_block_perl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(perl|pl|pm|pod|t|PL|psgi|vcl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(perl|pl|pm|pod|t|PL|psgi|vcl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -456,7 +456,7 @@
       <key>fenced_code_block_r</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*(?:\.|(?=r\b)))|\.?)(r|s|Rprofile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?:(?=(?i:r)(?=[ \t:,{?}]))|(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.))|\.?)(r|s|Rprofile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -490,7 +490,7 @@
       <key>fenced_code_block_ruby</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -524,7 +524,7 @@
       <key>fenced_code_block_php</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(php|php3|php4|php5|phpt|phtml|aw|ctp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(php|php3|php4|php5|phpt|phtml|aw|ctp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -562,7 +562,7 @@
       <key>fenced_code_block_sql</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(sql|ddl|dml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(sql|ddl|dml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -596,7 +596,7 @@
       <key>fenced_code_block_vs_net</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(vb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(vb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -630,7 +630,7 @@
       <key>fenced_code_block_xml</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -664,7 +664,7 @@
       <key>fenced_code_block_xsl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(xsl|xslt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(xsl|xslt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -698,7 +698,7 @@
       <key>fenced_code_block_yaml</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(yaml|yml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(yaml|yml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -732,7 +732,7 @@
       <key>fenced_code_block_dosbatch</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bat|batch|dosbatch)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(bat|batch|dosbatch)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -766,7 +766,7 @@
       <key>fenced_code_block_clojure</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(clj|cljs|clojure)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(clj|cljs|clojure)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -800,7 +800,7 @@
       <key>fenced_code_block_coffee</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(coffee|Cakefile|coffee.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(coffee|Cakefile|coffee.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -834,7 +834,7 @@
       <key>fenced_code_block_c</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(c|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(c|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -868,7 +868,7 @@
       <key>fenced_code_block_cpp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(cpp|c\+\+|cxx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(cpp|c\+\+|cxx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -902,7 +902,7 @@
       <key>fenced_code_block_diff</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(patch|diff|rej)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(patch|diff|rej)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -936,7 +936,7 @@
       <key>fenced_code_block_dockerfile</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(dockerfile|Dockerfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(dockerfile|Dockerfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -970,7 +970,7 @@
       <key>fenced_code_block_git_commit</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(COMMIT_EDITMSG|MERGE_MSG)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(COMMIT_EDITMSG|MERGE_MSG)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1004,7 +1004,7 @@
       <key>fenced_code_block_git_rebase</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(git-rebase-todo)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(git-rebase-todo)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1038,7 +1038,7 @@
       <key>fenced_code_block_go</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(go|golang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(go|golang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1072,7 +1072,7 @@
       <key>fenced_code_block_groovy</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(groovy|gvy)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(groovy|gvy)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1106,7 +1106,7 @@
       <key>fenced_code_block_pug</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jade|pug)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jade|pug)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1140,7 +1140,7 @@
       <key>fenced_code_block_ignore</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(gitignore|ignore)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(gitignore|ignore)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1174,7 +1174,7 @@
       <key>fenced_code_block_js</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(js|jsx|javascript|es6|mjs|cjs|dataviewjs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(js|jsx|javascript|es6|mjs|cjs|dataviewjs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1208,7 +1208,7 @@
       <key>fenced_code_block_js_regexp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(regexp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(regexp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1242,7 +1242,7 @@
       <key>fenced_code_block_json</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1276,7 +1276,7 @@
       <key>fenced_code_block_jsonc</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jsonc)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jsonc)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1310,7 +1310,7 @@
       <key>fenced_code_block_jsonl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(jsonl|jsonlines)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jsonl|jsonlines)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1344,7 +1344,7 @@
       <key>fenced_code_block_less</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(less)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(less)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1378,7 +1378,7 @@
       <key>fenced_code_block_objc</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(objectivec|objective-c|mm|objc|obj-c|m|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(objectivec|objective-c|mm|objc|obj-c|m|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1412,7 +1412,7 @@
       <key>fenced_code_block_swift</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(swift)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(swift)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1446,7 +1446,7 @@
       <key>fenced_code_block_scss</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(scss)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(scss)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1480,7 +1480,7 @@
       <key>fenced_code_block_perl6</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(perl6|p6|pl6|pm6|nqp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(perl6|p6|pl6|pm6|nqp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1514,7 +1514,7 @@
       <key>fenced_code_block_powershell</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(powershell|ps1|psm1|psd1|pwsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(powershell|ps1|psm1|psd1|pwsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1548,7 +1548,7 @@
       <key>fenced_code_block_python</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1582,7 +1582,7 @@
       <key>fenced_code_block_julia</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(julia)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(julia)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1616,7 +1616,7 @@
       <key>fenced_code_block_regexp_python</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(re)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(re)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1650,7 +1650,7 @@
       <key>fenced_code_block_rust</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(rust|rs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(rust|rs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1684,7 +1684,7 @@
       <key>fenced_code_block_scala</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(scala|sbt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(scala|sbt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1718,7 +1718,7 @@
       <key>fenced_code_block_shell</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1752,7 +1752,7 @@
       <key>fenced_code_block_ts</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(typescript|ts|cts|mts)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(typescript|ts|cts|mts)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1786,7 +1786,7 @@
       <key>fenced_code_block_tsx</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(tsx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(tsx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1820,7 +1820,7 @@
       <key>fenced_code_block_csharp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(cs|csharp|c#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(cs|csharp|c#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1854,7 +1854,7 @@
       <key>fenced_code_block_fsharp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(fs|fsharp|f#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(fs|fsharp|f#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1888,7 +1888,7 @@
       <key>fenced_code_block_dart</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(dart)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(dart)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1922,7 +1922,7 @@
       <key>fenced_code_block_handlebars</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(handlebars|hbs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(handlebars|hbs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1956,7 +1956,7 @@
       <key>fenced_code_block_markdown</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(markdown|md|juliamarkdown)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(markdown|md|juliamarkdown)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1990,7 +1990,7 @@
       <key>fenced_code_block_math</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(math)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(math)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2024,7 +2024,7 @@
       <key>fenced_code_block_hlsl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(hlsl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(hlsl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2058,7 +2058,7 @@
       <key>fenced_code_block_properties</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(properties)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(properties)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2092,7 +2092,7 @@
       <key>fenced_code_block_raku</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(raku)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(raku)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2126,7 +2126,7 @@
       <key>fenced_code_block_shaderlab</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(shaderlab)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shaderlab)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2160,7 +2160,7 @@
       <key>fenced_code_block_log</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(log)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(log)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2194,7 +2194,7 @@
       <key>fenced_code_block_erlang</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(erlang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(erlang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2228,7 +2228,7 @@
       <key>fenced_code_block_elixir</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(elixir)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(elixir)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2262,7 +2262,7 @@
       <key>fenced_code_block_latex</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(latex|tex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(latex|tex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2296,7 +2296,7 @@
       <key>fenced_code_block_bibtex</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(bibtex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(bibtex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2330,7 +2330,7 @@
       <key>fenced_code_block_twig</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(twig)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(twig)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2364,7 +2364,7 @@
       <key>fenced_code_block_yang</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(yang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(yang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2398,7 +2398,7 @@
       <key>fenced_code_block_abap</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(abap)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(abap)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2432,7 +2432,7 @@
       <key>fenced_code_block_restructuredtext</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*\.)|\.?)(restructuredtext|rst)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(restructuredtext|rst)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2481,6 +2481,25 @@
         <string>markup.fenced_code.block.markdown</string>
         <key>patterns</key>
         <array>
+          <dict>
+            <key>begin</key>
+            <string>\G(`{3,}|~{3,})[ \t]*(?=(\{[ \t]*+(?!\.|(?i:r)(?=[ \t:,{?}]))(?!(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.(?i:css|css.erb|html|htm|shtml|xhtml|inc|tmpl|tpl|ini|conf|java|bsh|lua|Makefile|makefile|GNUmakefile|OCamlMakefile|perl|pl|pm|pod|t|PL|psgi|vcl|r|s|Rprofile|ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile|php|php3|php4|php5|phpt|phtml|aw|ctp|sql|ddl|dml|vb|xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml|xsl|xslt|yaml|yml|bat|batch|dosbatch|clj|cljs|clojure|coffee|Cakefile|coffee.erb|c|h|cpp|c\+\+|cxx|patch|diff|rej|dockerfile|Dockerfile|COMMIT_EDITMSG|MERGE_MSG|git-rebase-todo|go|golang|groovy|gvy|jade|pug|gitignore|ignore|js|jsx|javascript|es6|mjs|cjs|dataviewjs|regexp|json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions|jsonc|jsonl|jsonlines|less|objectivec|objective-c|mm|objc|obj-c|m|h|swift|scss|perl6|p6|pl6|pm6|nqp|powershell|ps1|psm1|psd1|pwsh|python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi|julia|re|rust|rs|scala|sbt|shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init|typescript|ts|cts|mts|tsx|cs|csharp|c#|fs|fsharp|f#|dart|handlebars|hbs|markdown|md|juliamarkdown|math|hlsl|properties|raku|shaderlab|log|erlang|elixir|latex|tex|bibtex|twig|yang|abap|restructuredtext|rst)(?=[ \t:,{?}])).*))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.markdown</string>
+              </dict>
+              <key>2</key>
+              <dict>
+                <key>name</key>
+                <string>fenced_code.block.language</string>
+              </dict>
+            </dict>
+            <key>while</key>
+            <string>(?:^|\G)(?![ ]{0,3}\1(?:(?&lt;=`)`*|(?&lt;=~)~*)[ \t]*$)</string>
+          </dict>
           <dict>
             <key>include</key>
             <string>#fenced_code_block_css</string>
@@ -3073,9 +3092,13 @@
             <string>comment.block.html</string>
           </dict>
           <dict>
+            <key>include</key>
+            <string>#html-tags</string>
+          </dict>
+          <dict>
             <key>begin</key>
-            <string>(?x)(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))) ((?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^`\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)
-  | (?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;) | &lt;!--.*?--&gt; | &lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;
+            <string>(?x)(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))) ((?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^`\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)
+  | (?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;) | &lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$ | &lt;!--.*?--&gt; | &lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;
   | \]\([ \t]*+
     (?: &lt;(?:[^&lt;&gt;\\\n]++|\\.)*+&gt;
       | (?:[^\s()\\]++|\\.|(?&lt;paren&gt;\((?:[^\s()\\]++|\\.|\g&lt;paren&gt;)*+\)))*+ )
@@ -3115,7 +3138,7 @@
             <key>contentName</key>
             <string>comment.block.html</string>
             <key>end</key>
-            <string>(--&gt;)(.*)|(?:^|\G)(?&lt;!&lt;!--)(?=[ \t]*+$|[ ]{0,3}(?:&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(--&gt;)(.*)|(?:^|\G)(?&lt;!&lt;!--)(?=[ \t]*+$|[ ]{0,3}(?:&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>endCaptures</key>
             <dict>
               <key>1</key>
@@ -3150,6 +3173,12 @@
               </dict>
             </array>
           </dict>
+        </array>
+      </dict>
+      <key>html-tags</key>
+      <dict>
+        <key>patterns</key>
+        <array>
           <dict>
             <key>begin</key>
             <string>(?i)(^|\G)\s*(?=&lt;(?:pre|script|style|textarea)(?:\s|$|&gt;))</string>
@@ -3237,9 +3266,9 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)[ ]{0,3}(?=&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)</string>
+            <string>(?:^|\G)[ ]{0,3}(?=.*&lt;)(?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+(?=&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)</string>
             <key>while</key>
-            <string>(?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:&gt;(?![ \t]*$)|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:&gt;(?![ \t]*$)|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>name</key>
             <string>meta.paragraph.markdown</string>
             <key>patterns</key>
@@ -3420,7 +3449,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3455,7 +3484,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3490,7 +3519,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3525,7 +3554,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3560,7 +3589,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3595,7 +3624,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3630,7 +3659,7 @@
             <key>name</key>
             <string>markup.list.unnumbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3665,7 +3694,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3700,7 +3729,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3735,7 +3764,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3770,7 +3799,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3805,7 +3834,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3840,7 +3869,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3875,7 +3904,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3910,7 +3939,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3945,7 +3974,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -3980,7 +4009,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4015,7 +4044,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4050,7 +4079,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4085,7 +4114,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4120,7 +4149,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4})|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4155,7 +4184,7 @@
             <key>name</key>
             <string>markup.list.numbered.markdown</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+            <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4311,7 +4340,7 @@
           </dict>
         </dict>
         <key>while</key>
-        <string>(^|\G)[ ]{0,3}(?![ \t]|&gt;|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))))(?=[^|]*\|)</string>
+        <string>(^|\G)[ ]{0,3}(?![ \t]|&gt;|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))(?=[^|]*\|)</string>
         <key>patterns</key>
         <array>
           <dict>

@@ -86,10 +86,17 @@ const languages: Language[] = [
     { name: 'restructuredtext', language: 'restructuredtext', identifiers: ['restructuredtext', 'rst'], source: 'source.rst' },
 ];
 
+// Only the first class selects a language. Dots in IDs and quoted values are not classes.
+const chunk = String.raw`(?i:r)(?=[ \t:,{?}])`;
+const firstClass = String.raw`(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.`;
+const identifiers = languages.flatMap(language => language.identifiers).join('|');
+// Reject unknown classes once rather than scanning long attributes for every language.
+const unknownAttributes = String.raw`\{[ \t]*+(?!\.|${chunk})(?!${firstClass}(?i:${identifiers})(?=[ \t:,{?}]))`;
+
 const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name, additionalContentName = [] }: Language): string => {
     const scopes = [source].flat().map(scope => `- { include: '${scope}' }`).join('\n');
     // Braces require a dot before the language (MkDocs/Codebraid), except for R Markdown chunks.
-    const prefix = name === 'r' ? '\\{[ \\t]*(?:\\.|(?=r\\b))' : '\\{[ \\t]*\\.';
+    const prefix = '\\{[ \\t]*+' + (name === 'r' ? `(?:(?=${chunk})|${firstClass})` : `(?!${chunk})${firstClass}`);
     return `fenced_code_block_${name}:
   begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifiers.join('|')})([ \\t:,{?].*)?(?(2)\\}(?:[ \\t].*)?))$
   beginCaptures:
@@ -125,8 +132,9 @@ const blockTags = 'address|article|aside|base|basefont|blockquote|body|caption|c
 const rawTags = 'pre|script|style|textarea';
 const htmlAttribute = String.raw`[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=<>\x60]++|"[^"]*+"|'[^']*+'))?+`;
 const htmlTag = String.raw`(?i:<(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++${htmlAttribute})*+[ \t]*+/?)>)`;
+const wrappedTag = String.raw`<[a-zA-Z][\w-]*(?:[ \t](?:[^<>"']++|"[^"]*+"?|'[^']*+'?)*+)?$`;
 // Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
-const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|>|$)|/?(?:${blockTags})(?=\\s|/?>|$)))`;
+const htmlInterrupt = `<(?:!--|\\?|![A-Za-z]|!\\[CDATA\\[|(?i:${rawTags})(?=\\s|>|$)|/?(?i:${blockTags})(?=\\s|/?>|$))`;
 // A single column needs at least one outer pipe to distinguish it from a setext underline.
 const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$`;
 const orderedMarker = '[0-9]{1,9}[.)]';
@@ -136,7 +144,9 @@ const taskMarker = String.raw`(?:\G(?=\[)(?<=${listMarker}[ \t]{1,4})\[[ xX]\](?
 const paragraphPrefix = String.raw`${taskMarker}(?:[[:alnum:]]++(?:[ \t]++|$))*+`;
 const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
 const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
-const paragraphBreak = String.raw`(?:$|#{1,6}\s|${listMarker}\s|${fenceOpener}|${thematicBreak}|(?:=+|-+)[ \t]*$|${htmlInterrupt}|${tableDelimiter})`;
+const paragraphBreak = (marker: string) => String.raw`(?:$|#{1,6}\s|${marker}\s|${fenceOpener}|${thematicBreak}|(?:=+|-+)[ \t]*$|${htmlInterrupt}|${tableDelimiter})`;
+// Capture 2 in the quoted paragraph's while rule is the explicit > on this line.
+const quoteListMarker = String.raw`(?(2)(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${listMarker})`;
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
@@ -213,18 +223,21 @@ const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, fencedCodeBlockIncludes()));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
+    text = text.replaceAll('{{unknownAttributes}}', unknownAttributes);
     text = text.replaceAll('{{fenceWhile}}', '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)');
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
     text = text.replaceAll('{{blockTags}}', blockTags);
     text = text.replaceAll('{{rawTags}}', rawTags);
     text = text.replaceAll('{{htmlTag}}', htmlTag);
+    text = text.replaceAll('{{wrappedTag}}', wrappedTag);
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
     text = text.replaceAll('{{listMarker}}', listMarker);
     text = text.replaceAll('{{fenceOpener}}', fenceOpener);
     text = text.replaceAll('{{thematicBreak}}', thematicBreak);
-    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak);
+    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak(listMarker));
+    text = text.replaceAll('{{quoteParagraphBreak}}', paragraphBreak(quoteListMarker));
     text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{quotePadding}}', quotePadding);
     text = text.replaceAll('{{linkDefinition}}', linkDefinition);

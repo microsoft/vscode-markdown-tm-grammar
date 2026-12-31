@@ -302,6 +302,22 @@ suite('Markdown scopes', () => {
         sibling: /^text\.html\.markdown markup\.list/,
     });
 
+    check('only ordered lists starting at one interrupt an explicitly quoted paragraph', [
+        '> first', '> 2. continued', '> 0) still text', 'lazy', '> 01. interrupt', '',
+        '>> nested', '>> 23) prose', '', '> first', '2. outside', '',
+        '> 2. initial', '> 3. sibling', '', '1. item', '2. next',
+    ], {
+        '2. continued': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        '0) still text': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        lazy: /markup\.quote.*meta\.paragraph/,
+        interrupt: /markup\.quote.*markup\.list\.numbered/,
+        '23) prose': /(markup\.quote\.markdown ){2}meta\.paragraph\.markdown$/,
+        outside: /^text\.html\.markdown markup\.list\.numbered/,
+        initial: /markup\.quote.*markup\.list\.numbered/,
+        sibling: /markup\.quote.*markup\.list\.numbered/,
+        next: /^text\.html\.markdown markup\.list\.numbered\.markdown meta\.paragraph/,
+    });
+
     check('only one to nine digits form an ordered list boundary', [
         '> first', '1234567890. continued', '123456789. sibling',
         '', 'A | B', '--- | ---', '1234567890) value | cell', '1) outside | text',
@@ -565,6 +581,18 @@ suite('Markdown scopes', () => {
         after: /markup\.bold/,
     });
 
+    check('CDATA is case-sensitive but declarations start with any ASCII letter', [
+        '> quote', '<![cdata[', 'continued', '', '> quote', '<!doctype html>', 'outside', '',
+        'Text <!-- start', '<![CData[', 'end -->', '', 'Text <!-- start', '<![CDATA[', 'separate',
+        '', 'Text <!-- start', '<!doctype html>', '**resumed**',
+    ], {
+        continued: /markup\.quote.*meta\.paragraph/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        'end -->': /comment\.block\.html/,
+        separate: /^text\.html\.markdown meta\.paragraph/,
+        resumed: /markup\.bold/,
+    });
+
     check('mixed thematic and setext markers do not break paragraphs', [
         'Text <!-- start', '*-*', '=-=', 'end -->', '',
         '> first', '*-*', 'quoted', '', '- second', '=-=', 'listed', '_ _ _', 'outside',
@@ -623,6 +651,24 @@ suite('Markdown scopes', () => {
         Recovered: /markup\.heading/,
     });
 
+    check('comment markers in unfinished attribute values stay inside the tag', [
+        '<img alt="a <!--', '  wrapped">', '**outside**', '',
+        "> <input title='b <!--", ">   quoted'>", '> **after**', '',
+        '- See <img alt="c <!--', '  listed">', '  **resumed**', '',
+        '<img alt="closed"> <!-- real', 'continued -->', '',
+        '<div title="block <!--', '  value">', '**literal**',
+    ], {
+        'a <!--': /string\.quoted\.double\.html/,
+        wrapped: /string\.quoted\.double\.html/,
+        outside: /markup\.bold/,
+        quoted: /markup\.quote.*string\.quoted\.single\.html/,
+        after: /markup\.quote.*markup\.bold/,
+        listed: /markup\.list.*string\.quoted\.double\.html/,
+        resumed: /markup\.list.*markup\.bold/,
+        'continued -->': /comment\.block\.html/,
+        '**literal**': /^text\.html\.markdown$/,
+    });
+
     check('table cells without outer pipes start at the delimiter and end at a block', [
         'A | B', ':-- | --:', '*left* | **right**', 'escaped \\| pipe | `code`',
         'one | _two_', '<https://example.com> | value', '<span>first</span> | *cell*',
@@ -662,6 +708,22 @@ suite('Markdown scopes', () => {
         18: /markup\.fenced_code\.block\.markdown$/,
         19: /meta\.embedded\.block\.python /,
         echo: /meta\.embedded\.block\.shellscript /,
+    });
+
+    check('the first MkDocs class selects the language after IDs and attributes', [
+        '```{#example .python}', '21', '```', '~~~{ #id title="a .js value" .python .js }', '22', '~~~',
+        "```{title='foo bar' .js .python}", '23', '```', '```{#example .unknown .python}', '24', '```',
+        '```{#example python}', '25', '```', '```{#id .r}', '26', '```',
+        '```{r .css}', '27', '```', '~~~{#a.js .python}', '28', '~~~',
+    ], {
+        21: /meta\.embedded\.block\.python /,
+        22: /meta\.embedded\.block\.python /,
+        23: /meta\.embedded\.block\.javascript /,
+        24: /markup\.fenced_code\.block\.markdown$/,
+        25: /markup\.fenced_code\.block\.markdown$/,
+        26: /meta\.embedded\.block\.r /,
+        27: /meta\.embedded\.block\.r /,
+        28: /meta\.embedded\.block\.python /,
     });
 
     check('additional built-in fence languages', [

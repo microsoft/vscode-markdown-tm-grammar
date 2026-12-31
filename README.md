@@ -12,7 +12,7 @@ The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where poss
 - For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
 - List indentation uses four-column tab stops relative to each item.
 - Multiline inline comments and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
-- Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes such as `{ .python #id }`, and R Markdown chunks such as `{r, echo=FALSE}`. These select highlighting only; the grammar does not evaluate attributes or execute chunks.
+- Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes, and R Markdown chunks such as `{r, echo=FALSE}`. The first class selects the language, so `{ .python #id }` and `{ #id .python }` both highlight Python. The grammar does not evaluate attributes or execute chunks.
 
 ## Contributing
 
