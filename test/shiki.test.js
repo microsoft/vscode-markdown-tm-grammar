@@ -58,20 +58,51 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
-    test('paragraph injections can match leading words before inline syntax', () => {
+    test('paragraph injections see leading words, emphasis and footnote prose', () => {
         registry.addGrammar({
             scopeName: 'test.todo',
             injectionSelector: 'L:meta.paragraph.markdown',
-            patterns: [{ match: '\\bTODO\\b', name: 'keyword.todo.test' }],
+            patterns: [{ match: 'TODO', name: 'keyword.todo.test' }],
         });
         const injected = registry.addGrammar({ ...rawGrammar, scopeName: 'test.markdown' }, ['test.todo']);
         for (const line of [
             'TODO fix this', 'please TODO fix this', '- TODO fix this', '> TODO fix this',
             'TODO fix this <!-- open', 'TODO fix this <img alt="open',
+            '*TODO*', '_TODO_', '**TODO**', '__TODO__', '**a TODO b**', '[^n]: TODO',
         ]) {
             const { tokens } = injected.tokenizeLine(line, null);
             const token = tokens.find(t => t.scopes.includes('keyword.todo.test'));
             assert.equal(token && line.slice(token.startIndex, token.endIndex), 'TODO', line);
+        }
+        let stack = null;
+        for (const line of ['[^n]: note', '', '        TODO', '    ~~~', '    TODO', '    ~~~']) {
+            const result = injected.tokenizeLine(line, stack);
+            assert.ok(!result.tokens.some(t => t.scopes.includes('keyword.todo.test')), line);
+            stack = result.ruleStack;
+        }
+    });
+
+    test('heading injections see plain titles at every level', () => {
+        registry.addGrammar({
+            scopeName: 'test.heading',
+            injectionSelector: 'R:markup.heading.markdown entity.name.section.markdown',
+            patterns: [{ match: 'TODO', name: 'keyword.heading.test' }],
+        });
+        const injected = registry.addGrammar({ ...rawGrammar, scopeName: 'test.headings' }, ['test.heading']);
+        for (let level = 1; level <= 6; level++) {
+            const line = `${'#'.repeat(level)} TODO`;
+            const { tokens } = injected.tokenizeLine(line, null);
+            assert.ok(tokens.some(t => t.scopes.includes('keyword.heading.test')), line);
+        }
+    });
+
+    test('raw HTML covers the whole closing line even without the HTML grammar', () => {
+        for (const tag of ['pre', 'script', 'style', 'textarea']) {
+            for (const body of ['code', 'code\n']) {
+                const lines = `<${tag}>${body}</${tag}> **tail**\n**after**`.split('\n');
+                const tokens = tokenize(lines);
+                assert.deepEqual(tokens.filter(t => t.scopes.at(-1) === 'markup.bold.markdown').map(t => t.text), ['after']);
+            }
         }
     });
 

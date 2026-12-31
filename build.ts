@@ -163,8 +163,8 @@ const linkDefinition = [
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 const literalRun = String.raw`(?<=\s)(?:\*++|_++)(?=\s)`;
 // Skip a complete strong span, including single delimiters inside it, in either opener lookahead.
-const strongStars = String.raw`\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*`;
-const strongUnderscores = String.raw`__(?=[^_\s])(?:[^_]++|_(?!_)|(?<=[^\W_])_++(?=[^\W_]))*+(?<=\S)__`;
+const strongStars = String.raw`\*\*(?=[^*\s])(?:[^*\\]++|\\.|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*`;
+const strongUnderscores = String.raw`__(?=[^_\s])(?:[^_\\]++|\\.|_(?!_)|(?<=[^\W_])_++(?=[^\W_]))*+(?<=\S)__`;
 const nestedStrong = `(?:${strongStars}|${strongUnderscores})`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
@@ -187,13 +187,13 @@ const inlineBeforeHtml = [
     String.raw`\]`, `(?!${wrappedTag})<(?!!--)`,
 ].join('|');
 
-// Skip inline tokenization for plain titles. Only try a trailing whitespace
-// run after a non-space, even for very long gaps between words.
+// Empty patterns let injections see plain titles without scanning for inline markup.
+// Only try trailing whitespace after a non-space, even for very long gaps between words.
 const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}(#{${i + 1}})(?=[ \\t]|$)[ \\t]*+(?:([[:alnum:]]++(?:[ \\t]++[[:alnum:]]++)*+)|((?:.*?\\S)??))(?:(?:[ \\t]++|(?<=[ \\t]))(#+))?[ \\t]*+$
   name: markup.heading.markdown heading.${i + 1}.markdown
   captures:
     '1': {name: punctuation.definition.heading.markdown}
-    '2': {name: entity.name.section.markdown}
+    '2': {name: entity.name.section.markdown, patterns: []}
     '3':
       name: entity.name.section.markdown
       patterns: [ {include: '#inline'}, {include: text.html.derivative} ]

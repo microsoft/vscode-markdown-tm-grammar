@@ -128,7 +128,7 @@ suite('Markdown scopes', () => {
     ], {
         '^1': /constant\.other\.reference/,
         'a link': /meta\.link\.reference\.def.*meta\.link\.inline/,
-        single: /meta\.link\.reference\.def\.markdown$/,
+        single: /meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
         text: /meta\.link\.reference\.def.*markup\.bold/,
         line: /meta\.link\.reference\.def.*markup\.bold/,
         paragraph: /meta\.link\.reference\.def.*markup\.bold/,
@@ -164,6 +164,16 @@ suite('Markdown scopes', () => {
         resumed: /meta\.link\.reference\.def.*markup\.bold/,
         '**literal**': /meta\.link\.reference\.def.*markup\.fenced_code\.block\.markdown$/,
         outside: /^text\.html\.markdown meta\.paragraph/,
+    });
+
+    check('footnote prose in a list Markdown fence does not continue the list on outdent', [
+        '- ~~~md', '  [^n]: note', 'outside', '',
+        '- ```markdown', '  [^m]: first', '      continued', 'after',
+    ], {
+        note: /meta\.embedded\.block\.markdown meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
+        continued: /meta\.embedded\.block\.markdown meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
+        outside: /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        after: /^text\.html\.markdown meta\.paragraph\.markdown$/,
     });
 
     check('nested lists survive whitespace-only lines', [
@@ -593,6 +603,16 @@ suite('Markdown scopes', () => {
         balanced: outerBold,
     });
 
+    check('escaped strong delimiters cannot close a nested span', [
+        '__outer __inner\\__ tail__', '**outer **inner\\** tail**',
+        '__paired __inner\\\\__ end__', '**paired **inner\\\\** end**',
+    ], {
+        __outer: /meta\.paragraph\.markdown$/,
+        '**outer': /meta\.paragraph\.markdown$/,
+        paired: [outerBold, outerBold],
+        end: [outerBold, outerBold],
+    });
+
     check('italic emphasis spans nested triple delimiters', [
         '*outer ***inner*** tail*', '_before ___both___ after_', '*unclosed ***balanced***',
     ], {
@@ -838,6 +858,7 @@ suite('Markdown scopes', () => {
     check('raw HTML suppresses Markdown through the closing line only', [
         '<textarea>first', '**literal**', '</textarea>', '**after**',
         '', '<pre>**preformatted**</pre>', '**resumed**', '', '<textarea>**input**</textarea>', '*next*',
+        '', '<pre>code', '</pre> <em>suffix</em> **tail**', '**outside**',
         '', 'Inline <pre>**inline**</pre>',
     ], {
         '**literal**': /^text\.html\.markdown$/,
@@ -846,6 +867,9 @@ suite('Markdown scopes', () => {
         resumed: /meta\.paragraph.*markup\.bold/,
         '**input**': /^text\.html\.markdown$/,
         next: /meta\.paragraph.*markup\.italic/,
+        em: [/meta\.tag\.inline\.em\.start.*entity\.name\.tag/, /meta\.tag\.inline\.em\.end.*entity\.name\.tag/],
+        '**tail**': /^text\.html\.markdown$/,
+        outside: /meta\.paragraph.*markup\.bold/,
         inline: /meta\.paragraph.*markup\.bold/,
     });
 
@@ -921,6 +945,20 @@ suite('Markdown scopes', () => {
         last: /markup\.table.*markup\.bold/,
     });
 
+    check('only confirmed tables continue through pipe-free cells', [
+        'A | B', '--- | ---', 'one', 'two | **three**', '***', 'outside', '',
+        '| A | B |', '| --- | --- |', '*single*', 'a | <em>text</em>', '',
+        '| unconfirmed |', 'ordinary prose',
+    ], {
+        one: /markup\.table\.markdown$/,
+        three: /markup\.table.*markup\.bold/,
+        '***': /meta\.separator/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        single: /markup\.table.*markup\.italic/,
+        em: [/markup\.table.*meta\.tag\.inline\.em\.start/, /markup\.table.*meta\.tag\.inline\.em\.end/],
+        'ordinary prose': /^text\.html\.markdown meta\.paragraph/,
+    });
+
     check('table cells without outer pipes start at the delimiter and end at a block', [
         'A | B', ':-- | --:', '*left* | **right**', 'escaped \\| pipe | `code`',
         'one | _two_', '<https://example.com> | value', '<span>first</span> | *cell*',
@@ -936,6 +974,7 @@ suite('Markdown scopes', () => {
         code: /markup\.table.*markup\.inline\.raw/,
         two: /markup\.table.*markup\.italic/,
         'https://example.com': /markup\.table.*meta\.link\.inet/,
+        span: [/markup\.table.*meta\.tag\.inline\.span\.start/, /markup\.table.*meta\.tag\.inline\.span\.end/],
         cell: /markup\.table.*markup\.italic/,
         tail: /markup\.table.*markup\.bold/,
         'Heading | not a row': /markup\.heading/,

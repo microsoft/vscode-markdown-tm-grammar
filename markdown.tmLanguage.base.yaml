@@ -143,18 +143,21 @@ repository:
   html-tags:
     patterns:
     - begin: (?i)(^|\G)\s*(?=<(?:{{rawTags}})(?:\s|$|>))
-      end: (?i)(.*)((</)({{rawTags}})(>))
+      end: (?i)(.*?)((</)({{rawTags}})(>))(.*)
       endCaptures:
-        '1': { patterns: [ {include: text.html.derivative} ]}
+        '1': &htmlContent { patterns: [ {include: text.html.derivative} ]}
         '2': {name: meta.tag.structure.$4.end.html}
         '3': {name: punctuation.definition.tag.begin.html}
         '4': {name: entity.name.tag.html}
         '5': {name: punctuation.definition.tag.end.html}
+        '6': *htmlContent
       patterns:
       - begin: (\s*|$)
         patterns:
         - {include: text.html.derivative}
         while: (?i)^(?!.*</(?:{{rawTags}})>)
+      # TextMate drops the inner rule if the host has no HTML grammar.
+      - {match: '.+'}
     # A block tag may be followed by text. Other tags must stand alone (CommonMark 4.6).
     - begin: (^|\G)[ ]{0,3}(?=(?i:</?(?:{{blockTags}})(?:\s|/?>|$))|{{htmlTag}}[ \t]*$)
       patterns:
@@ -191,9 +194,14 @@ repository:
   footnote-content:
     patterns:
     - {include: '#fenced_code_block'}
-    - {include: '#inline'}
-    - {include: text.html.derivative}
-    - *paragraphContinuation
+    # Recheck for fences and indented code before each line of prose.
+    - begin: (?=.)
+      while: (?!)
+      name: meta.paragraph.markdown
+      patterns:
+      - {include: '#inline'}
+      - {include: text.html.derivative}
+      - *paragraphContinuation
   link-def:
     captures:
       '1': {name: punctuation.definition.constant.markdown}
@@ -262,13 +270,20 @@ repository:
       patterns:
       - {include: source.yaml}
   table:
-    name: markup.table.markdown
-    # A header without outer pipes cannot be identified before its delimiter row.
-    # A list marker on this line leaves no preceding header for a delimiter.
-    begin: (^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?={{tableDelimiter}})(?<!{{listMarker}}[ \t]{1,4}))
-    beginCaptures:
-      '2': {name: punctuation.definition.table.markdown}
-    while: (^|\G)[ ]{0,3}(?![ \t]|>|#{1,6}\s|{{listMarker}}\s|{{fenceOpener}}|{{htmlInterrupt}})(?=[^|]*\|)
+    patterns:
+    # Only a delimiter confirms a table. Body rows may then contain just one cell.
+    - begin: (?:^|\G)[ ]{0,3}(?={{tableDelimiter}})(?<!{{listMarker}}[ \t]{1,4})
+      name: markup.table.markdown
+      while: (?:^|\G)[ ]{0,3}(?![ \t]|$|>|#{1,6}\s|{{listMarker}}\s|{{fenceOpener}}|{{thematicBreak}}|{{htmlInterrupt}})
+      patterns: [{include: '#table-cells'}]
+    # Highlight an outer-pipe header without treating subsequent prose as rows.
+    - begin: (?:^|\G)[ ]{0,3}(\|)(?=[^|].+\|[ \t]*$)
+      beginCaptures:
+        '1': {name: punctuation.definition.table.markdown}
+      name: markup.table.markdown
+      while: (?!)
+      patterns: [{include: '#table-cells'}]
+  table-cells:
     patterns:
     - match: \|
       name: punctuation.definition.table.markdown
@@ -281,6 +296,7 @@ repository:
         '1':
           patterns:
           - {include: '#inline'}
+          - {include: text.html.derivative}
   inline:
     patterns:
     - {include: '#ampersand'}
@@ -304,19 +320,21 @@ repository:
     comment: "Markdown will convert this for us. We match it so that the HTML grammar will not mark it up as invalid."
     match: '&(?!([a-zA-Z0-9]+|#[0-9]+|#x[0-9a-fA-F]+);)'
     name: meta.other.valid-ampersand.markdown
-  # No recursive tokenization or dynamic end pattern is needed for plain words.
+  # Retokenize plain words for injections only, without recursing into inline rules.
   simple-italic:
-    match: (?<!\w)([_*])(?<!\*\*)[^\W_]++(?:_++[^\W_]++)*+(\1)(?!\w|(?<=\*)\*)
+    match: (?<!\w)([_*])(?<!\*\*)([^\W_]++(?:_++[^\W_]++)*+)(\1)(?!\w|(?<=\*)\*)
     name: markup.italic.markdown
     captures:
       '1': {name: punctuation.definition.italic.markdown}
-      '2': {name: punctuation.definition.italic.markdown}
+      '2': {patterns: []}
+      '3': {name: punctuation.definition.italic.markdown}
   simple-bold:
-    match: (\*\*|__(?<!\w__))[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\1)(?!(?<=__)\w)
+    match: (\*\*|__(?<!\w__))([^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+)(\1)(?!(?<=__)\w)
     name: markup.bold.markdown
     captures:
       '1': {name: punctuation.definition.bold.markdown}
-      '2': {name: punctuation.definition.bold.markdown}
+      '2': {patterns: []}
+      '3': {name: punctuation.definition.bold.markdown}
   bold:
     # In a***b**c the first star is literal; keep balanced and split closers.
     begin: >

@@ -2928,6 +2928,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -2968,6 +2970,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -3008,6 +3012,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -3048,6 +3054,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -3088,6 +3096,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -3128,6 +3138,8 @@
               <dict>
                 <key>name</key>
                 <string>entity.name.section.markdown</string>
+                <key>patterns</key>
+                <array/>
               </dict>
               <key>3</key>
               <dict>
@@ -3281,7 +3293,7 @@
             <key>begin</key>
             <string>(?i)(^|\G)\s*(?=&lt;(?:pre|script|style|textarea)(?:\s|$|&gt;))</string>
             <key>end</key>
-            <string>(?i)(.*)((&lt;/)(pre|script|style|textarea)(&gt;))</string>
+            <string>(?i)(.*?)((&lt;/)(pre|script|style|textarea)(&gt;))(.*)</string>
             <key>endCaptures</key>
             <dict>
               <key>1</key>
@@ -3314,6 +3326,16 @@
                 <key>name</key>
                 <string>punctuation.definition.tag.end.html</string>
               </dict>
+              <key>6</key>
+              <dict>
+                <key>patterns</key>
+                <array>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
+                  </dict>
+                </array>
+              </dict>
             </dict>
             <key>patterns</key>
             <array>
@@ -3329,6 +3351,10 @@
                 </array>
                 <key>while</key>
                 <string>(?i)^(?!.*&lt;/(?:pre|script|style|textarea)&gt;)</string>
+              </dict>
+              <dict>
+                <key>match</key>
+                <string>.+</string>
               </dict>
             </array>
           </dict>
@@ -3608,18 +3634,29 @@
             <string>#fenced_code_block</string>
           </dict>
           <dict>
-            <key>include</key>
-            <string>#inline</string>
-          </dict>
-          <dict>
-            <key>include</key>
-            <string>text.html.derivative</string>
-          </dict>
-          <dict>
             <key>begin</key>
-            <string>\n</string>
+            <string>(?=.)</string>
             <key>while</key>
             <string>(?!)</string>
+            <key>name</key>
+            <string>meta.paragraph.markdown</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#inline</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>text.html.derivative</string>
+              </dict>
+              <dict>
+                <key>begin</key>
+                <string>\n</string>
+                <key>while</key>
+                <string>(?!)</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
@@ -6677,20 +6714,50 @@
       </dict>
       <key>table</key>
       <dict>
-        <key>name</key>
-        <string>markup.table.markdown</string>
-        <key>begin</key>
-        <string>(^|\G)[ ]{0,3}(?:(\|)(?=[^|].+\|\s*$)|(?=(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)(?&lt;!(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4}))</string>
-        <key>beginCaptures</key>
-        <dict>
-          <key>2</key>
+        <key>patterns</key>
+        <array>
           <dict>
+            <key>begin</key>
+            <string>(?:^|\G)[ ]{0,3}(?=(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)(?&lt;!(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})</string>
             <key>name</key>
-            <string>punctuation.definition.table.markdown</string>
+            <string>markup.table.markdown</string>
+            <key>while</key>
+            <string>(?:^|\G)[ ]{0,3}(?![ \t]|$|&gt;|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#table-cells</string>
+              </dict>
+            </array>
           </dict>
-        </dict>
-        <key>while</key>
-        <string>(^|\G)[ ]{0,3}(?![ \t]|&gt;|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))(?=[^|]*\|)</string>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)[ ]{0,3}(\|)(?=[^|].+\|[ \t]*$)</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.table.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.table.markdown</string>
+            <key>while</key>
+            <string>(?!)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#table-cells</string>
+              </dict>
+            </array>
+          </dict>
+        </array>
+      </dict>
+      <key>table-cells</key>
+      <dict>
         <key>patterns</key>
         <array>
           <dict>
@@ -6723,6 +6790,10 @@
                   <dict>
                     <key>include</key>
                     <string>#inline</string>
+                  </dict>
+                  <dict>
+                    <key>include</key>
+                    <string>text.html.derivative</string>
                   </dict>
                 </array>
               </dict>
@@ -6816,7 +6887,7 @@
       <key>simple-italic</key>
       <dict>
         <key>match</key>
-        <string>(?&lt;!\w)([_*])(?&lt;!\*\*)[^\W_]++(?:_++[^\W_]++)*+(\1)(?!\w|(?&lt;=\*)\*)</string>
+        <string>(?&lt;!\w)([_*])(?&lt;!\*\*)([^\W_]++(?:_++[^\W_]++)*+)(\1)(?!\w|(?&lt;=\*)\*)</string>
         <key>name</key>
         <string>markup.italic.markdown</string>
         <key>captures</key>
@@ -6828,6 +6899,11 @@
           </dict>
           <key>2</key>
           <dict>
+            <key>patterns</key>
+            <array/>
+          </dict>
+          <key>3</key>
+          <dict>
             <key>name</key>
             <string>punctuation.definition.italic.markdown</string>
           </dict>
@@ -6836,7 +6912,7 @@
       <key>simple-bold</key>
       <dict>
         <key>match</key>
-        <string>(\*\*|__(?&lt;!\w__))[^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+(\1)(?!(?&lt;=__)\w)</string>
+        <string>(\*\*|__(?&lt;!\w__))([^\W_]++(?:(?:_++|[ \t]++)[^\W_]++)*+)(\1)(?!(?&lt;=__)\w)</string>
         <key>name</key>
         <string>markup.bold.markdown</string>
         <key>captures</key>
@@ -6847,6 +6923,11 @@
             <string>punctuation.definition.bold.markdown</string>
           </dict>
           <key>2</key>
+          <dict>
+            <key>patterns</key>
+            <array/>
+          </dict>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.bold.markdown</string>
@@ -6891,7 +6972,7 @@
         )
       )
     )
-    | (?&lt;=\s)(?:\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
+    | (?&lt;=\s)(?:\*\*(?=[^*\s])(?:[^*\\]++|\\.|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_\\]++|\\.|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
     | (?&lt;=[^\W_])_++(?=[^\W_])
     | (?&lt;=\s)(?:\*++|_++)(?=\s)
     | (?!\k&lt;open&gt;).
@@ -7216,8 +7297,8 @@
       )
       | (?&lt;=[^\W_])_++(?=[^\W_])       # Intraword underscores
       | (?&lt;=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])(?=[^*]++(?&lt;=\S)\*(?!\*))  # Literal pair in *foo**bar*
-      | (?&lt;=\s)(?:\*\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*\*|___(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)___)
-      | (?:\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
+      | (?&lt;=\s)(?:\*\*\*(?=[^*\s])(?:[^*\\]++|\\.|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*\*|___(?=[^_\s])(?:[^_\\]++|\\.|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)___)
+      | (?:\*\*(?=[^*\s])(?:[^*\\]++|\\.|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_\\]++|\\.|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
       | (?&lt;=\s)(?:\*++|_++)(?=\s)
       | (?!\k&lt;open&gt;)(?:_|\*++)
       | [&lt;`\\\[]
