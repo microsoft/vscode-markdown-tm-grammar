@@ -199,6 +199,7 @@ repository:
   lists:
     patterns:
     {{lists}}
+{{listBodies}}
 {{listTabStops}}
   paragraph: &paragraph
     # Skip the task marker and plain leading words, leaving inline markup to the tokenizer.
@@ -531,7 +532,7 @@ repository:
   link-inline:
     captures:
       '1': {name: punctuation.definition.link.title.begin.markdown}
-      '2':
+      '2': &linkTitle
         name: string.other.link.title.markdown
         patterns:
         - {include: '#raw'}
@@ -587,16 +588,7 @@ repository:
   link-ref:
     captures:
       '1': {name: punctuation.definition.link.title.begin.markdown}
-      '2':
-        name: string.other.link.title.markdown
-        patterns:
-        - {include: '#raw'}
-        - {include: '#simple-bold'}
-        - {include: '#simple-italic'}
-        - {include: '#bold'}
-        - {include: '#italic'}
-        - {include: '#strikethrough'}
-        - {include: '#image-inline'}
+      '2': *linkTitle
       '4': {name: punctuation.definition.link.title.end.markdown}
       '5': {name: punctuation.definition.constant.begin.markdown}
       '6': {name: constant.other.reference.link.markdown}

@@ -214,7 +214,7 @@
       <key>fenced_code_block_css</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(css|css.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(css|css\.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -486,7 +486,7 @@
       <key>fenced_code_block_ruby</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile\.lock|Thorfile|Puppetfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -796,7 +796,7 @@
       <key>fenced_code_block_coffee</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(coffee|Cakefile|coffee.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(coffee|Cakefile|coffee\.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1714,7 +1714,7 @@
       <key>fenced_code_block_shell</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|\.textmate_init)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2493,7 +2493,7 @@
         <array>
           <dict>
             <key>begin</key>
-            <string>\G(`{3,}|~{3,})[ \t]*(?=(\{[ \t]*+(?!\.|(?i:r)(?=[ \t:,{?}]))(?!(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.(?i:css|css.erb|html|htm|shtml|xhtml|inc|tmpl|tpl|ini|conf|java|bsh|lua|Makefile|makefile|GNUmakefile|OCamlMakefile|perl|pl|pm|pod|t|PL|psgi|vcl|r|s|Rprofile|ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile.lock|Thorfile|Puppetfile|php|php3|php4|php5|phpt|phtml|aw|ctp|sql|ddl|dml|vb|xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml|xsl|xslt|yaml|yml|bat|batch|dosbatch|clj|cljs|clojure|coffee|Cakefile|coffee.erb|c|h|cpp|c\+\+|cxx|patch|diff|rej|dockerfile|Dockerfile|COMMIT_EDITMSG|MERGE_MSG|git-rebase-todo|go|golang|groovy|gvy|jade|pug|gitignore|ignore|js|jsx|javascript|es6|mjs|cjs|dataviewjs|regexp|json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions|jsonc|jsonl|jsonlines|less|objectivec|objective-c|mm|objc|obj-c|m|h|swift|scss|perl6|p6|pl6|pm6|nqp|powershell|ps1|psm1|psd1|pwsh|python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi|julia|re|rust|rs|scala|sbt|shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|.textmate_init|typescript|ts|cts|mts|tsx|cs|csharp|c#|fs|fsharp|f#|dart|handlebars|hbs|markdown|md|juliamarkdown|math|hlsl|properties|raku|shaderlab|log|erlang|elixir|latex|tex|bibtex|twig|yang|abap|restructuredtext|rst)(?=[ \t:,{?}])).*))</string>
+            <string>\G(`{3,}|~{3,})[ \t]*(?=(\{[ \t]*+(?!\.|(?i:r)(?=[ \t:,{?}]))(?!(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.(?i:css|css\.erb|html|htm|shtml|xhtml|inc|tmpl|tpl|ini|conf|java|bsh|lua|Makefile|makefile|GNUmakefile|OCamlMakefile|perl|pl|pm|pod|t|PL|psgi|vcl|r|s|Rprofile|ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile\.lock|Thorfile|Puppetfile|php|php3|php4|php5|phpt|phtml|aw|ctp|sql|ddl|dml|vb|xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml|xsl|xslt|yaml|yml|bat|batch|dosbatch|clj|cljs|clojure|coffee|Cakefile|coffee\.erb|c|h|cpp|c\+\+|cxx|patch|diff|rej|dockerfile|Dockerfile|COMMIT_EDITMSG|MERGE_MSG|git-rebase-todo|go|golang|groovy|gvy|jade|pug|gitignore|ignore|js|jsx|javascript|es6|mjs|cjs|dataviewjs|regexp|json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions|jsonc|jsonl|jsonlines|less|objectivec|objective-c|mm|objc|obj-c|m|h|swift|scss|perl6|p6|pl6|pm6|nqp|powershell|ps1|psm1|psd1|pwsh|python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi|julia|re|rust|rs|scala|sbt|shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|\.textmate_init|typescript|ts|cts|mts|tsx|cs|csharp|c#|fs|fsharp|f#|dart|handlebars|hbs|markdown|md|juliamarkdown|math|hlsl|properties|raku|shaderlab|log|erlang|elixir|latex|tex|bibtex|twig|yang|abap|restructuredtext|rst)(?=[ \t:,{?}])).*))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3464,24 +3464,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-2</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-2</string>
               </dict>
             </array>
           </dict>
@@ -3503,24 +3487,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -3542,20 +3510,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -3577,24 +3533,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-1</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-1</string>
               </dict>
             </array>
           </dict>
@@ -3616,24 +3556,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-2</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-2</string>
               </dict>
             </array>
           </dict>
@@ -3655,24 +3579,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -3694,20 +3602,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -3729,24 +3625,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -3768,20 +3648,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -3803,24 +3671,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-1</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-1</string>
               </dict>
             </array>
           </dict>
@@ -3842,24 +3694,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-2</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-2</string>
               </dict>
             </array>
           </dict>
@@ -3881,24 +3717,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -3920,20 +3740,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -3955,24 +3763,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-1</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-1</string>
               </dict>
             </array>
           </dict>
@@ -3994,24 +3786,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-2</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-2</string>
               </dict>
             </array>
           </dict>
@@ -4033,24 +3809,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -4072,20 +3832,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -4107,24 +3855,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-1</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-1</string>
               </dict>
             </array>
           </dict>
@@ -4146,24 +3878,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-2</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-2</string>
               </dict>
             </array>
           </dict>
@@ -4185,24 +3901,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-3</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-3</string>
               </dict>
             </array>
           </dict>
@@ -4224,20 +3924,8 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-0</string>
               </dict>
             </array>
           </dict>
@@ -4259,26 +3947,110 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>begin</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>while</key>
-                <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
-                <key>name</key>
-                <string>markup.raw.block.markdown</string>
-              </dict>
-              <dict>
                 <key>include</key>
-                <string>#list-tab-1</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#nested-block</string>
-              </dict>
-              <dict>
-                <key>include</key>
-                <string>#container-paragraph</string>
+                <string>#list-body-1</string>
               </dict>
             </array>
+          </dict>
+        </array>
+      </dict>
+      <key>list-body-0</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
+            <key>name</key>
+            <string>markup.raw.block.markdown</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#nested-block</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>list-body-1</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>name</key>
+            <string>markup.raw.block.markdown</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#list-tab-1</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#nested-block</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>list-body-2</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>name</key>
+            <string>markup.raw.block.markdown</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#list-tab-2</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#nested-block</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>list-body-3</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>while</key>
+            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <key>name</key>
+            <string>markup.raw.block.markdown</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#list-tab-3</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#nested-block</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#container-paragraph</string>
           </dict>
         </array>
       </dict>

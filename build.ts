@@ -34,7 +34,7 @@ const languages: Language[] = [
     { name: 'clojure', language: 'clojure', identifiers: ['clj', 'cljs', 'clojure'], source: 'source.clojure' },
     { name: 'coffee', language: 'coffee', identifiers: ['coffee', 'Cakefile', 'coffee.erb'], source: 'source.coffee' },
     { name: 'c', language: 'c', identifiers: ['c', 'h'], source: 'source.c' },
-    { name: 'cpp', language: 'cpp', identifiers: ['cpp', 'c\\+\\+', 'cxx'], source: 'source.cpp', additionalContentName: ['source.cpp'] },
+    { name: 'cpp', language: 'cpp', identifiers: ['cpp', 'c++', 'cxx'], source: 'source.cpp', additionalContentName: ['source.cpp'] },
     { name: 'diff', language: 'diff', identifiers: ['patch', 'diff', 'rej'], source: 'source.diff' },
     { name: 'dockerfile', language: 'dockerfile', identifiers: ['dockerfile', 'Dockerfile'], source: 'source.dockerfile' },
     { name: 'git_commit', identifiers: ['COMMIT_EDITMSG', 'MERGE_MSG'], source: 'text.git-commit' },
@@ -89,7 +89,8 @@ const languages: Language[] = [
 // Only the first class selects a language. Dots in IDs and quoted values are not classes.
 const chunk = String.raw`(?i:r)(?=[ \t:,{?}])`;
 const firstClass = String.raw`(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.`;
-const identifiers = languages.flatMap(language => language.identifiers).join('|');
+const identifierPattern = (ids: string[]) => ids.map(id => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const identifiers = identifierPattern(languages.flatMap(language => language.identifiers));
 // Reject unknown classes once rather than scanning long attributes for every language.
 const unknownAttributes = String.raw`\{[ \t]*+(?!\.|${chunk})(?!${firstClass}(?i:${identifiers})(?=[ \t:,{?}]))`;
 
@@ -98,7 +99,7 @@ const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name,
     // Braces require a dot before the language (MkDocs/Codebraid), except for R Markdown chunks.
     const prefix = '\\{[ \\t]*+' + (name === 'r' ? `(?:(?=${chunk})|${firstClass})` : `(?!${chunk})${firstClass}`);
     return `fenced_code_block_${name}:
-  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifiers.join('|')})([ \\t:,{?].*)?(?(2)\\}(?:[ \\t].*)?))$
+  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifierPattern(identifiers)})([ \\t:,{?].*)?(?(2)\\}(?:[ \\t].*)?))$
   beginCaptures:
     '1': {name: 'punctuation.definition.markdown'}
     '3': {name: 'fenced_code.block.language.markdown'}
@@ -110,23 +111,10 @@ ${indent(1, scopes)}
 `;
 };
 
-const indent = (count: number, text: string): string => {
-    const indentStr = new Array(count + 1).join('  ');
-    return text.replace(/^/gm, indentStr);
-};
+const indent = (count: number, text: string) => text.replace(/^/gm, '  '.repeat(count));
 
-const fencedCodeBlockInclude = (name: string): string =>
-    `- { include: '#fenced_code_block_${name}' }`;
-
-const fencedCodeBlockDefinitions = (): string =>
-    languages
-        .map(fencedCodeBlockDefinition)
-        .join('\n');
-
-const fencedCodeBlockIncludes = (): string =>
-    languages
-        .map(language => fencedCodeBlockInclude(language.name))
-        .join('\n');
+const languageIncludes = languages.map(({ name }) => `- { include: '#fenced_code_block_${name}' }`).join('\n');
+const languageDefinitions = languages.map(fencedCodeBlockDefinition).join('\n');
 
 const blockTags = 'address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul';
 const rawTags = 'pre|script|style|textarea';
@@ -202,6 +190,19 @@ const listTabStops = [1, 2, 3].map(rest => [
     tabbedList(rest, `[ ]{0,${rest - 1}}${listMarker}\\s`),
 ]);
 
+// Only the position within a tab stop affects the body. A tab that crosses
+// the content column already supplies part of a code indent.
+const listBodies = [0, 1, 2, 3].map(rest => {
+    const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
+    return `list-body-${rest}:
+  patterns:
+  - begin: ${code}
+    while: ${code}
+    name: markup.raw.block.markdown${rest ? `\n  - {include: '#list-tab-${rest}'}` : ''}
+  - {include: '#nested-block'}
+  - {include: '#container-paragraph'}`;
+});
+
 // Group markers by content column: a while rule cannot calculate the width of
 // a captured marker or expand tabs. Each tab advances to the next four-column stop.
 const lists: string[] = [];
@@ -235,55 +236,42 @@ for (const ordered of [false, true]) {
         const rest = width % 4;
         const indent = (stops ? `${codeIndent}{${stops}}` : '')
             + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
-        // A tab that crosses the content column already supplies part of a code indent.
-        const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
         // Leave lazy indentation for the paragraph so only real content indentation advances \G.
         lists.push(`- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
   beginCaptures:
     '1': {name: punctuation.definition.list.begin.markdown}
   name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
   while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?={{codeIndent}}|[ ]*+(?!>|{{lazyBreak}}))
-  patterns:
-  - begin: ${code}
-    while: ${code}
-    name: markup.raw.block.markdown${rest ? `\n  - {include: '#list-tab-${rest}'}` : ''}
-  - {include: '#nested-block'}
-  - {include: '#container-paragraph'}`);
+  patterns: [{include: '#list-body-${rest}'}]`);
     }
 }
 
 const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
-    text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, fencedCodeBlockIncludes()));
-    text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, fencedCodeBlockDefinitions()));
-    text = text.replaceAll('{{unknownAttributes}}', unknownAttributes);
-    text = text.replaceAll('{{fenceWhile}}', '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)');
+    text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, languageIncludes));
+    text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, languageDefinitions));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
+    text = text.replace(/\s*\{\{listBodies\}\}/, '\n' + indent(1, listBodies.join('\n')));
     text = text.replace(/\s*\{\{listTabStops\}\}/, '\n' + listTabStops.map((rules, i) =>
         `  list-tab-${i + 1}:\n    patterns:\n${indent(2, rules.join('\n'))}`).join('\n'));
-    text = text.replaceAll('{{blockTags}}', blockTags);
-    text = text.replaceAll('{{rawTags}}', rawTags);
-    text = text.replaceAll('{{htmlTag}}', htmlTag);
-    text = text.replaceAll('{{inlineBeforeHtml}}', inlineBeforeHtml);
-    text = text.replaceAll('{{wrappedTag}}', wrappedTag);
-    text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
-    text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);
-    text = text.replaceAll('{{listMarker}}', listMarker);
-    text = text.replaceAll('{{fenceOpener}}', fenceOpener);
-    text = text.replaceAll('{{thematicBreak}}', thematicBreak);
-    text = text.replaceAll('{{blockBreak}}', paragraphBreak(`${listBoundary}|${setext}`));
-    text = text.replaceAll('{{lazyBreak}}', paragraphBreak(listBoundary));
-    text = text.replaceAll('{{paragraphBreak}}', paragraphBreak(paragraphBoundary));
-    text = text.replaceAll('{{quoteParagraphBreak}}', paragraphBreak(quoteBoundary));
-    text = text.replaceAll('{{codeIndent}}', codeIndent);
-    text = text.replaceAll('{{quotePadding}}', quotePadding);
-    text = text.replaceAll('{{linkDefinition}}', linkDefinition);
-    text = text.replaceAll('{{paragraphPrefix}}', paragraphPrefix);
-    text = text.replaceAll('{{intrawordStars}}', intrawordStars);
-    text = text.replaceAll('{{literalRun}}', literalRun);
-    text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
-    text = text.replaceAll('{{linkLabel}}', linkLabel);
+
+    const substitutions: Record<string, string> = {
+        unknownAttributes, fenceOpener, tableDelimiter, listMarker, thematicBreak,
+        fenceWhile: '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)',
+        blockTags, rawTags, htmlTag, inlineBeforeHtml, wrappedTag, htmlInterrupt,
+        blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
+        lazyBreak: paragraphBreak(listBoundary),
+        paragraphBreak: paragraphBreak(paragraphBoundary),
+        quoteParagraphBreak: paragraphBreak(quoteBoundary),
+        codeIndent, quotePadding, linkDefinition, paragraphPrefix, intrawordStars, literalRun, codeOrTicks, linkLabel,
+    };
+    text = text.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => {
+        if (!Object.hasOwn(substitutions, key)) {
+            throw new Error(`Unknown grammar placeholder: ${placeholder}`);
+        }
+        return substitutions[key];
+    });
 
     const grammar = yaml.load(text);
     const out = plist.build(grammar as plist.PlistObject);

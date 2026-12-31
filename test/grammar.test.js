@@ -26,9 +26,10 @@ suite('Markdown scopes', () => {
             fs.writeFileSync(file, lines.join('\n'));
             const tokens = await commands.executeCommand('_workbench.captureSyntaxTokens', Uri.file(file));
             for (const [text, pattern] of Object.entries(expected)) {
-                const token = tokens.find(token => token.c.trim() === text);
-                assert.ok(token, `Missing token: ${text}`);
-                assert.match(token.t, pattern, `${text}: ${token.t}`);
+                const matches = tokens.filter(token => token.c.trim() === text);
+                const patterns = Array.isArray(pattern) ? pattern : [pattern];
+                assert.equal(matches.length, patterns.length, `Occurrences of ${text}`);
+                matches.forEach((token, i) => assert.match(token.t, patterns[i], `${text} (${i + 1}): ${token.t}`));
             }
         });
     }
@@ -67,7 +68,7 @@ suite('Markdown scopes', () => {
     ], {
         'bar ` end](url)': /meta\.paragraph\.markdown$/,
         'bar ` end][target]': /meta\.paragraph\.markdown$/,
-        'option`': /meta\.link\.reference\.markdown string\.other\.link\.title/,
+        'option`': [/meta\.link\.reference\.markdown string\.other\.link\.title/, /meta\.link\.reference\.def.*constant\.other\.reference/],
         '/dest': /meta\.link\.reference\.def.*markup\.underline\.link/,
     });
 
@@ -76,7 +77,7 @@ suite('Markdown scopes', () => {
         '1. [ ] open', '       **ordered**', '-   [X] checked',
         '', '[two words]: /url', '[note: use `npm i` and **bold** first]', '[see <https://a.b/c> for *more*]',
     ], {
-        'two words': /meta\.link\.reference\.markdown string\.other\.link\.title/,
+        'two words': [/meta\.link\.reference\.markdown string\.other\.link\.title/, /meta\.link\.reference\.def.*constant\.other\.reference/],
         'with\ttab': /meta\.link\.reference\.markdown string\.other\.link\.title/,
         'a\\] b': /meta\.link\.reference\.markdown/,
         '[ ]': /meta\.paragraph\.markdown$/,
@@ -96,7 +97,11 @@ suite('Markdown scopes', () => {
         '- first', '  [x] is a reference', '', '  [X] second paragraph', '',
         '1. [x] task', '[x] lazy reference', '   - [ ] nested', '', '[x]: /target',
     ], {
-        x: /markup\.list\.unnumbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
+        x: [
+            /markup\.list\.unnumbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
+            /markup\.list\.numbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
+            /meta\.link\.reference\.def.*constant\.other\.reference/,
+        ],
         X: /markup\.list\.unnumbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
         '[x] task': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
         'lazy reference': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
@@ -561,7 +566,7 @@ suite('Markdown scopes', () => {
         'GHI -->': /comment\.block\.html/,
         after: /markup\.italic/,
         JKL: /meta\.paragraph\.markdown$/,
-        ordinary: /meta\.paragraph\.markdown$/,
+        ordinary: [/meta\.paragraph\.markdown$/, /meta\.paragraph\.markdown$/],
         Resumed: /markup\.heading/,
         src: /entity\.other\.attribute-name\.html/,
         'some *text* here': /string\.quoted\.double\.html/,
@@ -687,7 +692,7 @@ suite('Markdown scopes', () => {
         '> first', '*-*', 'quoted', '', '- second', '=-=', 'listed', '_ _ _', 'outside',
     ], {
         '*-*': /comment\.block\.html/,
-        '=-=': /comment\.block\.html/,
+        '=-=': [/comment\.block\.html/, /markup\.list.*meta\.paragraph/],
         'end -->': /comment\.block\.html/,
         quoted: /markup\.quote.*meta\.paragraph/,
         listed: /markup\.list.*meta\.paragraph/,
@@ -742,7 +747,7 @@ suite('Markdown scopes', () => {
         '', '<img', '', '# Recovered',
     ], {
         disabled: /entity\.other\.attribute-name\.html/,
-        '/>': /punctuation\.definition\.tag\.end\.html/,
+        '/>': [/punctuation\.definition\.tag\.end\.html/, /punctuation\.definition\.tag\.end\.html/],
         outside: /markup\.bold/,
         continued: /string\.quoted\.double\.html/,
         src: /entity\.other\.attribute-name\.html/,
@@ -766,7 +771,7 @@ suite('Markdown scopes', () => {
         second: /string\.quoted\.double\.html/,
         after: /markup\.bold/,
         value: /string\.quoted\.single\.html/,
-        em: /entity\.name\.tag\.html/,
+        em: [/meta\.tag\.inline\.em\.start.*entity\.name\.tag\.html/, /meta\.tag\.inline\.em\.end.*entity\.name\.tag\.html/],
         two: /string\.quoted\.double\.html/,
         link: /meta\.link\.inline/,
         four: /markup\.list.*string\.quoted\.double\.html/,
@@ -801,7 +806,7 @@ suite('Markdown scopes', () => {
         'last | **tail**', '# Heading | not a row', '', 'ordinary | text',
         '', 'A | B', '--- | ---', '<div>block | not a row</div>', '**literal**',
     ], {
-        'A | B': /meta\.paragraph\.markdown$/,
+        'A | B': [/meta\.paragraph\.markdown$/, /meta\.paragraph\.markdown$/],
         ':--': /punctuation\.separator\.table/,
         '--:': /punctuation\.separator\.table/,
         left: /markup\.table.*markup\.italic/,
@@ -850,6 +855,24 @@ suite('Markdown scopes', () => {
         26: /meta\.embedded\.block\.r /,
         27: /meta\.embedded\.block\.r /,
         28: /meta\.embedded\.block\.python /,
+    });
+
+    check('punctuation in fence language identifiers is literal', [
+        '```{#id .css.erb}', '31', '```', '```{#id .cssXerb}', '32', '```',
+        '```coffee.erb', '33', '```', '```{.coffeeXerb}', '34', '```',
+        '```{#id .Berksfile.lock}', '35', '```', '```{#id .BerksfileXlock}', '36', '```',
+        '```.textmate_init', '37', '```', '```{#id .ztextmate_init}', '38', '```',
+        '```{.c++}', '39', '```',
+    ], {
+        31: /meta\.embedded\.block\.css\b/,
+        32: /markup\.fenced_code\.block\.markdown$/,
+        33: /meta\.embedded\.block\.coffee\b/,
+        34: /markup\.fenced_code\.block\.markdown$/,
+        35: /meta\.embedded\.block\.ruby\b/,
+        36: /markup\.fenced_code\.block\.markdown$/,
+        37: /meta\.embedded\.block\.shellscript\b/,
+        38: /markup\.fenced_code\.block\.markdown$/,
+        39: /meta\.embedded\.block\.cpp\b/,
     });
 
     check('additional built-in fence languages', [
