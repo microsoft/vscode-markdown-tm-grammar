@@ -32,7 +32,6 @@ repository:
     - {include: '#heading'}
     - {include: '#quoted-paragraph'}
     - {include: '#blockquote'}
-    - {include: '#empty-fence'}
     - {include: '#fenced_code_block'}
     - {include: '#raw_block'}
     - {include: '#footnote-def'}
@@ -64,6 +63,11 @@ repository:
     - {include: '#container-paragraph'}
 {{languageDefinitions}}
   fenced_code_block:
+    # External grammars also include this rule directly.
+    patterns:
+    - {include: '#empty-fence'}
+    - {include: '#fence-with-info'}
+  fence-with-info:
     # Only dispatch language rules on fence lines. Each child stays active until
     # a matching run (same character, at least as long) exposes the closing fence.
     begin: (?:^|\G)[ ]{0,3}(?={{fenceOpener}})
@@ -168,7 +172,6 @@ repository:
     - begin: (?:^|\G)[ \t]*$
       while: (?:^|\G)(?={{codeIndent}})
       patterns: [{include: '#raw_block'}]
-    - {include: '#empty-fence'}
     - {include: '#fenced_code_block'}
     - {include: '#inline'}
     - {include: text.html.derivative}
@@ -196,6 +199,7 @@ repository:
   lists:
     patterns:
     {{lists}}
+{{listTabStops}}
   paragraph: &paragraph
     # Skip the task marker and plain leading words, leaving inline markup to the tokenizer.
     begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{paragraphPrefix}}
@@ -293,9 +297,10 @@ repository:
       '1': {name: punctuation.definition.bold.markdown}
       '2': {name: punctuation.definition.bold.markdown}
   bold:
+    # In a***b**c the first star is literal; keep balanced and split closers.
     begin: >
       (?x)
-      (?<open>(\*\*(?=\*{0,2}[^\s\p{P}\p{S}])|(?<!\w)\*\*|(?<!\w)\b__))(?=\S)
+      (?<open>(\*\*(?=\*{0,2}[^\s\p{P}\p{S}])(?!\*[^*]++(?<=\S)\*\*(?!\*))|(?<!\w)\*\*|(?<!\w)\b__))(?=\S)
       (?=
         (
           (?<=\*\*)\*\*(?=[^*\s])[^*]++(?<=\S)\*\*(?=\*\*)  # Nested strong emphasis
@@ -333,7 +338,7 @@ repository:
           )
           | (?<=\s)\*\*(?=[^*\s])[^*]++(?<=\S)\*\*   # Nested strong
           | (?<=[^\W_])_++(?=[^\W_])
-          | (?<=\s)(?:\*++|\k<open>)(?=\s)
+          | {{literalRun}}
           | (?!\k<open>).
         )++
         (?<=\S)(?=__\b|___|\*\*)(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])\k<open>
@@ -343,7 +348,7 @@ repository:
     end: (?<=\S)(?!(?<=\*\*)\G\*\*)(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])(?!(?<=\w)_++[^\W_])(\1)
     name: markup.bold.markdown
     patterns:
-    - match: (?<=\s)\*++(?=\s)
+    - match: '{{literalRun}}'
     # In **a*b**c* the pair closes bold before the final star can close italics.
     - match: (?<!\*)\*(?=[^\s\p{P}\p{S}][^*]*+{{intrawordStars}})
     - applyEndPatternLast: 1
@@ -475,7 +480,7 @@ repository:
             | {{intrawordStars}}(?=[^*]++(?<=\S)\*(?!\*))  # Literal pair in *foo**bar*
             | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
             | __(?=[^_\s])[^_]++(?<=\S)__
-            | (?<=\s)(?:\*++|\k<open>)(?=\s)
+            | {{literalRun}}
             | (?!\k<open>)(?:_|\*++)
             | [<`\\\[]
           )++
@@ -487,7 +492,7 @@ repository:
     end: (?<=\S)(?!\G\*)(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])(?!(?<=\w)_++[^\W_])(\1)(?!(?<=\*)\*[^*\s\p{P}\p{S}])
     name: markup.italic.markdown
     patterns:
-    - match: (?<=\s)\*++(?=\s)
+    - match: '{{literalRun}}'
     - match: '{{intrawordStars}}(?=[^*]++(?<=\S)\*(?!\*))'
     - applyEndPatternLast: 1
       begin: (?=<[^>]*?>)

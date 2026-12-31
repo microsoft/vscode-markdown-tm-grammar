@@ -163,6 +163,7 @@ const linkDefinition = [
     String.raw`[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$`,
 ].join('');
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
+const literalRun = String.raw`(?<=\s)(?:\*++|_++)(?=\s)`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
 const linkLabel = String.raw`(?<square>(?:[^\[\]\\\x60]|\\.|\[\g<square>\]|${codeOrTicks})*+)`;
@@ -189,6 +190,18 @@ const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}
       patterns: [ {include: '#inline'}, {include: text.html.derivative} ]
     '4': {name: punctuation.definition.heading.markdown}`).join('\n');
 
+// If the parent consumed a tab past its content column, start the child at the
+// tab stop. On later lines the same columns can be supplied by spaces instead.
+// Stop before an outdented block: it belongs to the parent, not this tab stop.
+const tabbedList = (rest: number, marker: string, minimum = rest) => String.raw`- begin: \G(?<=\t)(?=${marker})
+  while: ^\G|\G(?:$|(?:(?<=\t)|[ ]{${4 - rest}})(?=[ ]{${minimum}}|[ ]{0,${minimum - 1}}\t))
+  patterns:
+  - {match: '\G[ ]{${rest}}.*', name: markup.raw.block.markdown}
+  - {include: '#nested-block'}`;
+const listTabStops = [1, 2, 3].map(rest => [
+    tabbedList(rest, `[ ]{0,${rest - 1}}${listMarker}\\s`),
+]);
+
 // Group markers by content column: a while rule cannot calculate the width of
 // a captured marker or expand tabs. Each tab advances to the next four-column stop.
 const lists: string[] = [];
@@ -213,6 +226,11 @@ for (const ordered of [false, true]) {
         }
     }
     for (const [width, patterns] of starts) {
+        // Only a two-column bullet can continue below the parent's code column
+        // when the tab supplied just one extra column.
+        if (width === 2) {
+            listTabStops[2].unshift(tabbedList(3, `(?:${patterns.join('|')})`, 2));
+        }
         const stops = Math.floor(width / 4);
         const rest = width % 4;
         const indent = (stops ? `${codeIndent}{${stops}}` : '')
@@ -228,7 +246,7 @@ for (const ordered of [false, true]) {
   patterns:
   - begin: ${code}
     while: ${code}
-    name: markup.raw.block.markdown
+    name: markup.raw.block.markdown${rest ? `\n  - {include: '#list-tab-${rest}'}` : ''}
   - {include: '#nested-block'}
   - {include: '#container-paragraph'}`);
     }
@@ -242,6 +260,8 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{fenceWhile}}', '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)');
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
+    text = text.replace(/\s*\{\{listTabStops\}\}/, '\n' + listTabStops.map((rules, i) =>
+        `  list-tab-${i + 1}:\n    patterns:\n${indent(2, rules.join('\n'))}`).join('\n'));
     text = text.replaceAll('{{blockTags}}', blockTags);
     text = text.replaceAll('{{rawTags}}', rawTags);
     text = text.replaceAll('{{htmlTag}}', htmlTag);
@@ -261,6 +281,7 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{linkDefinition}}', linkDefinition);
     text = text.replaceAll('{{paragraphPrefix}}', paragraphPrefix);
     text = text.replaceAll('{{intrawordStars}}', intrawordStars);
+    text = text.replaceAll('{{literalRun}}', literalRun);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
     text = text.replaceAll('{{linkLabel}}', linkLabel);
 

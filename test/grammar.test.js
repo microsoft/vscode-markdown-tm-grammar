@@ -184,6 +184,29 @@ suite('Markdown scopes', () => {
         outercode: /^text\.html\.markdown markup\.raw\.block/,
     });
 
+    check('a tab before a nested marker contributes its full width to the child indent', [
+        '- outer', '  \t- child', '', '        **mixed**', '', '          code',
+        '', '    parent', '', '  - sibling', '', '        raw', '',
+        '- outer', '    - child', '', '        **spaced**', '',
+        '- outer', '\t- child', '', '        **tabbed**', '', '\t  **continued**',
+        '', '1. outer', '\t- child', '', '      **short**', '', '         **ordered**',
+        '', '1. outer', '\t1. child', '', '      ```js', '   42', '   ```',
+        '', '- outer', '\t1. child', '', '          **numbered**',
+    ], {
+        mixed: /(markup\.list\.unnumbered\.markdown ){2}.*markup\.bold/,
+        code: /(markup\.list\.unnumbered\.markdown ){2}markup\.raw\.block/,
+        parent: /^text\.html\.markdown markup\.list\.unnumbered\.markdown meta\.paragraph/,
+        sibling: /^text\.html\.markdown (markup\.list\.unnumbered\.markdown ){2}meta\.paragraph/,
+        raw: /(markup\.list\.unnumbered\.markdown ){2}markup\.raw\.block/,
+        spaced: /(markup\.list\.unnumbered\.markdown ){2}.*markup\.bold/,
+        tabbed: /(markup\.list\.unnumbered\.markdown ){2}.*markup\.bold/,
+        continued: /(markup\.list\.unnumbered\.markdown ){2}.*markup\.bold/,
+        short: /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.bold/,
+        ordered: /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.bold/,
+        42: /^text\.html\.markdown markup\.list\.numbered\.markdown markup\.fenced_code.*meta\.embedded\.block\.javascript/,
+        numbered: /markup\.list\.unnumbered.*markup\.list\.numbered.*markup\.bold/,
+    });
+
     check('only paragraph continuations can omit list indentation', [
         '1. item', '  continued', 'unindented', '   - **child**', '', '  outside', '',
         '2. item', '  # Heading', '', '- first', 'lazy *text*', '', 'after', '',
@@ -328,12 +351,15 @@ suite('Markdown scopes', () => {
     check('quoted link definitions do not start lazy paragraphs', [
         '> [ref]: /url', 'outside', '', '> > [label]: <a b> "title"', 'separate', '',
         '> [label]: not a destination', 'continued', '', '> [^note]: footnote', 'lazy',
+        '', '> [^n]: note', '>     **wrapped**', '>', '>     **literal**',
     ], {
         '/url': /markup\.quote.*meta\.link\.reference\.def/,
         outside: /^text\.html\.markdown meta\.paragraph/,
         separate: /^text\.html\.markdown meta\.paragraph/,
         continued: /markup\.quote.*meta\.paragraph/,
         lazy: /markup\.quote.*meta\.paragraph/,
+        wrapped: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        '**literal**': /markup\.quote\.markdown markup\.raw\.block\.markdown$/,
     });
 
     check('four spaces cannot interrupt an open quote paragraph', [
@@ -465,12 +491,16 @@ suite('Markdown scopes', () => {
         'not__either__': /meta\.paragraph\.markdown$/,
     });
 
-    check('literal star runs and shared emphasis closers', [
+    check('literal delimiter runs and shared emphasis closers', [
         '**one **** two**', '*three ** four*', '*five** after', '*six**',
+        '_one __ two_', '__three ____ four__', '_five ___ six_',
         '*outer **inner***tail', '*foo**bar', '*before**adjacent**',
     ], {
         'one **** two': /markup\.bold\.markdown$/,
         'three ** four': /markup\.italic\.markdown$/,
+        'one __ two': /markup\.italic\.markdown$/,
+        'three ____ four': /markup\.bold\.markdown$/,
+        'five ___ six': /markup\.italic\.markdown$/,
         five: /markup\.italic\.markdown$/,
         '* after': /meta\.paragraph\.markdown$/,
         six: /markup\.italic\.markdown$/,
@@ -478,6 +508,20 @@ suite('Markdown scopes', () => {
         tail: /meta\.paragraph\.markdown$/,
         '*foo**bar': /meta\.paragraph\.markdown$/,
         adjacent: /meta\.paragraph\.markdown markup\.bold/,
+    });
+
+    check('intraword triple stars leave an unmatched leading star literal', [
+        'a***b**c', 'd***two words** after', 'e***both***f', 'g****double****h', 'i***inner* rest**',
+    ], {
+        'a*': /meta\.paragraph\.markdown$/,
+        b: /meta\.paragraph\.markdown markup\.bold\.markdown$/,
+        'd*': /meta\.paragraph\.markdown$/,
+        'two words': /meta\.paragraph\.markdown markup\.bold\.markdown$/,
+        after: /meta\.paragraph\.markdown$/,
+        both: /markup\.bold.*markup\.italic/,
+        double: /markup\.bold.*markup\.bold/,
+        inner: /markup\.bold.*markup\.italic/,
+        rest: /markup\.bold\.markdown$/,
     });
 
     check('intraword stars do not split emphasis or borrow a bold closer', [
@@ -884,11 +928,15 @@ suite('Markdown scopes', () => {
     check('only matching fences close the embedded grammar', [
         '````md', '```js', '42', '```', '**nested**', '`````', '# Outside',
         '', '> ```unknown', '> js', '> plain', '> ```', '', '- ~~~ts', '  ```', '  99', '  ~~~',
+        '', '```  ', '**literal**', '```', '~~~', '*raw*', '~~~', '**resumed**',
     ], {
         42: /meta\.embedded\.block\.markdown .*meta\.embedded\.block\.javascript/,
         nested: /meta\.embedded\.block\.markdown .*markup\.bold/,
         Outside: /^text\.html\.markdown markup\.heading/,
         plain: /markup\.quote.*markup\.fenced_code\.block\.markdown$/,
         99: /markup\.list.*meta\.embedded\.block\.typescript/,
+        '**literal**': /markup\.fenced_code\.block\.markdown$/,
+        '*raw*': /markup\.fenced_code\.block\.markdown$/,
+        resumed: /meta\.paragraph\.markdown markup\.bold/,
     });
 });
