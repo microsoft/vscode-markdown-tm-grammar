@@ -21,7 +21,9 @@ repository:
   block:
     patterns:
     - {include: '#nested-block'}
-    - {include: '#paragraph'}
+    # An explicit quote underline ends the paragraph; a lazy one is still text.
+    - {match: '\G(?!^)[ ]{0,3}{{setext}}', name: meta.paragraph.markdown}
+    - {include: '#container-paragraph'}
   nested-block:
     patterns:
     - {include: '#separator'}

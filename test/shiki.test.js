@@ -84,9 +84,14 @@ suite('Shiki JavaScript engine', () => {
             assert.match(scopes(tokens, '**code**'), /markup\.quote.*markup\.list\.unnumbered.*markup\.raw\.block/);
             assert.match(scopes(tokens, 'outside'), /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/);
         }
-        const tokens = tokenize(['> [^n]: note', '>', '>     **continued**', '>', '>         **code**']);
+        const tokens = tokenize([
+            '> [^n]: note', '>', '>     **continued**', '>', '>         **code**',
+            '', '> [^m]: note', 'lazy', 'still quoted', '---', 'outside',
+        ]);
         assert.match(scopes(tokens, 'continued'), /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/);
         assert.match(scopes(tokens, '**code**'), /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/);
+        assert.match(scopes(tokens, 'still quoted'), /markup\.quote.*meta\.paragraph/);
+        assert.match(scopes(tokens, 'outside'), /^text\.html\.markdown meta\.paragraph/);
     });
 
     test('keeps the enclosing emphasis on both sides of a nested span', () => {

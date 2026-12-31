@@ -302,7 +302,7 @@ const buildGrammar = (): void => {
         `  list-tab-${i + 1}:\n    patterns:\n${indent(2, rules.join('\n'))}`).join('\n'));
 
     const substitutions: Record<string, string> = {
-        unknownAttributes, fenceOpener, tableDelimiter, listMarker, thematicBreak,
+        unknownAttributes, fenceOpener, tableDelimiter, listMarker, thematicBreak, setext,
         fenceWhile: '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)',
         blockTags, rawTags, htmlTag, inlineBeforeHtml, wrappedTag, htmlInterrupt,
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),

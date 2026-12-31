@@ -75,8 +75,14 @@
             <string>#nested-block</string>
           </dict>
           <dict>
+            <key>match</key>
+            <string>\G(?!^)[ ]{0,3}(?:=+|-+)[ \t]*$</string>
+            <key>name</key>
+            <string>meta.paragraph.markdown</string>
+          </dict>
+          <dict>
             <key>include</key>
-            <string>#paragraph</string>
+            <string>#container-paragraph</string>
           </dict>
         </array>
       </dict>

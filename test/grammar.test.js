@@ -387,13 +387,17 @@ suite('Markdown scopes', () => {
 
     check('quoted link definitions do not start lazy paragraphs', [
         '> [ref]: /url', 'outside', '', '> > [label]: <a b> "title"', 'separate', '',
-        '> [label]: not a destination', 'continued', '', '> [^note]: footnote', 'lazy',
+        '> [label]: not a destination', 'continued', '', '> [^note]: footnote', 'lazy', '===', 'still quoted',
+        '---', 'after break',
     ], {
         '/url': /markup\.quote.*meta\.link\.reference\.def/,
         outside: /^text\.html\.markdown meta\.paragraph/,
         separate: /^text\.html\.markdown meta\.paragraph/,
         continued: /markup\.quote.*meta\.paragraph/,
         lazy: /markup\.quote.*meta\.paragraph/,
+        '===': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        'still quoted': /markup\.quote.*meta\.paragraph/,
+        'after break': /^text\.html\.markdown meta\.paragraph/,
     });
 
     check('a blank quoted line keeps a footnote open but does not start code', [
