@@ -7,7 +7,7 @@ VS Code markdown extension's TextMate grammar.
 ## Markdown highlighting
 
 - **Links and images:** TextMate highlights shortcut labels such as `[two words]` based on their syntax. A task checkbox immediately after a list marker stays plain text. In link and image labels, brackets inside code spans are ignored through five levels of nested brackets.
-- **Footnotes:** `[^id]:` starts a footnote. After a blank line, indent four columns to resume a paragraph or eight to start indented code. This also works across blank lines marked with `>` in a block quote.
+- **Footnotes:** `[^id]:` starts a footnote. After a blank line, indent four columns to resume a paragraph or eight to start indented code. Inside a list or block quote, indentation is relative to the container and tabs advance to the next four-column tab stop.
 - **Lists and quotes:** List indentation uses four-column tab stops, including the columns occupied by quote markers. When a tab crosses the parent item's content column, the extra columns count toward nested lists and indented code.
 - **Emphasis:** In `_word_with_underscores_`, the outer underscores mark the whole phrase as italic. The inner underscores remain part of the word.
 - **Tables:** For tables without outer pipes, highlighting starts at the delimiter row (`--- | ---`) and continues through the body rows. TextMate reads one line at a time, so the header keeps its paragraph highlighting.
@@ -40,6 +40,6 @@ npm run test
 
 - `test/colorization.test.js` compares the Markdown fixtures in `test/colorize-fixtures` with the snapshots in `test/colorize-results`. The test writes new or changed snapshots, so review the resulting diff.
 - `test/grammar.test.js` checks token scopes in VS Code independently of theme colors.
-- `test/shiki.test.js` uses Shiki's strict JavaScript regex engine to compile the grammar's static regexes, tokenize the fixtures and check representative scopes.
+- `test/shiki.test.js` uses Shiki's strict JavaScript regex engine to compile the grammar's static regexes, tokenize the fixtures and check representative scopes and paragraph injections.
 
 To test the grammar in VS Code, select the `Launch Extension` configuration in the VS Code debugger and run.

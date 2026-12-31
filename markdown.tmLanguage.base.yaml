@@ -41,15 +41,23 @@ repository:
     - {include: '#html'}
     - {include: '#table'}
   blockquote:
-    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}
-    captures:
-      '2': {name: punctuation.definition.quote.begin.markdown}
-    name: markup.quote.markdown
     patterns:
-    {{quotedLists}}
+    # A leading \G lets Shiki see the enclosing prefix when measuring padding tabs.
+    - &blockquote
+      begin: \G(?!^)[ ]{0,3}(>){{quotePadding}}
+      while: \G(?:\s*(>){{quotePadding}}|^(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}})))
+      captures:
+        '1': {name: punctuation.definition.quote.begin.markdown}
+      name: markup.quote.markdown
+      patterns: [{include: '#quote-body'}]
+    - <<: *blockquote
+      begin: ^[ ]{0,3}(>){{quotePadding}}
+      # Only a paragraph that consumed its newline can continue without a quote marker.
+      while: ^(?:\s*(>){{quotePadding}}|\G(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}})))
+  quote-body:
+    patterns:
+    {{quotedContainers}}
     - {include: '#block'}
-    # Only a paragraph that consumed its newline can continue without a quote marker.
-    while: (^|\G)\s*(>){{quotePadding}}|^\G(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}}))
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
     begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{blockBreak}}|{{htmlTag}}[ \t]*$|\[\^[^\s\[\]]+\]:|{{linkDefinition}})))
@@ -113,7 +121,7 @@ repository:
       name: comment.block.html
     - {include: '#html-tags'}
     # An inline comment can outlive the line-scoped paragraph, but not a blank line.
-    - begin: (?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})({{paragraphPrefix}})((?:{{inlineBeforeHtml}})*+)(<!--)(?!.*-->)
+    - begin: (?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})({{taskMarker}})((?:{{inlineBeforeHtml}})*+)(<!--)(?!.*-->)
       beginCaptures:
         '1': {name: meta.paragraph.markdown}
         '2': &commentParagraph
@@ -157,14 +165,14 @@ repository:
       - {include: text.html.derivative}
       while: (?:^|\G)(?!\s*$)
     # Let HTML track quoted values and the closing tag, but not beyond the paragraph.
-    - begin: (?:^|\G)[ ]{0,3}(?=.*<[a-zA-Z]){{paragraphPrefix}}(?=(?:{{inlineBeforeHtml}})*+{{wrappedTag}})
+    - begin: (?:^|\G)[ ]{0,3}(?=.*<[a-zA-Z]){{taskMarker}}(?=(?:{{inlineBeforeHtml}})*+{{wrappedTag}})
       while: (?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:>(?![ \t]*$)|{{paragraphBreak}}))
       name: meta.paragraph.markdown
       patterns:
       - {include: '#inline'}
       - {include: text.html.derivative}
-  footnote-def:
-    begin: (?:^|\G)[ ]{0,3}(\[)(\^[^\s\[\]]+)(\])(:)
+  footnote-def: &footnoteDef
+    begin: (?:^|\G)[ ]{0,3}{{footnoteMarker}}
     while: (?:^|\G)(?:[ \t]*$|{{codeIndent}})
     name: meta.link.reference.def.markdown
     beginCaptures:
@@ -174,9 +182,14 @@ repository:
       '4': {name: punctuation.separator.key-value.markdown}
     patterns:
     # The footnote consumes the first four columns. Only a new paragraph can start indented code.
-    - begin: (?:^|\G)[ \t]*$
+    - &footnoteCode
+      begin: (?:^|\G)[ \t]*$
       while: (?:^|\G)(?={{codeIndent}})
-      patterns: [{include: '#raw_block'}]
+      patterns: [{match: '.+', name: markup.raw.block.markdown}]
+    - {include: '#footnote-content'}
+{{nestedFootnotes}}
+  footnote-content:
+    patterns:
     - {include: '#fenced_code_block'}
     - {include: '#inline'}
     - {include: text.html.derivative}
@@ -208,8 +221,8 @@ repository:
 {{listBodies}}
 {{listTabStops}}
   paragraph: &paragraph
-    # Skip the task marker and plain leading words, leaving inline markup to the tokenizer.
-    begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{paragraphPrefix}}
+    # Leave the paragraph text available to injections, including the first word.
+    begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{taskMarker}}
     name: meta.paragraph.markdown
     patterns:
     - {include: '#inline'}
@@ -262,7 +275,8 @@ repository:
     - match: (?:^|\G|(?<=\|))[ \t]*(:?-+:?)[ \t]*(?=\||$)
       captures:
         '1': {name: punctuation.separator.table.markdown}
-    - match: (?:^|\G|(?<=\|))[ \t]*+(?=\S)((?:\\.|[^\\|\n]|\\$)+?)(?<=\S)[ \t]*+(?=\||$)
+    # Pair backslashes and escaped pipes, leaving cell padding outside the capture.
+    - match: (?:^|\G|(?<=\|))[ \t]*+(?=\S)((?:\\[\\|]?+|[^\\|\n])+?)(?<=\S)[ \t]*+(?=\||$)
       captures:
         '1':
           patterns:

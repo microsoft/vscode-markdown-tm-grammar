@@ -58,6 +58,35 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
+    test('paragraph injections can match leading words before inline syntax', () => {
+        registry.addGrammar({
+            scopeName: 'test.todo',
+            injectionSelector: 'L:meta.paragraph.markdown',
+            patterns: [{ match: '\\bTODO\\b', name: 'keyword.todo.test' }],
+        });
+        const injected = registry.addGrammar({ ...rawGrammar, scopeName: 'test.markdown' }, ['test.todo']);
+        for (const line of [
+            'TODO fix this', 'please TODO fix this', '- TODO fix this', '> TODO fix this',
+            'TODO fix this <!-- open', 'TODO fix this <img alt="open',
+        ]) {
+            const { tokens } = injected.tokenizeLine(line, null);
+            const token = tokens.find(t => t.scopes.includes('keyword.todo.test'));
+            assert.equal(token && line.slice(token.startIndex, token.endIndex), 'TODO', line);
+        }
+    });
+
+    test('keeps inline markup before literal backslashes in padded table cells', () => {
+        const tokens = tokenize(['| A | B |', '| --- | --- |', '| **bold** \\ | [link](url) `code` \\ |']);
+        for (const [text, scope] of [
+            ['bold', 'markup.bold.markdown'],
+            ['url', 'markup.underline.link.markdown'],
+            ['code', 'markup.inline.raw.string.markdown'],
+        ]) {
+            const token = tokens.find(t => t.text === text);
+            assert.ok(token?.scopes.includes('markup.table.markdown') && token.scopes.includes(scope), text);
+        }
+    });
+
     test('preserves nested list depth across tab stops and outdents', () => {
         const tokens = tokenize([
             '- outer', '  - child', '', '\t**text**', '', '\t\t**literal**', '', '  - sibling',
@@ -92,6 +121,24 @@ suite('Shiki JavaScript engine', () => {
         assert.match(scopes(tokens, '**code**'), /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/);
         assert.match(scopes(tokens, 'still quoted'), /markup\.quote.*meta\.paragraph/);
         assert.match(scopes(tokens, 'outside'), /^text\.html\.markdown meta\.paragraph/);
+    });
+
+    test('matches tabbed and space-indented footnotes across quote offsets', () => {
+        for (const [prefix, tab, spaces] of [
+            ['> ', '\t    ', '      '], ['>> ', '\t   ', '    '], ['> > ', '\t', '    '],
+        ]) {
+            for (const gap of [tab, spaces]) {
+                const tokens = tokenize([
+                    `${prefix}[^n]: note`, prefix.trimEnd(), `${prefix}${gap}**text**`,
+                    prefix.trimEnd(), `${prefix}${gap}${' '.repeat(8 - spaces.length)}**code**`,
+                ]);
+                for (const [word, scope] of [['text', 'markup.bold.markdown'], ['**code**', 'markup.raw.block.markdown']]) {
+                    const token = tokens.find(t => t.text.trim() === word);
+                    assert.ok(token?.scopes.includes('meta.link.reference.def.markdown'), prefix + gap + word);
+                    assert.equal(token.scopes.at(-1), scope, prefix + gap + word);
+                }
+            }
+        }
     });
 
     test('keeps the enclosing emphasis on both sides of a nested span', () => {

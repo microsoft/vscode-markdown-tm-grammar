@@ -414,6 +414,22 @@ suite('Markdown scopes', () => {
         nested: /(markup\.quote\.markdown ){2}meta\.link\.reference\.def.*markup\.bold/,
     });
 
+    check('footnote indentation counts tab stops from the enclosing container', [
+        '> [^n]: note', '>', '> \t    **six**', '>', '>       **spaces**',
+        '>', '> \t\t  **eight**', '> \t  **resumed**', '>', '> \t **outside**',
+        '', '> > [^m]: note', '> >', '> > \t**nested**',
+        '', '- [^l]: note', '', '\t  **item**', '', '\t\t  **literal**',
+    ], {
+        six: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        spaces: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        '**eight**': /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/,
+        resumed: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        outside: /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/,
+        nested: /(markup\.quote\.markdown ){2}meta\.link\.reference\.def.*markup\.bold/,
+        item: /markup\.list.*meta\.link\.reference\.def.*markup\.bold/,
+        '**literal**': /markup\.list.*meta\.link\.reference\.def.*markup\.raw\.block/,
+    });
+
     check('four spaces cannot interrupt an open quote paragraph', [
         '> foo', '>     - explicit', '    - lazy', '>     # heading', '    ***', '',
         '> prose', '   - sibling',
@@ -891,6 +907,18 @@ suite('Markdown scopes', () => {
         resumed: /markup\.list.*markup\.bold/,
         'continued -->': /comment\.block\.html/,
         '**literal**': /^text\.html\.markdown$/,
+    });
+
+    check('a literal backslash before cell padding preserves inline scopes', [
+        '| A | B |', '| --- | --- |', '| **bold** \\ | plain |',
+        '| [link](url) `code` \\\t | **next** |', '| *paired* \\\\| **last** |',
+    ], {
+        bold: /markup\.table.*markup\.bold/,
+        link: /markup\.table.*meta\.link\.inline/,
+        code: /markup\.table.*markup\.inline\.raw/,
+        next: /markup\.table.*markup\.bold/,
+        paired: /markup\.table.*markup\.italic/,
+        last: /markup\.table.*markup\.bold/,
     });
 
     check('table cells without outer pipes start at the delimiter and end at a block', [

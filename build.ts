@@ -129,7 +129,7 @@ const orderedMarker = '[0-9]{1,9}[.)]';
 const listMarker = `(?:[*+-]|${orderedMarker})`;
 // Only a checkbox immediately after the list marker is literal. Later [x] labels can be links.
 const taskMarker = String.raw`(?:\G(?=\[)(?<=${listMarker}[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+`;
-const paragraphPrefix = String.raw`${taskMarker}(?:[[:alnum:]]++(?:[ \t]++|$))*+`;
+const footnoteMarker = String.raw`(\[)(\^[^\s\[\]]+)(\])(:)`;
 const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
 const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
 const paragraphBreak = (boundary: string) => String.raw`(?:$|#{1,6}\s|${boundary}|${fenceOpener}|${thematicBreak}|${htmlInterrupt}|${tableDelimiter})`;
@@ -146,12 +146,12 @@ const quoteTabs = [3, 2, 1, 4].map((width, offset) =>
 const quotePadding = String.raw`(?:(?=[ ]{0,3}\t)(?:${quoteTabs.join('|')})|[ ])?+`;
 // A quote consumes one padding column. If a tab supplied it, the remaining
 // columns are indentation, just as they are after an enclosing list marker.
-const quotedLists = [1, 2, 3, 0].map(offset => {
+const quotedContainers = [1, 2, 3, 0].map(offset => {
     // Check the prefix before a padding tab before falling back to an aligned column.
     const tab = String.raw`${tabOffset((offset + 2) % 4)}>[ ]{0,${4 - offset}}\t`;
     const start = offset ? `(?:${tabOffset(offset)}|${tab})` : tabOffset(0);
     const padding = offset ? `(?<=\\t)|[ ]{0,${3 - offset}}\\t` : '(?<=>)\\t';
-    return String.raw`- begin: \G(?=[ ]{0,3}{{listMarker}}\s)(?<=${start})
+    return String.raw`- begin: \G(?=[ ]{0,3}(?:{{listMarker}}\s|{{footnoteMarker}}))(?<=${start})
   while: \G(?:${padding}|(?=[ \t]|$))
   patterns: [{include: '#list-body-${offset}'}]`;
 }).join('\n');
@@ -273,6 +273,19 @@ function listRules(ordered: boolean, parentOffset?: number): string[] {
 }
 
 const lists = (parentOffset?: number) => [false, true].flatMap(ordered => listRules(ordered, parentOffset)).join('\n');
+// Each four-column step returns to the same offset. A tab that overshoots
+// the first step supplies part of the indentation for code after a blank line.
+const nestedFootnotes = [1, 2, 3].map(offset => {
+    const step = listIndent(offset, 4);
+    return String.raw`footnote-def-${offset}:
+  <<: *footnoteDef
+  while: \G(?:[ \t]*$|${step})
+  patterns:
+  - <<: *footnoteCode
+    while: \G(?=${step})
+  - {include: '#footnote-content'}`;
+}).join('\n');
+
 // The four positions within a tab stop are shared across all nesting depths.
 const listBodies = [0, 1, 2, 3].map(offset => {
     const code = offset ? `\\G(?:(?<=\\t)[ ]{${offset}}|${codeIndent})` : `\\G${codeIndent}`;
@@ -285,7 +298,7 @@ list-body-${offset}:
     while: ${code}
     name: markup.raw.block.markdown${offset ? `\n  - {include: '#list-tab-${offset}'}` : ''}
   - {include: '#separator'}
-  - {include: '#lists-${offset}'}
+  - {include: '#lists-${offset}'}${offset ? `\n  - {include: '#footnote-def-${offset}'}` : ''}
   - {include: '#other-block'}
   - {include: '#container-paragraph'}`;
 });
@@ -295,7 +308,8 @@ const buildGrammar = (): void => {
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, languageIncludes));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, languageDefinitions));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
-    text = text.replace(/\s*\{\{quotedLists\}\}/, '\n' + indent(2, quotedLists));
+    text = text.replace(/\s*\{\{quotedContainers\}\}/, '\n' + indent(2, quotedContainers));
+    text = text.replace(/\s*\{\{nestedFootnotes\}\}/, '\n' + indent(1, nestedFootnotes));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists()));
     text = text.replace(/\s*\{\{listBodies\}\}/, '\n' + indent(1, listBodies.join('\n')));
     text = text.replace(/\s*\{\{listTabStops\}\}/, '\n' + listTabStops.map((rules, i) =>
@@ -308,7 +322,7 @@ const buildGrammar = (): void => {
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
         lazyBreak: paragraphBreak(listBoundary),
         paragraphBreak: paragraphBreak(paragraphBoundary),
-        codeIndent, quotePadding, linkDefinition, paragraphPrefix, intrawordStars, literalRun, nestedStrong,
+        codeIndent, quotePadding, linkDefinition, taskMarker, footnoteMarker, intrawordStars, literalRun, nestedStrong,
         strongStars, strongUnderscores, codeOrTicks, linkLabel,
     };
     text = text.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => {
