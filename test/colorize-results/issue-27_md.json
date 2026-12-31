@@ -8,13 +8,15 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
 	},
 	{
-		"c": " ",
+		"c": "    ",
 		"t": "text.html.markdown markup.list.numbered.markdown",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
@@ -22,21 +24,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
-			"hc_light": "default: #292929",
-			"light_modern": "default: #3B3B3B"
-		}
-	},
-	{
-		"c": "   ",
-		"t": "text.html.markdown markup.list.numbered.markdown meta.paragraph.markdown",
-		"r": {
-			"dark_plus": "default: #D4D4D4",
-			"light_plus": "default: #000000",
-			"dark_vs": "default: #D4D4D4",
-			"light_vs": "default: #000000",
-			"hc_black": "default: #FFFFFF",
-			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -50,7 +40,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -64,7 +56,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -78,7 +72,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -92,7 +88,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -106,7 +104,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -120,7 +120,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -134,7 +136,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -148,7 +152,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -162,7 +168,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -176,7 +184,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -190,7 +200,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -204,7 +216,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -218,13 +232,15 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
 	},
 	{
-		"c": " ",
+		"c": "    ",
 		"t": "text.html.markdown markup.list.unnumbered.markdown",
 		"r": {
 			"dark_plus": "default: #D4D4D4",
@@ -232,21 +248,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
-			"hc_light": "default: #292929",
-			"light_modern": "default: #3B3B3B"
-		}
-	},
-	{
-		"c": "   ",
-		"t": "text.html.markdown markup.list.unnumbered.markdown meta.paragraph.markdown",
-		"r": {
-			"dark_plus": "default: #D4D4D4",
-			"light_plus": "default: #000000",
-			"dark_vs": "default: #D4D4D4",
-			"light_vs": "default: #000000",
-			"hc_black": "default: #FFFFFF",
-			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -260,7 +264,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -274,7 +280,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -288,7 +296,9 @@
 			"dark_vs": "markup.bold: #569CD6",
 			"light_vs": "markup.bold: #000080",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "markup.bold: #C9D1D9",
 			"dark_modern": "markup.bold: #569CD6",
+			"2026-light": "markup.bold: #1F2328",
 			"hc_light": "markup.bold: #000080",
 			"light_modern": "markup.bold: #000080"
 		}
@@ -302,7 +312,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -316,7 +328,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -330,7 +344,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -344,7 +360,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -358,7 +376,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -372,7 +392,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -386,7 +408,9 @@
 			"dark_vs": "punctuation.definition.list.begin.markdown: #6796E6",
 			"light_vs": "punctuation.definition.list.begin.markdown: #0451A5",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "punctuation.definition.list.begin.markdown: #FFA657",
 			"dark_modern": "punctuation.definition.list.begin.markdown: #6796E6",
+			"2026-light": "punctuation.definition.list.begin.markdown: #953800",
 			"hc_light": "punctuation.definition.list.begin.markdown: #0451A5",
 			"light_modern": "punctuation.definition.list.begin.markdown: #0451A5"
 		}
@@ -400,7 +424,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}
@@ -414,7 +440,9 @@
 			"dark_vs": "default: #D4D4D4",
 			"light_vs": "default: #000000",
 			"hc_black": "default: #FFFFFF",
+			"2026-dark": "default: #BBBEBF",
 			"dark_modern": "default: #CCCCCC",
+			"2026-light": "default: #202020",
 			"hc_light": "default: #292929",
 			"light_modern": "default: #3B3B3B"
 		}

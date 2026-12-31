@@ -44,6 +44,8 @@
   },
   "homepage": "https://github.com/mjbvz/vscode-markdown-tm-grammar#readme",
   "devDependencies": {
+    "@shikijs/engine-javascript": "^4.8.2",
+    "@shikijs/vscode-textmate": "^10.1.0",
     "@types/js-yaml": "^3.12.7",
     "@types/node": "^20.0.0",
     "@types/plist": "^3.0.5",
