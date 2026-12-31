@@ -4,20 +4,18 @@
 
 VS Code markdown extension's TextMate grammar.
 
-### Highlighting and Markdown dialects
+## Markdown highlighting
 
-The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
-
-- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. Link and image labels ignore brackets inside code spans through five levels of nested brackets. Deeper labels balance brackets as plain text.
-- `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs, including across blank quoted lines. After a blank line, four more columns start indented code.
-- For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
-- List indentation uses four-column tab stops, counting the columns occupied by enclosing quote markers. If a tab crosses the parent item's content column, the remaining columns count toward nested markers, continuation lines and indented code.
-- Multiline inline comments and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
-- Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes, and R Markdown chunks such as `{r, echo=FALSE}`. The first class selects the language, so `{ .python #id }` and `{ #id .python }` both highlight Python. Punctuation in language identifiers such as `css.erb` and `c++` is literal. The grammar does not evaluate attributes or execute chunks.
+- **Links and images:** TextMate highlights shortcut labels such as `[two words]` based on their syntax. A task checkbox immediately after a list marker stays plain text. In link and image labels, brackets inside code spans are ignored through five levels of nested brackets.
+- **Footnotes:** `[^id]:` starts a footnote. After a blank line, indent four columns to resume a paragraph or eight to start indented code. This also works across blank lines marked with `>` in a block quote.
+- **Lists and quotes:** List indentation uses four-column tab stops, including the columns occupied by quote markers. When a tab crosses the parent item's content column, the extra columns count toward nested lists and indented code.
+- **Emphasis:** In `_word_with_underscores_`, the outer underscores mark the whole phrase as italic. The inner underscores remain part of the word.
+- **Tables:** For tables without outer pipes, highlighting starts at the delimiter row (`--- | ---`) and continues through the body rows. TextMate reads one line at a time, so the header keeps its paragraph highlighting.
+- **Code fences:** A dot-prefixed language such as `.python` or the first class in a MkDocs or Codebraid attribute list selects the embedded grammar. Both `{ .python #id }` and `{ #id .python }` select Python. R Markdown chunks such as `{r, echo=FALSE}` select R.
 
 ## Contributing
 
-The main grammar is stored in `syntaxes/markdown.tmLanguage`. This file is generated from `markdown.tmLanguage.base.yaml`:
+`build.ts` generates `syntaxes/markdown.tmLanguage` from `markdown.tmLanguage.base.yaml` and the rules defined in the build script.
 
 ### Building
 
@@ -40,8 +38,8 @@ To run the grammar tests:
 npm run test
 ```
 
-The test cases are stored as markdown files under `test/colorize-fixtures`. Grammar test results are stored under `test/colorize-results`, which are automatically generated from the fixtures.
-
-`test/grammar.test.js` checks individual token scopes independently of the installed themes. `test/shiki.test.js` compiles the grammar's static regexes, tokenizes the same fixtures and checks representative scopes with Shiki's strict JavaScript regex engine.
+- `test/colorization.test.js` compares the Markdown fixtures in `test/colorize-fixtures` with the snapshots in `test/colorize-results`. The test writes new or changed snapshots, so review the resulting diff.
+- `test/grammar.test.js` checks token scopes in VS Code independently of theme colors.
+- `test/shiki.test.js` uses Shiki's strict JavaScript regex engine to compile the grammar's static regexes, tokenize the fixtures and check representative scopes.
 
 To test the grammar in VS Code, select the `Launch Extension` configuration in the VS Code debugger and run.
