@@ -173,7 +173,7 @@
         <key>begin</key>
         <string>(^|\G)[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:(?:[ ]{4}|[ ]{0,3}\t)|[ ]{0,3}(?:(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)[ \t]*$|(?!\[\^[^\s\[\]]+\]:)(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)[ \t]*(?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$)))</string>
         <key>while</key>
-        <string>(^|\G)(?:[ ]{0,3}(&gt;)[ \t]?)?+(?!(?:[ ]{0,3}&gt;[ \t]?)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+        <string>(^|\G)(?:[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
         <key>captures</key>
         <dict>
           <key>2</key>
@@ -3074,7 +3074,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?x)(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))) ((?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^`\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)
+            <string>(?x)(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))) ((?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^`\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)
   | (?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;) | &lt;!--.*?--&gt; | &lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;
   | \]\([ \t]*+
     (?: &lt;(?:[^&lt;&gt;\\\n]++|\\.)*+&gt;
@@ -3291,6 +3291,14 @@
         <array>
           <dict>
             <key>include</key>
+            <string>#empty-fence</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#fenced_code_block</string>
+          </dict>
+          <dict>
+            <key>include</key>
             <string>#inline</string>
           </dict>
           <dict>
@@ -3416,10 +3424,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -3454,10 +3458,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3494,10 +3494,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -3532,10 +3528,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3572,10 +3564,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -3610,10 +3598,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3650,10 +3634,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -3688,10 +3668,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3728,10 +3704,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -3766,10 +3738,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3806,10 +3774,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -3844,10 +3808,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3884,10 +3844,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -3922,10 +3878,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -3962,10 +3914,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -4000,10 +3948,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -4040,10 +3984,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -4078,10 +4018,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -4118,10 +4054,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -4156,10 +4088,6 @@
             <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3}))|^\G(?:(?=(?:[ ]{4}|[ ]{0,3}\t))|[ ]*+(?!&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|(?i:&lt;(?:!--|\?|![a-z]|!\[CDATA\[|(?:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>patterns</key>
             <array>
-              <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
               <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
@@ -4196,10 +4124,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
                 <key>while</key>
@@ -4235,10 +4159,6 @@
             <key>patterns</key>
             <array>
               <dict>
-                <key>include</key>
-                <string>#task</string>
-              </dict>
-              <dict>
                 <key>begin</key>
                 <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
                 <key>while</key>
@@ -4261,7 +4181,7 @@
       <key>paragraph</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)[ ]{0,3}(?=[^ \t\n])(?:[[:alnum:]]++(?:[ \t]++|$))*+</string>
+        <string>(^|\G)[ ]{0,3}(?=[^ \t\n])(?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+</string>
         <key>name</key>
         <string>meta.paragraph.markdown</string>
         <key>patterns</key>
@@ -4285,37 +4205,7 @@
       <key>list_paragraph</key>
       <dict>
         <key>begin</key>
-        <string>(^|\G)[ ]{0,3}(?=[^ \t\n])(?:[[:alnum:]]++(?:[ \t]++|$))*+</string>
-        <key>name</key>
-        <string>meta.paragraph.markdown</string>
-        <key>patterns</key>
-        <array>
-          <dict>
-            <key>include</key>
-            <string>#inline</string>
-          </dict>
-          <dict>
-            <key>include</key>
-            <string>text.html.derivative</string>
-          </dict>
-          <dict>
-            <key>include</key>
-            <string>#heading-setext</string>
-          </dict>
-          <dict>
-            <key>begin</key>
-            <string>\n</string>
-            <key>while</key>
-            <string>(?!)</string>
-          </dict>
-        </array>
-        <key>while</key>
-        <string>(^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|(?:[ ]{4}|[ ]{0,3}\t)[ \t]*+(?=\S))</string>
-      </dict>
-      <key>task</key>
-      <dict>
-        <key>begin</key>
-        <string>\G\[[ xX]\](?=\s)</string>
+        <string>(^|\G)[ ]{0,3}(?=[^ \t\n])(?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+</string>
         <key>name</key>
         <string>meta.paragraph.markdown</string>
         <key>patterns</key>

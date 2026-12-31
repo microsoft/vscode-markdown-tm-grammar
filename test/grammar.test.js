@@ -81,6 +81,17 @@ suite('Markdown scopes', () => {
         more: /link\.reference.*markup\.italic/,
     });
 
+    check('checkboxes are literal only immediately after the list marker', [
+        '- first', '  [x] is a reference', '', '  [X] second paragraph', '',
+        '1. [x] task', '[x] lazy reference', '   - [ ] nested', '', '[x]: /target',
+    ], {
+        x: /markup\.list\.unnumbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
+        X: /markup\.list\.unnumbered.*meta\.link\.reference\.markdown string\.other\.link\.title/,
+        '[x] task': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        'lazy reference': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        '[ ] nested': /markup\.list\.numbered.*markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+    });
+
     check('footnotes take precedence over link definitions and retain inline Markdown', [
         '[^1]: [a link](target)', '[^2]: single', '[^3]: plain **text**', '    second **line**',
         '', '    another **paragraph**', '   ', '\t*tabbed*', '', 'outside', '', '    code',
@@ -101,6 +112,17 @@ suite('Markdown scopes', () => {
         third: /meta\.link\.reference\.def.*markup\.bold/,
         inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
         '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
+    });
+
+    check('footnotes dispatch indented fences before inline Markdown', [
+        '[^n]: note', '', '    ```js', '    const value = "**text**";', '    ```',
+        '    **resumed**', '', '\t~~~', '\t**literal**', '\t~~~', 'outside',
+    ], {
+        const: /meta\.link\.reference\.def.*meta\.embedded\.block\.javascript.*storage\.type\.js/,
+        '**text**': /meta\.embedded\.block\.javascript.*string\.quoted\.double\.js/,
+        resumed: /meta\.link\.reference\.def.*markup\.bold/,
+        '**literal**': /meta\.link\.reference\.def.*markup\.fenced_code\.block\.markdown$/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
     });
 
     check('nested lists survive whitespace-only lines', [
@@ -314,6 +336,18 @@ suite('Markdown scopes', () => {
         '**aftertab**': /(markup\.quote\.markdown ){2}markup\.raw\.block/,
     });
 
+    check('quote continuations use tab stops for explicit and nested markers', [
+        '> text', '> \t# Heading', 'outside', '', '> text', '> \t  # still prose', 'lazy',
+        '', '>> text', '>> \t# Nested', 'after',
+    ], {
+        Heading: /markup\.quote.*markup\.heading/,
+        outside: /^text\.html\.markdown meta\.paragraph/,
+        '# still prose': /markup\.quote\.markdown meta\.paragraph\.markdown$/,
+        lazy: /markup\.quote.*meta\.paragraph/,
+        Nested: /(markup\.quote\.markdown ){2}markup\.heading/,
+        after: /^text\.html\.markdown meta\.paragraph/,
+    });
+
     check('mixed indentation ends a quote only when it reaches the code column', [
         '>    \t**literal**', 'outside', '', '>  \t**prose**', 'continued',
     ], {
@@ -473,6 +507,20 @@ suite('Markdown scopes', () => {
         outside: /markup\.bold/,
         'literal <!-- text': /meta\.link\.inline.*string\.other\.link\.description\.title/,
         'continued -->': /comment\.block\.html/,
+    });
+
+    check('task text keeps multiline comments without treating checkboxes as links', [
+        '- [x] note <!-- start', '  continued --> **after**', '',
+        '1. [ ] **open** <!-- start', 'lazy -->', '', '- [X] <!-- start', '  done -->',
+    ], {
+        '[x] note': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        'continued -->': /markup\.list.*comment\.block\.html/,
+        after: /markup\.list.*markup\.bold/,
+        '[ ]': /markup\.list\.numbered\.markdown meta\.paragraph\.markdown$/,
+        open: /markup\.list.*markup\.bold/,
+        'lazy -->': /markup\.list\.numbered.*comment\.block\.html/,
+        '[X]': /markup\.list\.unnumbered\.markdown meta\.paragraph\.markdown$/,
+        'done -->': /markup\.list.*comment\.block\.html/,
     });
 
     check('only inline comments allow lazy continuation in a list', [

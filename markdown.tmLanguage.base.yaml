@@ -50,7 +50,7 @@ repository:
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
     begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{paragraphBreak}}|{{htmlTag}}[ \t]*$|(?!\[\^[^\s\[\]]+\]:){{linkDefinition}})))
-    while: (^|\G)(?:[ ]{0,3}(>)[ \t]?)?+(?!(?:[ ]{0,3}>[ \t]?)*+(?:[ \t]*+$|[ ]{0,3}{{paragraphBreak}}))
+    while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}})?+(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}{{paragraphBreak}}))
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
@@ -102,7 +102,7 @@ repository:
     # An inline comment can outlive the line-scoped paragraph, but not a blank line.
     - begin: >-
         (?x)(?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})
-        ({{plainWords}})((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
+        ({{paragraphPrefix}})((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
           | {{htmlTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
           | \]\([ \t]*+
             (?: <(?:[^<>\\\n]++|\\.)*+>
@@ -168,6 +168,8 @@ repository:
       '3': {name: punctuation.definition.constant.markdown}
       '4': {name: punctuation.separator.key-value.markdown}
     patterns:
+    - {include: '#empty-fence'}
+    - {include: '#fenced_code_block'}
     - {include: '#inline'}
     - {include: text.html.derivative}
   link-def:
@@ -195,24 +197,21 @@ repository:
     patterns:
     {{lists}}
   paragraph: &paragraph
-    # Skip plain leading words, leaving punctuation and inline markup to the tokenizer.
-    begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{plainWords}}
+    # Skip the task marker and plain leading words, leaving inline markup to the tokenizer.
+    begin: (^|\G)[ ]{0,3}(?=[^ \t\n]){{paragraphPrefix}}
     name: meta.paragraph.markdown
     patterns:
     - {include: '#inline'}
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
     while: (^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|{{codeIndent}}[ \t]*+(?=\S))
-  list_paragraph: &listParagraph
+  list_paragraph:
     <<: *paragraph
     patterns:
     - {include: '#inline'}
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
     - *paragraphContinuation
-  task:
-    <<: *listParagraph
-    begin: \G\[[ xX]\](?=\s)
   raw_block:
     begin: (?:^|\G){{codeIndent}}
     name: markup.raw.block.markdown

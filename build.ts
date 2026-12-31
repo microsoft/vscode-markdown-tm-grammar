@@ -131,6 +131,9 @@ const htmlInterrupt = `(?i:<(?:!--|\\?|![a-z]|!\\[CDATA\\[|(?:${rawTags})(?=\\s|
 const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$`;
 const orderedMarker = '[0-9]{1,9}[.)]';
 const listMarker = `(?:[*+-]|${orderedMarker})`;
+// Only a checkbox immediately after the list marker is literal. Later [x] labels can be links.
+const taskMarker = String.raw`(?:\G(?=\[)(?<=${listMarker}[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+`;
+const paragraphPrefix = String.raw`${taskMarker}(?:[[:alnum:]]++(?:[ \t]++|$))*+`;
 const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
 const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
 const paragraphBreak = String.raw`(?:$|#{1,6}\s|${listMarker}\s|${fenceOpener}|${thematicBreak}|(?:=+|-+)[ \t]*$|${htmlInterrupt}|${tableDelimiter})`;
@@ -198,7 +201,6 @@ for (const ordered of [false, true]) {
   name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
   while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?:(?={{codeIndent}})|[ ]*+(?!>|{{paragraphBreak}}))
   patterns:
-  - {include: '#task'}
   - begin: ${code}
     while: ${code}
     name: markup.raw.block.markdown
@@ -226,7 +228,7 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{codeIndent}}', codeIndent);
     text = text.replaceAll('{{quotePadding}}', quotePadding);
     text = text.replaceAll('{{linkDefinition}}', linkDefinition);
-    text = text.replaceAll('{{plainWords}}', String.raw`(?:[[:alnum:]]++(?:[ \t]++|$))*+`);
+    text = text.replaceAll('{{paragraphPrefix}}', paragraphPrefix);
     text = text.replaceAll('{{intrawordStars}}', intrawordStars);
     text = text.replaceAll('{{codeOrTicks}}', codeOrTicks);
 
