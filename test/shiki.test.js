@@ -133,6 +133,32 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
+    test('paragraph injections still see prose after an unconfirmed table delimiter', () => {
+        registry.addGrammar({
+            scopeName: 'test.table',
+            injectionSelector: 'R:meta.paragraph.markdown',
+            patterns: [{ match: 'TODO', name: 'keyword.table.test' }],
+        });
+        const injected = registry.addGrammar({ ...rawGrammar, scopeName: 'test.tables' }, ['test.table']);
+        const wide = Array(32).fill('---').join('|');
+        for (const [header, table, delimiter = '--- | ---'] of [
+            ['', false], ['text', false], ['A \\| B', false], ['A | B | C', false],
+            ['A | B', true], ['| A | B |', true], ['A \\| B | C', true],
+            [Array(32).fill('cell').join('|'), true, wide],
+            [Array(33).fill('cell').join('|'), false, wide],
+        ]) {
+            let stack = null;
+            for (const line of [header, delimiter, 'TODO ordinary prose']) {
+                const result = injected.tokenizeLine(line, stack);
+                stack = result.ruleStack;
+                if (line.startsWith('TODO')) {
+                    assert.equal(result.tokens[0].scopes.includes('keyword.table.test'), !table, header);
+                    assert.equal(result.tokens[0].scopes.includes('markup.table.markdown'), table, header);
+                }
+            }
+        }
+    });
+
     test('keeps inline markup before literal backslashes in padded table cells', () => {
         const tokens = tokenize(['| A | B |', '| --- | --- |', '| **bold** \\ | [link](url) `code` \\ |']);
         for (const [text, scope] of [

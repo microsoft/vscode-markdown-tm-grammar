@@ -60,9 +60,9 @@ repository:
     - {include: '#block'}
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
-    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{blockBreak}}|{{htmlTag}}[ \t]*$|\[\^[^\s\[\]]+\]:|{{linkDefinition}})))
+    begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{blockBreak}}|{{tableHeader}}|{{htmlTag}}[ \t]*$|\[\^[^\s\[\]]+\]:|{{linkDefinition}})))
     # A lazy continuation cannot be a setext underline or start another list.
-    while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}{{paragraphBreak}}))|(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}})))
+    while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}(?:{{paragraphBreak}}|{{tableHeader}})))|(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}})))
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
@@ -270,19 +270,67 @@ repository:
       patterns:
       - {include: source.yaml}
   table:
+    # A pipe makes this a possible header, not yet a table. Keep the container
+    # anchor across lines so a failed candidate can be followed by another.
+    begin: (?:^|\G)[ ]{0,3}(?=\S){{tableHeader}}{{taskMarker}}
+    while: (?:^|\G)(?={{tableRows}}(?!{{footnoteMarker}}|{{linkDefinition}}|.*(?:<!--|<[a-zA-Z][\w-]*[ \t])[^>]*+$)|[ ]{0,3}{{setext}}|{{paragraphContinuation}})
     patterns:
-    # Only a delimiter confirms a table. Body rows may then contain just one cell.
-    - begin: (?:^|\G)[ ]{0,3}(?={{tableDelimiter}})(?<!{{listMarker}}[ \t]{1,4})
-      name: markup.table.markdown
-      while: (?:^|\G)[ ]{0,3}(?![ \t]|$|>|#{1,6}\s|{{listMarker}}\s|{{fenceOpener}}|{{thematicBreak}}|{{htmlInterrupt}})
-      patterns: [{include: '#table-cells'}]
-    # Highlight an outer-pipe header without treating subsequent prose as rows.
-    - begin: (?:^|\G)[ ]{0,3}(\|)(?=[^|].+\|[ \t]*$)
-      beginCaptures:
-        '1': {name: punctuation.definition.table.markdown}
-      name: markup.table.markdown
+    # Tokenize the whole header once, including any inline markup spanning pipes.
+    # Count columns separately, pushing a rule for each internal pipe.
+    - begin: '[ ]{0,3}(?=\S){{tableHeader}}(?=(\|[^|].+\|[ \t]*$)|(.+))\|?+{{headerCell}}\|(?=[ \t]*+\S)'
+      beginCaptures: &tableHeaderCaptures
+        '1': &tableCells {name: markup.table.markdown, patterns: [{include: '#table-cells'}]}
+        '2': *commentParagraph
+      end: (?=[\s\S])
+      applyEndPatternLast: 1
+      patterns:
+      - {include: '#table-header-column'}
+      - &tableBody
+        begin: (?<=\|){{delimiterCell}}\|?[ \t]*$
+        beginCaptures:
+          '0': *tableCells
+        end: (?=[\s\S])
+        applyEndPatternLast: 1
+        patterns:
+        - begin: \G$
+          name: markup.table.markdown
+          while: (?:^|\G){{tableRows}}
+          patterns: [{include: '#table-cells'}]
+        # An underline or indentation can continue a paragraph, but ends a table.
+        - {include: '#separator'}
+        - {include: '#raw_block'}
+    # A one-column header and delimiter each need at least one outer pipe.
+    - begin: '[ ]{0,3}(?=\S){{tableHeader}}(?:(\|.+\|[ \t]*$)|(.+))\n'
+      beginCaptures: *tableHeaderCaptures
+      end: (?=[\s\S])
+      applyEndPatternLast: 1
+      patterns:
+      - <<: *tableBody
+        begin: (?:^|\G)[ ]{0,3}(?=\S)(?:\|{{delimiterCell}}\|?|{{delimiterCell}}\|)[ \t]*$
+    - begin: (?=.)
       while: (?!)
-      patterns: [{include: '#table-cells'}]
+      name: meta.paragraph.markdown
+      patterns:
+      - {include: '#heading-setext'}
+      - {include: '#inline'}
+      - {include: text.html.derivative}
+      - *paragraphContinuation
+  table-header-column:
+    patterns:
+    # Pop one rule per delimiter cell. Only the matching final column can open the body.
+    - begin: \G(?<=\|){{headerCell}}\|(?=[ \t]*+\S)
+      end: (?<=\|){{delimiterCell}}\|?|(?=[\s\S])
+      endCaptures:
+        '0': *tableCells
+      applyEndPatternLast: 1
+      patterns: [{include: '#table-header-column'}]
+    - begin: \G(?<=\|).+\n
+      end: (?:^|\G)[ ]{0,3}(?={{tableDelimiter}})(\|)?+[ \t]*+(:?-++:?)[ \t]*+(\|)|(?=[\s\S])
+      endCaptures:
+        '0': {name: markup.table.markdown}
+        '1': {name: punctuation.definition.table.markdown}
+        '2': {name: punctuation.separator.table.markdown}
+        '3': {name: punctuation.definition.table.markdown}
   table-cells:
     patterns:
     - match: \|

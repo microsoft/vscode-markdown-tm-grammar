@@ -11,7 +11,7 @@ VS Code markdown extension's TextMate grammar.
 - **Lists and quotes:** List indentation uses four-column tab stops, including the columns occupied by quote markers. When a tab crosses the parent item's content column, the extra columns count toward nested lists and indented code.
 - **Emphasis:** In `_word_with_underscores_`, the outer underscores mark the whole phrase as italic. The inner underscores remain part of the word.
 - **HTML:** A line containing only `<br>` continues an open paragraph, including inside a list. After a blank line it starts an HTML block. A block tag such as `<div>` can interrupt a paragraph.
-- **Tables:** For tables without outer pipes, highlighting starts at the delimiter row (`--- | ---`). TextMate reads one line at a time, so the header keeps its paragraph highlighting. Body rows can contain a single cell without a pipe. Cells support inline Markdown and HTML.
+- **Tables:** A delimiter row (`--- | ---`) must immediately follow a header with the same number of columns for subsequent lines to become table rows. Without outer pipes, the header keeps its paragraph highlighting because TextMate reads one line at a time. Body rows can contain a single cell without a pipe. Cells support inline Markdown and HTML.
 - **Code fences:** A dot-prefixed language such as `.python` or the first class in a MkDocs or Codebraid attribute list selects the embedded grammar. Both `{ .python #id }` and `{ #id .python }` select Python. R Markdown chunks such as `{r, echo=FALSE}` select R.
 
 ## Contributing

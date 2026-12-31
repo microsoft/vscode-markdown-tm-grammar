@@ -961,6 +961,44 @@ suite('Markdown scopes', () => {
         last: /markup\.table.*markup\.bold/,
     });
 
+    check('table delimiters need an adjacent header with matching columns', [
+        '', '--- | ---', 'TODO ordinary prose', '', '| --- | --- |', '**also prose**',
+        '', 'no pipe', '--- | ---', 'no header',
+        '', 'A \\| B', '--- | ---', 'escaped',
+        '', 'X | Y | Z', '--- | ---', 'too many',
+        '', '| X | Y |', '| --- | --- | --- |', 'too few',
+        '', 'X \\| Y | Z', '| --- | --- |', 'confirmed',
+        '', '> --- | ---', '> quoted', '', '- item', '', '  --- | ---', '  listed',
+        '', '> - A | B', '>   :--- | ---:', '>   nested',
+        '', 'A | B', '    --- | ---', 'indented',
+    ], {
+        'TODO ordinary prose': /^text\.html\.markdown meta\.paragraph\.markdown$/,
+        'also prose': /meta\.paragraph.*markup\.bold/,
+        'no header': /meta\.paragraph\.markdown$/,
+        escaped: /meta\.paragraph\.markdown$/,
+        'too many': /meta\.paragraph\.markdown$/,
+        'too few': /meta\.paragraph\.markdown$/,
+        confirmed: /markup\.table\.markdown$/,
+        quoted: /markup\.quote.*meta\.paragraph\.markdown$/,
+        listed: /markup\.list.*meta\.paragraph\.markdown$/,
+        nested: /markup\.quote.*markup\.list.*markup\.table\.markdown$/,
+        indented: /meta\.paragraph\.markdown$/,
+    });
+
+    check('possible table headers preserve inline markup and paragraph continuations', [
+        'Run `a|b` or use **x | y** and [one|two](link).', '<br>', '**continued**',
+        '', 'A | B', '===', '', 'C | D', '---|---', '    code', '    more', 'outside',
+    ], {
+        'a|b': /meta\.paragraph.*markup\.inline\.raw/,
+        'x | y': /meta\.paragraph.*markup\.bold/,
+        'one|two': /meta\.paragraph.*meta\.link\.inline/,
+        continued: /meta\.paragraph.*markup\.bold/,
+        '===': /markup\.heading\.setext\.1/,
+        code: /markup\.raw\.block/,
+        more: /markup\.raw\.block/,
+        outside: /meta\.paragraph\.markdown$/,
+    });
+
     check('only confirmed tables continue through pipe-free cells', [
         'A | B', '--- | ---', 'one', 'two | **three**', '***', 'outside', '',
         '| A | B |', '| --- | --- |', '*single*', 'a | <em>text</em>', '',

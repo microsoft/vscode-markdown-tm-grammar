@@ -123,8 +123,10 @@ const htmlTag = String.raw`(?i:<(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[
 const wrappedTag = String.raw`<[a-zA-Z][\w-]*(?:[ \t](?:[^<>"']++|"[^"]*+"?|'[^']*+'?)*+)?$`;
 // Only HTML blocks of types 1-6 can interrupt a paragraph (CommonMark 4.6).
 const htmlInterrupt = `<(?:!--|\\?|![A-Za-z]|!\\[CDATA\\[|(?i:${rawTags})(?=\\s|>|$)|/?(?i:${blockTags})(?=\\s|/?>|$))`;
-// A single column needs at least one outer pipe to distinguish it from a setext underline.
-const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$`;
+const headerCell = String.raw`(?:[^\\|\n]++|\\[^\n]?)*+`;
+const tableHeader = String.raw`(?=[^|\n]*+\|)(?=${headerCell}\|)(?!\|[ \t]*$)`;
+const delimiterCell = String.raw`[ \t]*+:?-++:?[ \t]*+`;
+const tableDelimiter = String.raw`(?=\||:?-++:?[ \t]*+\|)\|?+${delimiterCell}(?:\|${delimiterCell})*+\|?[ \t]*$`;
 const orderedMarker = '[0-9]{1,9}[.)]';
 const listMarker = `(?:[*+-]|${orderedMarker})`;
 // Only a checkbox immediately after the list marker is literal. Later [x] labels can be links.
@@ -132,7 +134,8 @@ const taskMarker = String.raw`(?:\G(?=\[)(?<=${listMarker}[ \t]{1,4})\[[ xX]\](?
 const footnoteMarker = String.raw`(\[)(\^[^\s\[\]]+)(\])(:)`;
 const fenceOpener = '(?:(?>`{3,})[^`]*$|~{3})';
 const thematicBreak = String.raw`(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$`;
-const paragraphBreak = (boundary: string) => String.raw`(?:$|#{1,6}\s|${boundary}|${fenceOpener}|${thematicBreak}|${htmlInterrupt}|${tableDelimiter})`;
+const paragraphBreak = (boundary: string) => String.raw`(?:$|#{1,6}\s|${boundary}|${fenceOpener}|${thematicBreak}|${htmlInterrupt})`;
+const tableRows = String.raw`[ ]{0,3}(?![ \t]|$|>|#{1,6}\s|${listMarker}\s|${fenceOpener}|${thematicBreak}|${htmlInterrupt})`;
 const setext = String.raw`(?:=+|-+)[ \t]*$`;
 // Any list marker can end a container, but only a nonempty bullet or ordered start at 1 interrupts prose.
 const listBoundary = String.raw`${listMarker}\s`;
@@ -318,11 +321,11 @@ const buildGrammar = (): void => {
         `  list-tab-${i + 1}:\n    patterns:\n${indent(2, rules.join('\n'))}`).join('\n'));
 
     const substitutions: Record<string, string> = {
-        unknownAttributes, fenceOpener, tableDelimiter, listMarker, thematicBreak, setext,
+        unknownAttributes, fenceOpener, tableHeader, headerCell, delimiterCell, tableDelimiter, tableRows, listMarker, thematicBreak, setext,
         fenceWhile: '(?:^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)',
         blockTags, rawTags, htmlTag, inlineBeforeHtml, wrappedTag, htmlInterrupt,
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
-        lazyBreak: paragraphBreak(listBoundary),
+        lazyBreak: paragraphBreak(`${listBoundary}|${tableDelimiter}`),
         paragraphBreak: paragraphBreak(paragraphBoundary),
         codeIndent, paragraphContinuation, quotePadding, linkDefinition, taskMarker, footnoteMarker, intrawordStars, literalRun, nestedStrong,
         strongStars, strongUnderscores, codeOrTicks, linkLabel,
