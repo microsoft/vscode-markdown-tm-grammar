@@ -162,6 +162,16 @@ const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
 
+// Stop at the first open comment or wrapped tag, skipping literal '<' inside inline syntax.
+const inlineBeforeHtml = [
+    String.raw`[^\x60\\<\]]++`, String.raw`\\.`, codeOrTicks, htmlTag, '<!--.*?-->',
+    String.raw`<(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>`,
+    String.raw`\]\([ \t]*+`
+        + String.raw`(?:<(?:[^<>\\\n]++|\\.)*+>|(?:[^\s()\\]++|\\.|(?<paren>\((?:[^\s()\\]++|\\.|\g<paren>)*+\)))*+)`
+        + String.raw`(?:[ \t]++(?:"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|\((?:[^()\\]++|\\.)*+\)))?+[ \t]*+\)`,
+    String.raw`\]`, `(?!${wrappedTag})<(?!!--)`,
+].join('|');
+
 // Skip inline tokenization for plain titles. Only try a trailing whitespace
 // run after a non-space, even for very long gaps between words.
 const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}(#{${i + 1}})(?=[ \\t]|$)[ \\t]*+(?:([[:alnum:]]++(?:[ \\t]++[[:alnum:]]++)*+)|((?:.*?\\S)??))(?:(?:[ \\t]++|(?<=[ \\t]))(#+))?[ \\t]*+$
@@ -230,6 +240,7 @@ const buildGrammar = (): void => {
     text = text.replaceAll('{{blockTags}}', blockTags);
     text = text.replaceAll('{{rawTags}}', rawTags);
     text = text.replaceAll('{{htmlTag}}', htmlTag);
+    text = text.replaceAll('{{inlineBeforeHtml}}', inlineBeforeHtml);
     text = text.replaceAll('{{wrappedTag}}', wrappedTag);
     text = text.replaceAll('{{htmlInterrupt}}', htmlInterrupt);
     text = text.replaceAll('{{tableDelimiter}}', tableDelimiter);

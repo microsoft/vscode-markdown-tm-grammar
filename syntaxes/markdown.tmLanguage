@@ -3097,15 +3097,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?x)(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))) ((?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^`\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)
-  | (?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;) | &lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$ | &lt;!--.*?--&gt; | &lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;
-  | \]\([ \t]*+
-    (?: &lt;(?:[^&lt;&gt;\\\n]++|\\.)*+&gt;
-      | (?:[^\s()\\]++|\\.|(?&lt;paren&gt;\((?:[^\s()\\]++|\\.|\g&lt;paren&gt;)*+\)))*+ )
-    (?:[ \t]++(?: "(?:[^"\\]++|\\.)*+" | '(?:[^'\\]++|\\.)*+' | \((?:[^()\\]++|\\.)*+\) ))?+
-    [ \t]*+\)
-  | \] | &lt;(?!!--)
-)*+)(&lt;!--)(?!.*--&gt;)</string>
+            <string>(?:^|\G)(?=.*&lt;!--)(?![ ]{0,3}&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$)))((?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+)((?:[^\x60\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)|&lt;!--.*?--&gt;|&lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;|\]\([ \t]*+(?:&lt;(?:[^&lt;&gt;\\\n]++|\\.)*+&gt;|(?:[^\s()\\]++|\\.|(?&lt;paren&gt;\((?:[^\s()\\]++|\\.|\g&lt;paren&gt;)*+\)))*+)(?:[ \t]++(?:"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|\((?:[^()\\]++|\\.)*+\)))?+[ \t]*+\)|\]|(?!&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)&lt;(?!!--))*+)(&lt;!--)(?!.*--&gt;)</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3266,7 +3258,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)[ ]{0,3}(?=.*&lt;)(?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+(?=&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)</string>
+            <string>(?:^|\G)[ ]{0,3}(?=.*&lt;[a-zA-Z])(?:\G(?=\[)(?&lt;=(?:[*+-]|[0-9]{1,9}[.)])[ \t]{1,4})\[[ xX]\](?=\s)[ \t]*+)?+(?:[[:alnum:]]++(?:[ \t]++|$))*+(?=(?:[^\x60\\&lt;\]]++|\\.|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)|&lt;!--.*?--&gt;|&lt;(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^&lt;&gt;\s]*+|[^&lt;&gt;\s@]++@[^&lt;&gt;\s@]++)&gt;|\]\([ \t]*+(?:&lt;(?:[^&lt;&gt;\\\n]++|\\.)*+&gt;|(?:[^\s()\\]++|\\.|(?&lt;paren&gt;\((?:[^\s()\\]++|\\.|\g&lt;paren&gt;)*+\)))*+)(?:[ \t]++(?:"(?:[^"\\]++|\\.)*+"|'(?:[^'\\]++|\\.)*+'|\((?:[^()\\]++|\\.)*+\)))?+[ \t]*+\)|\]|(?!&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)&lt;(?!!--))*+&lt;[a-zA-Z][\w-]*(?:[ \t](?:[^&lt;&gt;"']++|"[^"]*+"?|'[^']*+'?)*+)?$)</string>
             <key>while</key>
             <string>(?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:&gt;(?![ \t]*$)|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|(?:=+|-+)[ \t]*$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
             <key>name</key>
@@ -4664,7 +4656,7 @@
       <key>escape</key>
       <dict>
         <key>match</key>
-        <string>\\[-`*_#+.!(){}\[\]\\&gt;]</string>
+        <string>\\[-`*_#+.!(){}\[\]\\&lt;&gt;]</string>
         <key>name</key>
         <string>constant.character.escape.markdown</string>
       </dict>

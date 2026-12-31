@@ -651,6 +651,30 @@ suite('Markdown scopes', () => {
         Recovered: /markup\.heading/,
     });
 
+    check('wrapped tags preserve preceding inline scopes and continued attributes', [
+        'See **bold** <img alt="first', '  second"> **after**', '',
+        "Note: <input title='a", "  value'>", '',
+        '<em>label</em> <img alt="one', '  two">', '',
+        '- [link](url) <img alt="three', '  four">', '',
+        '`<img alt="example`', '[code]: /code', '',
+        'See \\<img alt="literal', '[escaped]: /escaped', '',
+        'Text <!-- <img alt="hidden', 'continued -->',
+    ], {
+        bold: /markup\.bold/,
+        second: /string\.quoted\.double\.html/,
+        after: /markup\.bold/,
+        value: /string\.quoted\.single\.html/,
+        em: /entity\.name\.tag\.html/,
+        two: /string\.quoted\.double\.html/,
+        link: /meta\.link\.inline/,
+        four: /markup\.list.*string\.quoted\.double\.html/,
+        '<img alt="example': /markup\.inline\.raw/,
+        '/code': /meta\.link\.reference\.def/,
+        '\\<': /constant\.character\.escape/,
+        '/escaped': /meta\.link\.reference\.def/,
+        'continued -->': /comment\.block\.html/,
+    });
+
     check('comment markers in unfinished attribute values stay inside the tag', [
         '<img alt="a <!--', '  wrapped">', '**outside**', '',
         "> <input title='b <!--", ">   quoted'>", '> **after**', '',

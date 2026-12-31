@@ -104,17 +104,7 @@ repository:
       name: comment.block.html
     - {include: '#html-tags'}
     # An inline comment can outlive the line-scoped paragraph, but not a blank line.
-    - begin: >-
-        (?x)(?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})
-        ({{paragraphPrefix}})((?:[^`\\<\]]++|\\.|{{codeOrTicks}}
-          | {{htmlTag}} | {{wrappedTag}} | <!--.*?--> | <(?:[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>\s]*+|[^<>\s@]++@[^<>\s@]++)>
-          | \]\([ \t]*+
-            (?: <(?:[^<>\\\n]++|\\.)*+>
-              | (?:[^\s()\\]++|\\.|(?<paren>\((?:[^\s()\\]++|\\.|\g<paren>)*+\)))*+ )
-            (?:[ \t]++(?: "(?:[^"\\]++|\\.)*+" | '(?:[^'\\]++|\\.)*+' | \((?:[^()\\]++|\\.)*+\) ))?+
-            [ \t]*+\)
-          | \] | <(?!!--)
-        )*+)(<!--)(?!.*-->)
+    - begin: (?:^|\G)(?=.*<!--)(?![ ]{0,3}{{htmlInterrupt}})({{paragraphPrefix}})((?:{{inlineBeforeHtml}})*+)(<!--)(?!.*-->)
       beginCaptures:
         '1': {name: meta.paragraph.markdown}
         '2': &commentParagraph
@@ -158,7 +148,7 @@ repository:
       - {include: text.html.derivative}
       while: (?:^|\G)(?!\s*$)
     # Let HTML track quoted values and the closing tag, but not beyond the paragraph.
-    - begin: (?:^|\G)[ ]{0,3}(?=.*<){{paragraphPrefix}}(?={{wrappedTag}})
+    - begin: (?:^|\G)[ ]{0,3}(?=.*<[a-zA-Z]){{paragraphPrefix}}(?=(?:{{inlineBeforeHtml}})*+{{wrappedTag}})
       while: (?:^|\G)(?![ \t]*+$|[ ]{0,3}(?:>(?![ \t]*$)|{{paragraphBreak}}))
       name: meta.paragraph.markdown
       patterns:
@@ -372,7 +362,7 @@ repository:
     comment: "Markdown will convert this for us. We match it so that the HTML grammar will not mark it up as invalid."
     match: '<(?![a-zA-Z/?\$!])'
     name: meta.other.valid-bracket.markdown
-  escape: {match: '\\[-`*_#+.!(){}\[\]\\>]', name: constant.character.escape.markdown}
+  escape: {match: '\\[-`*_#+.!(){}\[\]\\<>]', name: constant.character.escape.markdown}
   image-inline:
     captures:
       '1': {name: punctuation.definition.link.description.begin.markdown}
