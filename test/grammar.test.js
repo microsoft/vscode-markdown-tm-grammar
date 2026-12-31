@@ -126,19 +126,19 @@ suite('Markdown scopes', () => {
         '', '[^4]: mixed', ' \t**continued**', '  \t**wrapped**', '', '   \t**third**',
         '', '[^5]: **bold** and `inline`', '[^6]:',
     ], {
-        '^1': /constant\.other\.reference/,
-        'a link': /meta\.link\.reference\.def.*meta\.link\.inline/,
-        single: /meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
-        text: /meta\.link\.reference\.def.*markup\.bold/,
-        line: /meta\.link\.reference\.def.*markup\.bold/,
-        paragraph: /meta\.link\.reference\.def.*markup\.bold/,
-        tabbed: /meta\.link\.reference\.def.*markup\.italic/,
+        '^1': /meta\.footnote\.definition.*meta\.link\.reference\.def.*constant\.other\.reference/,
+        'a link': /meta\.footnote\.definition.*meta\.link\.inline/,
+        single: /^text\.html\.markdown meta\.footnote\.definition\.markdown meta\.paragraph\.markdown$/,
+        text: /meta\.footnote\.definition.*markup\.bold/,
+        line: /meta\.footnote\.definition.*markup\.bold/,
+        paragraph: /meta\.footnote\.definition.*markup\.bold/,
+        tabbed: /meta\.footnote\.definition.*markup\.italic/,
         outside: /meta\.paragraph\.markdown$/,
         code: /markup\.raw\.block/,
-        continued: /meta\.link\.reference\.def.*markup\.bold/,
-        wrapped: /meta\.link\.reference\.def.*markup\.bold/,
-        third: /meta\.link\.reference\.def.*markup\.bold/,
-        inline: /meta\.link\.reference\.def.*markup\.inline\.raw/,
+        continued: /meta\.footnote\.definition.*markup\.bold/,
+        wrapped: /meta\.footnote\.definition.*markup\.bold/,
+        third: /meta\.footnote\.definition.*markup\.bold/,
+        inline: /meta\.footnote\.definition.*markup\.inline\.raw/,
         '^6': /meta\.link\.reference\.def.*constant\.other\.reference/,
     });
 
@@ -146,12 +146,12 @@ suite('Markdown scopes', () => {
         '[^n]: note', '        **wrapped**', '', '        **literal**', '\t\t*more*',
         '    **resumed**', '   ', '    **paragraph**', '', ' \t  \t`code`', 'outside',
     ], {
-        wrapped: /meta\.link\.reference\.def.*markup\.bold/,
-        '**literal**': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
-        '*more*': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
-        resumed: /meta\.link\.reference\.def.*markup\.bold/,
-        paragraph: /meta\.link\.reference\.def.*markup\.bold/,
-        '`code`': /meta\.link\.reference\.def.*markup\.raw\.block\.markdown$/,
+        wrapped: /meta\.footnote\.definition.*markup\.bold/,
+        '**literal**': /meta\.footnote\.definition.*markup\.raw\.block\.markdown$/,
+        '*more*': /meta\.footnote\.definition.*markup\.raw\.block\.markdown$/,
+        resumed: /meta\.footnote\.definition.*markup\.bold/,
+        paragraph: /meta\.footnote\.definition.*markup\.bold/,
+        '`code`': /meta\.footnote\.definition.*markup\.raw\.block\.markdown$/,
         outside: /^text\.html\.markdown meta\.paragraph/,
     });
 
@@ -159,10 +159,10 @@ suite('Markdown scopes', () => {
         '[^n]: note', '', '    ```js', '    const value = "**text**";', '    ```',
         '    **resumed**', '', '\t~~~', '\t**literal**', '\t~~~', 'outside',
     ], {
-        const: /meta\.link\.reference\.def.*meta\.embedded\.block\.javascript.*storage\.type\.js/,
+        const: /meta\.footnote\.definition.*meta\.embedded\.block\.javascript.*storage\.type\.js/,
         '**text**': /meta\.embedded\.block\.javascript.*string\.quoted\.double\.js/,
-        resumed: /meta\.link\.reference\.def.*markup\.bold/,
-        '**literal**': /meta\.link\.reference\.def.*markup\.fenced_code\.block\.markdown$/,
+        resumed: /meta\.footnote\.definition.*markup\.bold/,
+        '**literal**': /meta\.footnote\.definition.*markup\.fenced_code\.block\.markdown$/,
         outside: /^text\.html\.markdown meta\.paragraph/,
     });
 
@@ -170,8 +170,8 @@ suite('Markdown scopes', () => {
         '- ~~~md', '  [^n]: note', 'outside', '',
         '- ```markdown', '  [^m]: first', '      continued', 'after',
     ], {
-        note: /meta\.embedded\.block\.markdown meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
-        continued: /meta\.embedded\.block\.markdown meta\.link\.reference\.def\.markdown meta\.paragraph\.markdown$/,
+        note: /meta\.embedded\.block\.markdown meta\.footnote\.definition\.markdown meta\.paragraph\.markdown$/,
+        continued: /meta\.embedded\.block\.markdown meta\.footnote\.definition\.markdown meta\.paragraph\.markdown$/,
         outside: /^text\.html\.markdown meta\.paragraph\.markdown$/,
         after: /^text\.html\.markdown meta\.paragraph\.markdown$/,
     });
@@ -415,13 +415,13 @@ suite('Markdown scopes', () => {
         '> **outside**', '', '> [^m]: note', '>     **wrapped**', '> ', '>     **resumed**',
         '>', 'unquoted', '', '>> [^deep]: note', '>>', '>>     **nested**',
     ], {
-        continued: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
-        '**literal**': /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/,
+        continued: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
+        '**literal**': /markup\.quote.*meta\.footnote\.definition.*markup\.raw\.block/,
         outside: /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/,
-        wrapped: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
-        resumed: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        wrapped: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
+        resumed: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
         unquoted: /^text\.html\.markdown meta\.paragraph/,
-        nested: /(markup\.quote\.markdown ){2}meta\.link\.reference\.def.*markup\.bold/,
+        nested: /(markup\.quote\.markdown ){2}meta\.footnote\.definition.*markup\.bold/,
     });
 
     check('footnote indentation counts tab stops from the enclosing container', [
@@ -430,14 +430,14 @@ suite('Markdown scopes', () => {
         '', '> > [^m]: note', '> >', '> > \t**nested**',
         '', '- [^l]: note', '', '\t  **item**', '', '\t\t  **literal**',
     ], {
-        six: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
-        spaces: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
-        '**eight**': /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/,
-        resumed: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        six: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
+        spaces: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
+        '**eight**': /markup\.quote.*meta\.footnote\.definition.*markup\.raw\.block/,
+        resumed: /markup\.quote.*meta\.footnote\.definition.*markup\.bold/,
         outside: /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/,
-        nested: /(markup\.quote\.markdown ){2}meta\.link\.reference\.def.*markup\.bold/,
-        item: /markup\.list.*meta\.link\.reference\.def.*markup\.bold/,
-        '**literal**': /markup\.list.*meta\.link\.reference\.def.*markup\.raw\.block/,
+        nested: /(markup\.quote\.markdown ){2}meta\.footnote\.definition.*markup\.bold/,
+        item: /markup\.list.*meta\.footnote\.definition.*markup\.bold/,
+        '**literal**': /markup\.list.*meta\.footnote\.definition.*markup\.raw\.block/,
     });
 
     check('four spaces cannot interrupt an open quote paragraph', [

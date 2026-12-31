@@ -177,10 +177,10 @@ repository:
   footnote-def: &footnoteDef
     begin: (?:^|\G)[ ]{0,3}{{footnoteMarker}}
     while: (?:^|\G)(?:[ \t]*$|{{codeIndent}})
-    name: meta.link.reference.def.markdown
+    name: meta.footnote.definition.markdown
     beginCaptures:
       '1': {name: punctuation.definition.constant.markdown}
-      '2': {name: constant.other.reference.link.markdown}
+      '2': {name: meta.link.reference.def.markdown constant.other.reference.link.markdown}
       '3': {name: punctuation.definition.constant.markdown}
       '4': {name: punctuation.separator.key-value.markdown}
     patterns:
@@ -645,9 +645,10 @@ repository:
   link-ref-shortcut:
     captures:
       '1': {name: punctuation.definition.link.title.begin.markdown}
-      '2': {name: string.other.link.title.markdown}
+      # Let injections target shortcut titles without changing explicit links.
+      '2': {name: string.other.link.title.markdown.shortcut, patterns: []}
       '3':
-        name: string.other.link.title.markdown
+        name: string.other.link.title.markdown.shortcut
         patterns:
         - {include: '#inline'}
         - {include: text.html.derivative}

@@ -3416,7 +3416,7 @@
         <key>while</key>
         <string>(?:^|\G)(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t))</string>
         <key>name</key>
-        <string>meta.link.reference.def.markdown</string>
+        <string>meta.footnote.definition.markdown</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -3427,7 +3427,7 @@
           <key>2</key>
           <dict>
             <key>name</key>
-            <string>constant.other.reference.link.markdown</string>
+            <string>meta.link.reference.def.markdown constant.other.reference.link.markdown</string>
           </dict>
           <key>3</key>
           <dict>
@@ -3470,7 +3470,7 @@
         <key>while</key>
         <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{1}))</string>
         <key>name</key>
-        <string>meta.link.reference.def.markdown</string>
+        <string>meta.footnote.definition.markdown</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -3481,7 +3481,7 @@
           <key>2</key>
           <dict>
             <key>name</key>
-            <string>constant.other.reference.link.markdown</string>
+            <string>meta.link.reference.def.markdown constant.other.reference.link.markdown</string>
           </dict>
           <key>3</key>
           <dict>
@@ -3524,7 +3524,7 @@
         <key>while</key>
         <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{2}))</string>
         <key>name</key>
-        <string>meta.link.reference.def.markdown</string>
+        <string>meta.footnote.definition.markdown</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -3535,7 +3535,7 @@
           <key>2</key>
           <dict>
             <key>name</key>
-            <string>constant.other.reference.link.markdown</string>
+            <string>meta.link.reference.def.markdown constant.other.reference.link.markdown</string>
           </dict>
           <key>3</key>
           <dict>
@@ -3578,7 +3578,7 @@
         <key>while</key>
         <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{3}))</string>
         <key>name</key>
-        <string>meta.link.reference.def.markdown</string>
+        <string>meta.footnote.definition.markdown</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -3589,7 +3589,7 @@
           <key>2</key>
           <dict>
             <key>name</key>
-            <string>constant.other.reference.link.markdown</string>
+            <string>meta.link.reference.def.markdown constant.other.reference.link.markdown</string>
           </dict>
           <key>3</key>
           <dict>
@@ -7724,12 +7724,14 @@
           <key>2</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.title.markdown</string>
+            <string>string.other.link.title.markdown.shortcut</string>
+            <key>patterns</key>
+            <array/>
           </dict>
           <key>3</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.title.markdown</string>
+            <string>string.other.link.title.markdown.shortcut</string>
             <key>patterns</key>
             <array>
               <dict>

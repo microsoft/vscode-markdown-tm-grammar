@@ -82,6 +82,22 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
+    test('shortcut title injections see plain and formatted labels but not code or explicit links', () => {
+        registry.addGrammar({
+            scopeName: 'test.shortcut',
+            injectionSelector: 'L:string.other.link.title.markdown.shortcut - markup.inline.raw.string.markdown',
+            patterns: [{ match: 'TODO', name: 'keyword.shortcut.test' }],
+        });
+        const injected = registry.addGrammar({ ...rawGrammar, scopeName: 'test.shortcuts' }, ['test.shortcut']);
+        for (const [line, expected] of [
+            ['[plain TODO]', true], ['[**bold** TODO]', true], ['[literal `TODO`]', false],
+            ['[explicit TODO](url)', false], ['[reference TODO][id]', false],
+        ]) {
+            const { tokens } = injected.tokenizeLine(line, null);
+            assert.equal(tokens.some(t => t.scopes.includes('keyword.shortcut.test')), expected, line);
+        }
+    });
+
     test('heading injections see plain titles at every level', () => {
         registry.addGrammar({
             scopeName: 'test.heading',
@@ -148,8 +164,8 @@ suite('Shiki JavaScript engine', () => {
             '> [^n]: note', '>', '>     **continued**', '>', '>         **code**',
             '', '> [^m]: note', 'lazy', 'still quoted', '---', 'outside',
         ]);
-        assert.match(scopes(tokens, 'continued'), /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/);
-        assert.match(scopes(tokens, '**code**'), /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/);
+        assert.match(scopes(tokens, 'continued'), /markup\.quote.*meta\.footnote\.definition.*markup\.bold/);
+        assert.match(scopes(tokens, '**code**'), /markup\.quote.*meta\.footnote\.definition.*markup\.raw\.block/);
         assert.match(scopes(tokens, 'still quoted'), /markup\.quote.*meta\.paragraph/);
         assert.match(scopes(tokens, 'outside'), /^text\.html\.markdown meta\.paragraph/);
     });
@@ -165,7 +181,8 @@ suite('Shiki JavaScript engine', () => {
                 ]);
                 for (const [word, scope] of [['text', 'markup.bold.markdown'], ['**code**', 'markup.raw.block.markdown']]) {
                     const token = tokens.find(t => t.text.trim() === word);
-                    assert.ok(token?.scopes.includes('meta.link.reference.def.markdown'), prefix + gap + word);
+                    assert.ok(token?.scopes.includes('meta.footnote.definition.markdown'), prefix + gap + word);
+                    assert.ok(!token.scopes.includes('meta.link.reference.def.markdown'), prefix + gap + word);
                     assert.equal(token.scopes.at(-1), scope, prefix + gap + word);
                 }
             }
