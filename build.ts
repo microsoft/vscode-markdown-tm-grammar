@@ -140,9 +140,21 @@ const paragraphBoundary = String.raw`(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${setext
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
+const tabOffset = (offset: number) => String.raw`(?:^|\t)(?:[^\t]{4})*[^\t]{${offset}}`;
 const quoteTabs = [3, 2, 1, 4].map((width, offset) =>
-    String.raw`(?<=(?:^|\t)(?:[^\t]{4})*[^\t]{${offset}}>)[ ]{0,${width - 1}}\t(?![ ]{${5 - width}})`);
+    String.raw`(?<=${tabOffset(offset)}>)[ ]{0,${width - 1}}\t(?![ ]{${5 - width}})`);
 const quotePadding = String.raw`(?:(?=[ ]{0,3}\t)(?:${quoteTabs.join('|')})|[ ])?+`;
+// A quote consumes one padding column. If a tab supplied it, the remaining
+// columns are indentation, just as they are after an enclosing list marker.
+const quotedLists = [1, 2, 3, 0].map(offset => {
+    // Check the prefix before a padding tab before falling back to an aligned column.
+    const tab = String.raw`${tabOffset((offset + 2) % 4)}>[ ]{0,${4 - offset}}\t`;
+    const start = offset ? `(?:${tabOffset(offset)}|${tab})` : tabOffset(0);
+    const padding = offset ? `(?<=\\t)|[ ]{0,${3 - offset}}\\t` : '(?<=>)\\t';
+    return String.raw`- begin: \G(?=[ ]{0,3}{{listMarker}}\s)(?<=${start})
+  while: \G(?:${padding}|(?=[ \t]|$))
+  patterns: [{include: '#list-body-${offset}'}]`;
+}).join('\n');
 const linkDefinition = [
     String.raw`(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)`,
     String.raw`[ \t]*(?:(<)((?:\\[<>]|[^<>\n])*)(>)|(\S+?))`,
@@ -283,6 +295,7 @@ const buildGrammar = (): void => {
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, languageIncludes));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, languageDefinitions));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
+    text = text.replace(/\s*\{\{quotedLists\}\}/, '\n' + indent(2, quotedLists));
     text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists()));
     text = text.replace(/\s*\{\{listBodies\}\}/, '\n' + indent(1, listBodies.join('\n')));
     text = text.replace(/\s*\{\{listTabStops\}\}/, '\n' + listTabStops.map((rules, i) =>

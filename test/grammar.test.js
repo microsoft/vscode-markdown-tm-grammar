@@ -388,15 +388,26 @@ suite('Markdown scopes', () => {
     check('quoted link definitions do not start lazy paragraphs', [
         '> [ref]: /url', 'outside', '', '> > [label]: <a b> "title"', 'separate', '',
         '> [label]: not a destination', 'continued', '', '> [^note]: footnote', 'lazy',
-        '', '> [^n]: note', '>     **wrapped**', '>', '>     **literal**',
     ], {
         '/url': /markup\.quote.*meta\.link\.reference\.def/,
         outside: /^text\.html\.markdown meta\.paragraph/,
         separate: /^text\.html\.markdown meta\.paragraph/,
         continued: /markup\.quote.*meta\.paragraph/,
         lazy: /markup\.quote.*meta\.paragraph/,
+    });
+
+    check('a blank quoted line keeps a footnote open but does not start code', [
+        '> [^n]: note', '>', '>     **continued**', '>', '>         **literal**',
+        '> **outside**', '', '> [^m]: note', '>     **wrapped**', '> ', '>     **resumed**',
+        '>', 'unquoted', '', '>> [^deep]: note', '>>', '>>     **nested**',
+    ], {
+        continued: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        '**literal**': /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/,
+        outside: /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/,
         wrapped: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
-        '**literal**': /markup\.quote\.markdown markup\.raw\.block\.markdown$/,
+        resumed: /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/,
+        unquoted: /^text\.html\.markdown meta\.paragraph/,
+        nested: /(markup\.quote\.markdown ){2}meta\.link\.reference\.def.*markup\.bold/,
     });
 
     check('four spaces cannot interrupt an open quote paragraph', [
@@ -434,6 +445,23 @@ suite('Markdown scopes', () => {
         sibling: /^text\.html\.markdown markup\.list\.numbered/,
         cell: /markup\.table\.markdown$/,
         'outside | text': /^text\.html\.markdown markup\.list\.numbered/,
+    });
+
+    check('quoted lists count marker padding from the actual tab stop', [
+        '> -\titem', '>', '>   **continued**', '>', '>       **code**', '>', '> **outdented**', '',
+        '> - item', '>', '>   **spaced**', '>', '>       **literal**', '',
+        '> -\titem', '>', '> \t**tabbed**', '', ' > 1.\titem', ' >', ' >      **ordered**',
+        '', '> > -\titem', '> >', '> >     **nested**', '', '>\t-\titem', '>', '>\t    **padded**',
+    ], {
+        continued: /markup\.quote.*markup\.list\.unnumbered.*markup\.bold/,
+        '**code**': /markup\.quote.*markup\.list\.unnumbered.*markup\.raw\.block/,
+        outdented: /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/,
+        spaced: /markup\.quote.*markup\.list\.unnumbered.*markup\.bold/,
+        '**literal**': /markup\.quote.*markup\.list\.unnumbered.*markup\.raw\.block/,
+        tabbed: /markup\.quote.*markup\.list\.unnumbered.*markup\.bold/,
+        ordered: /markup\.quote.*markup\.list\.numbered.*markup\.bold/,
+        nested: /(markup\.quote\.markdown ){2}markup\.list\.unnumbered.*markup\.bold/,
+        padded: /markup\.quote.*markup\.list\.unnumbered.*markup\.bold/,
     });
 
     check('a tab after a quote marker contributes its remaining columns to code indentation', [

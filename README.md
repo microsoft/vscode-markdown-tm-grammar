@@ -9,9 +9,9 @@ VS Code markdown extension's TextMate grammar.
 The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
 
 - Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. Link and image labels ignore brackets inside code spans through five levels of nested brackets. Deeper labels balance brackets as plain text.
-- `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs. After a blank line, four more columns start indented code.
+- `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs, including across blank quoted lines. After a blank line, four more columns start indented code.
 - For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
-- List indentation uses four-column tab stops. If a tab crosses the parent item's content column, the remaining columns count toward nested markers, continuation lines and indented code.
+- List indentation uses four-column tab stops, counting the columns occupied by enclosing quote markers. If a tab crosses the parent item's content column, the remaining columns count toward nested markers, continuation lines and indented code.
 - Multiline inline comments and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
 - Fenced code supports dot-prefixed languages, MkDocs/Codebraid attributes, and R Markdown chunks such as `{r, echo=FALSE}`. The first class selects the language, so `{ .python #id }` and `{ #id .python }` both highlight Python. Punctuation in language identifiers such as `css.erb` and `c++` is literal. The grammar does not evaluate attributes or execute chunks.
 

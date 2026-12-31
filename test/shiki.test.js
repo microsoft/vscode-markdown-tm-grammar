@@ -76,6 +76,19 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
+    test('respects quoted list and footnote boundaries after a blank quote', () => {
+        const scopes = (tokens, text) => tokens.find(token => token.text.trim() === text)?.scopes.join(' ');
+        for (const marker of ['> -\titem', '> - item']) {
+            const tokens = tokenize([marker, '>', '>   **continued**', '>', '>       **code**', '>', '> **outside**']);
+            assert.match(scopes(tokens, 'continued'), /markup\.quote.*markup\.list\.unnumbered.*markup\.bold/);
+            assert.match(scopes(tokens, '**code**'), /markup\.quote.*markup\.list\.unnumbered.*markup\.raw\.block/);
+            assert.match(scopes(tokens, 'outside'), /markup\.quote\.markdown meta\.paragraph\.markdown markup\.bold/);
+        }
+        const tokens = tokenize(['> [^n]: note', '>', '>     **continued**', '>', '>         **code**']);
+        assert.match(scopes(tokens, 'continued'), /markup\.quote.*meta\.link\.reference\.def.*markup\.bold/);
+        assert.match(scopes(tokens, '**code**'), /markup\.quote.*meta\.link\.reference\.def.*markup\.raw\.block/);
+    });
+
     test('keeps the enclosing emphasis on both sides of a nested span', () => {
         const bold = 'markup.bold.markdown';
         const italic = 'markup.italic.markdown';
