@@ -338,7 +338,7 @@ repository:
               )
             )
           )
-          | (?<=\s)\*\*(?=[^*\s])[^*]++(?<=\S)\*\*   # Nested strong
+          | (?<=\s){{nestedStrong}}
           | (?<=[^\W_])_++(?=[^\W_])
           | {{literalRun}}
           | (?!\k<open>).
@@ -480,8 +480,8 @@ repository:
             )
             | (?<=[^\W_])_++(?=[^\W_])       # Intraword underscores
             | {{intrawordStars}}(?=[^*]++(?<=\S)\*(?!\*))  # Literal pair in *foo**bar*
-            | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
-            | __(?=[^_\s])[^_]++(?<=\S)__
+            | (?<=\s)(?:\*{{strongStars}}\*|_{{strongUnderscores}}_)
+            | {{nestedStrong}}
             | {{literalRun}}
             | (?!\k<open>)(?:_|\*++)
             | [<`\\\[]

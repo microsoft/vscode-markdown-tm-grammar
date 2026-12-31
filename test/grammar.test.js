@@ -224,6 +224,26 @@ suite('Markdown scopes', () => {
         numbered: /markup\.list\.unnumbered.*markup\.list\.numbered.*markup\.bold/,
     });
 
+    const childBold = /^text\.html\.markdown (markup\.list\.unnumbered\.markdown ){2}meta\.paragraph\.markdown markup\.bold/;
+    const childCode = /^text\.html\.markdown (markup\.list\.unnumbered\.markdown ){2}markup\.raw\.block/;
+    check('tabs and spaces reach the same nested list and code columns', [
+        '- outer', '  - child', '', '\t**text**', '', '    **text**',
+        '', '\t\t**literal**', '', '        **literal**',
+        '', '  \t- grandchild', '', '\t  **deep**', '', '  - sibling', '', '  parent',
+        '', '1. outer', '   - child', '', '\t **mixed**', '', '\t\t**inline**',
+        '', '\t\t **code**', '', '\t**outdented**',
+    ], {
+        text: [childBold, childBold],
+        '**literal**': [childCode, childCode],
+        deep: /(markup\.list\.unnumbered\.markdown ){3}.*markup\.bold/,
+        sibling: /^text\.html\.markdown (markup\.list\.unnumbered\.markdown ){2}meta\.paragraph/,
+        parent: /^text\.html\.markdown markup\.list\.unnumbered\.markdown meta\.paragraph/,
+        mixed: /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.bold/,
+        inline: /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.bold/,
+        '**code**': /markup\.list\.numbered.*markup\.list\.unnumbered.*markup\.raw\.block/,
+        outdented: /markup\.list\.numbered\.markdown meta\.paragraph\.markdown markup\.bold/,
+    });
+
     check('only paragraph continuations can omit list indentation', [
         '1. item', '  continued', 'unindented', '   - **child**', '', '  outside', '',
         '2. item', '  # Heading', '', '- first', 'lazy *text*', '', 'after', '',
@@ -506,6 +526,35 @@ suite('Markdown scopes', () => {
         'two words': /markup\.bold\.markdown$/,
         '__not__bold': /meta\.paragraph\.markdown$/,
         'not__either__': /meta\.paragraph\.markdown$/,
+    });
+
+    const outerBold = /meta\.paragraph\.markdown markup\.bold\.markdown$/;
+    check('strong emphasis spans nested strong markers containing inline formatting', [
+        '__outer __inner__ tail__', '**outer **inner with *italic* inside** tail**',
+        '__before __snake_case and _emphasis_ here__ after__', '__unclosed __balanced__',
+    ], {
+        outer: [outerBold, outerBold],
+        tail: [outerBold, outerBold],
+        inner: /markup\.bold.*markup\.bold/,
+        'inner with': /markup\.bold.*markup\.bold/,
+        italic: /markup\.bold.*markup\.bold.*markup\.italic/,
+        before: outerBold,
+        emphasis: /markup\.bold.*markup\.bold.*markup\.italic/,
+        after: outerBold,
+        '__unclosed': /meta\.paragraph\.markdown$/,
+        balanced: outerBold,
+    });
+
+    check('italic emphasis spans nested triple delimiters', [
+        '*outer ***inner*** tail*', '_before ___both___ after_', '*unclosed ***balanced***',
+    ], {
+        outer: /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        inner: /markup\.italic.*markup\.bold.*markup\.italic/,
+        tail: /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        before: /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        both: /markup\.italic.*markup\.bold.*markup\.italic/,
+        after: /meta\.paragraph\.markdown markup\.italic\.markdown$/,
+        '*unclosed': /meta\.paragraph\.markdown$/,
     });
 
     check('literal delimiter runs and shared emphasis closers', [

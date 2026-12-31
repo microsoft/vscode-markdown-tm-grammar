@@ -3609,7 +3609,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{0}[0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3632,7 +3632,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{0}[0-9]{1}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{1}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{2}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{2}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3655,7 +3655,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{0}[0-9]{1}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{1}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{2}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{2}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3678,7 +3678,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{0}[0-9]{1}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{1}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{1}[.)][ ]{2}(?=\S)|[ ]{3}[0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{2}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{2}[.)][ ]{2}(?=\S)|[ ]{2}[0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{3}[.)][ ]{2}(?=\S)|[ ]{1}[0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{2}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{3}[.)][ ]{2}(?=\S)|[ 0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3701,7 +3701,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{1}[0-9]{1}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[0-9]{1}[.)][ ]{3}(?=\S)|[ ]{3}[0-9]{1}[.)][ ]{2}(?=\S)|[ ]{0}[0-9]{2}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{1}[0-9]{2}[.)][ ]{3}(?=\S)|[ ]{2}[0-9]{2}[.)][ ]{2}(?=\S)|[ ]{3}[0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{3}[.)][ ]{3}(?=\S)|[ ]{1}[0-9]{3}[.)][ ]{2}(?=\S)|[ ]{2}[0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{4}[.)][ ]{2}(?=\S)|[ ]{1}[0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{2}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{3}[.)][ ]{3}(?=\S)|[ 0-9]{4}[.)][ ]{2}(?=\S)|[ 0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3724,7 +3724,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{2}[0-9]{1}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{1}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{2}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{2}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{2}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{0}[0-9]{3}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{3}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{3}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{3}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{4}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{4}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{4}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{5}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{5}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{6}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{3}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{4}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{5}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{6}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3747,7 +3747,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{1}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{2}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{2}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{3}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{3}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{3}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{0}[0-9]{4}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{4}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{4}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{5}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{5}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{6}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{4}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{5}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{6}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3770,7 +3770,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{2}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{3}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{3}[0-9]{3}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{4}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{4}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{3}[0-9]{4}[.)][ ]{2}(?=\S)|[ ]{0}[0-9]{5}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{5}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{5}[.)][ ]{2}(?=\S)|[ ]{3}[0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{6}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{6}[.)][ ]{2}(?=\S)|[ ]{2}[0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{7}[.)][ ]{2}(?=\S)|[ ]{1}[0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))|[ ]{0}[0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{5}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{6}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{7}[.)][ ]{2}(?=\S)|[ 0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3793,7 +3793,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{3}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[0-9]{4}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{3}[0-9]{4}[.)][ ]{3}(?=\S)|[ ]{1}[0-9]{5}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[0-9]{5}[.)][ ]{3}(?=\S)|[ ]{3}[0-9]{5}[.)][ ]{2}(?=\S)|[ ]{0}[0-9]{6}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{1}[0-9]{6}[.)][ ]{3}(?=\S)|[ ]{2}[0-9]{6}[.)][ ]{2}(?=\S)|[ ]{3}[0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{7}[.)][ ]{3}(?=\S)|[ ]{1}[0-9]{7}[.)][ ]{2}(?=\S)|[ ]{2}[0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{8}[.)][ ]{2}(?=\S)|[ ]{1}[0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$))|[ ]{0}[0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{6}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{7}[.)][ ]{3}(?=\S)|[ 0-9]{8}[.)][ ]{2}(?=\S)|[ 0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3816,7 +3816,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{4}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{5}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{5}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{6}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{6}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{6}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{0}[0-9]{7}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{7}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{7}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{7}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{8}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{8}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{8}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$))|[ ]{0}[0-9]{9}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{1}[0-9]{9}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{7}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{8}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{9}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{10}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3839,7 +3839,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{5}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{6}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{6}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{7}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{7}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{7}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{0}[0-9]{8}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{8}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{8}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{3}[0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$))|[ ]{0}[0-9]{9}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[0-9]{9}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{2}[0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{8}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{9}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{10}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{11}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3862,7 +3862,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{6}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{7}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{3}[0-9]{7}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{8}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{8}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{3}[0-9]{8}[.)][ ]{2}(?=\S)|[ ]{0}[0-9]{9}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{1}[0-9]{9}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{2}[0-9]{9}[.)][ ]{2}(?=\S)|[ ]{3}[0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{9}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{10}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{11}[.)][ ]{2}(?=\S)|[ 0-9]{12}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3885,7 +3885,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{7}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[0-9]{8}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{3}[0-9]{8}[.)][ ]{3}(?=\S)|[ ]{1}[0-9]{9}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[0-9]{9}[.)][ ]{3}(?=\S)|[ ]{3}[0-9]{9}[.)][ ]{2}(?=\S))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{10}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{11}[.)][ ]{3}(?=\S)|[ 0-9]{12}[.)][ ]{2}(?=\S))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3908,7 +3908,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{8}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{2}[0-9]{9}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{3}[0-9]{9}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{11}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{12}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3931,7 +3931,7 @@
           </dict>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ ]{3}[0-9]{9}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S))</string>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{12}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S))</string>
             <key>beginCaptures</key>
             <dict>
               <key>1</key>
@@ -3954,25 +3954,1057 @@
           </dict>
         </array>
       </dict>
+      <key>lists-0</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-][ ]{2}(?=\S)|[ ]{1}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{1}[*+-](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{2}[*+-](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{1}[*+-](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{2}[*+-](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{3}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{1}[*+-](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{2}[*+-](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{3}[*+-][ ]{2}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{2}[*+-](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{3}[*+-][ ]{3}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{3}[*+-](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{2}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{2}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{2}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{3}[.)][ ]{2}(?=\S)|[ 0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{2}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{3}[.)][ ]{3}(?=\S)|[ 0-9]{4}[.)][ ]{2}(?=\S)|[ 0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{3}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{4}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{5}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{6}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{4}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{5}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{6}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{5}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{6}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{7}[.)][ ]{2}(?=\S)|[ 0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{6}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{7}[.)][ ]{3}(?=\S)|[ 0-9]{8}[.)][ ]{2}(?=\S)|[ 0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{7}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{8}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{9}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{10}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{8}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{9}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{10}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{11}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{9}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{10}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{11}[.)][ ]{2}(?=\S)|[ 0-9]{12}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{10}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{11}[.)][ ]{3}(?=\S)|[ 0-9]{12}[.)][ ]{2}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{11}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{12}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{12}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:[ ]{4}|[ ]{0,3}\t){4}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+        </array>
+      </dict>
       <key>list-body-0</key>
       <dict>
         <key>patterns</key>
         <array>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
+            <string>\G(?:[ ]{4}|[ ]{0,3}\t)</string>
             <key>while</key>
-            <string>(?:^|\G)(?:[ ]{4}|[ ]{0,3}\t)</string>
+            <string>\G(?:[ ]{4}|[ ]{0,3}\t)</string>
             <key>name</key>
             <string>markup.raw.block.markdown</string>
           </dict>
           <dict>
             <key>include</key>
-            <string>#nested-block</string>
+            <string>#separator</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#lists-0</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#other-block</string>
           </dict>
           <dict>
             <key>include</key>
             <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>lists-1</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{1}[*+-](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{1}[*+-](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{2}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{1}[*+-](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{2}[*+-][ ]{2}(?=\S)|[ ]{3}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{1}[*+-](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{2}[*+-][ ]{3}(?=\S)|[ ]{3}[*+-][ ]{2}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{2}[*+-](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{3}[*+-](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{3}[*+-](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{2}[.)][ ]{2}(?=\S)|[ 0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{2}[.)][ ]{3}(?=\S)|[ 0-9]{3}[.)][ ]{2}(?=\S)|[ 0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{2}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{3}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{4}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{5}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{3}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{4}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{5}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{4}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{5}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{6}[.)][ ]{2}(?=\S)|[ 0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{5}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{6}[.)][ ]{3}(?=\S)|[ 0-9]{7}[.)][ ]{2}(?=\S)|[ 0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{6}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{7}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{8}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{9}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){2}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{7}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{8}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{9}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{10}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{8}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{9}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{10}[.)][ ]{2}(?=\S)|[ 0-9]{11}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{9}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{10}[.)][ ]{3}(?=\S)|[ 0-9]{11}[.)][ ]{2}(?=\S)|[ 0-9]{12}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{10}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{11}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{12}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){3}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{11}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{12}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{12}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,2}\t|[ ]{3})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
@@ -3982,9 +5014,9 @@
         <array>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>while</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{1}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>name</key>
             <string>markup.raw.block.markdown</string>
           </dict>
@@ -3994,11 +5026,531 @@
           </dict>
           <dict>
             <key>include</key>
-            <string>#nested-block</string>
+            <string>#separator</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#lists-1</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#other-block</string>
           </dict>
           <dict>
             <key>include</key>
             <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>lists-2</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ ]{1}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ ]{1}[*+-][ ]{2}(?=\S)|[ ]{2}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ ]{1}[*+-][ ]{3}(?=\S)|[ ]{2}[*+-][ ]{2}(?=\S)|[ ]{3}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{1}[*+-](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{2}[*+-](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{3}[*+-](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{2}[*+-](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{3}[*+-](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{3}[*+-](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)][ ]{2}(?=\S)|[ 0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)][ ]{3}(?=\S)|[ 0-9]{2}[.)][ ]{2}(?=\S)|[ 0-9]{3}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{2}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{3}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{4}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{2}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{3}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{4}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{3}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{4}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{5}[.)][ ]{2}(?=\S)|[ 0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{4}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{5}[.)][ ]{3}(?=\S)|[ 0-9]{6}[.)][ ]{2}(?=\S)|[ 0-9]{7}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{5}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{6}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{7}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{8}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){2}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{6}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{7}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{8}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{7}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{8}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{9}[.)][ ]{2}(?=\S)|[ 0-9]{10}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{8}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{9}[.)][ ]{3}(?=\S)|[ 0-9]{10}[.)][ ]{2}(?=\S)|[ 0-9]{11}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{9}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{10}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{11}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{12}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){3}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{10}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{11}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{12}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{11}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{12}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{12}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,1}\t|[ ]{2})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
@@ -4008,9 +5560,9 @@
         <array>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>while</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{2}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>name</key>
             <string>markup.raw.block.markdown</string>
           </dict>
@@ -4020,11 +5572,531 @@
           </dict>
           <dict>
             <key>include</key>
-            <string>#nested-block</string>
+            <string>#separator</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#lists-2</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#other-block</string>
           </dict>
           <dict>
             <key>include</key>
             <string>#container-paragraph</string>
+          </dict>
+        </array>
+      </dict>
+      <key>lists-3</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-][ ]{2}(?=\S)|[ ]{1}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-][ ]{3}(?=\S)|[ ]{1}[*+-][ ]{2}(?=\S)|[ ]{2}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{0}[*+-](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ ]{1}[*+-](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ ]{2}[*+-](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ ]{3}[*+-](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{1}[*+-](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ ]{2}[*+-](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ ]{3}[*+-](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{2}[*+-](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ ]{3}[*+-](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([*+-]))(?:[ ]{3}[*+-](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.unnumbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)][ ]{2}(?=\S)|[ 0-9]{2}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{2}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{3}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{1}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{2}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{3}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{4}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{2}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{3}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{4}[.)][ ]{2}(?=\S)|[ 0-9]{5}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{3}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{4}[.)][ ]{3}(?=\S)|[ 0-9]{5}[.)][ ]{2}(?=\S)|[ 0-9]{6}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){1}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{4}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{5}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{6}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{7}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){2}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{5}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{6}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{7}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{8}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{6}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{7}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{8}[.)][ ]{2}(?=\S)|[ 0-9]{9}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{7}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{8}[.)][ ]{3}(?=\S)|[ 0-9]{9}[.)][ ]{2}(?=\S)|[ 0-9]{10}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,1}\t[ ]{0,2})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){2}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{8}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S)|[ 0-9]{9}[.)](?:[ ]{3}|[ ]{0,2}\t[ ]{0})(?=\S)|[ 0-9]{10}[.)](?:[ ]{2}|[ ]{0,1}\t[ ]{0})(?=\S)|[ 0-9]{11}[.)](?:(?:[ ]{1}|[ ]{0,0}\t[ ]{0})(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,0}\t[ ]{0,3})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){3}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{9}[.)](?:[ ]{4}|[ ]{0,2}\t[ ]{1})(?=\S)|[ 0-9]{10}[.)](?:[ ]{3}|[ ]{0,1}\t[ ]{1})(?=\S)|[ 0-9]{11}[.)](?:[ ]{2}|[ ]{0,0}\t[ ]{1})(?=\S)|[ 0-9]{12}[.)](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,3}\t[ ]{0,0})\S)(?:[ \t]|$)))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{1})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-1</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{10}[.)](?:[ ]{4}|[ ]{0,1}\t[ ]{2})(?=\S)|[ 0-9]{11}[.)](?:[ ]{3}|[ ]{0,0}\t[ ]{2})(?=\S)|[ 0-9]{12}[.)][ ]{2}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{2})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-2</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{11}[.)](?:[ ]{4}|[ ]{0,0}\t[ ]{3})(?=\S)|[ 0-9]{12}[.)][ ]{3}(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){3}(?:[ ]{0,3}\t|[ ]{3})|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-3</string>
+              </dict>
+            </array>
+          </dict>
+          <dict>
+            <key>begin</key>
+            <string>(?:^|\G)(?=[ ]{0,3}([0-9]{1,9}[.)]))(?:[ 0-9]{12}[.)](?:[ ]{4}|[ ]{0,3}\t[ ]{0})(?=\S))</string>
+            <key>beginCaptures</key>
+            <dict>
+              <key>1</key>
+              <dict>
+                <key>name</key>
+                <string>punctuation.definition.list.begin.markdown</string>
+              </dict>
+            </dict>
+            <key>name</key>
+            <string>markup.list.numbered.markdown</string>
+            <key>while</key>
+            <string>\G(?:[ \t]*$|(?:(?&lt;=\t)|[ ]{0,0}\t|[ ]{1})(?:[ ]{4}|[ ]{0,3}\t){4}|^)</string>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#list-body-0</string>
+              </dict>
+            </array>
           </dict>
         </array>
       </dict>
@@ -4034,9 +6106,9 @@
         <array>
           <dict>
             <key>begin</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>while</key>
-            <string>(?:^|\G)(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
+            <string>\G(?:(?&lt;=\t)[ ]{3}|(?:[ ]{4}|[ ]{0,3}\t))</string>
             <key>name</key>
             <string>markup.raw.block.markdown</string>
           </dict>
@@ -4046,7 +6118,15 @@
           </dict>
           <dict>
             <key>include</key>
-            <string>#nested-block</string>
+            <string>#separator</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#lists-3</string>
+          </dict>
+          <dict>
+            <key>include</key>
+            <string>#other-block</string>
           </dict>
           <dict>
             <key>include</key>
@@ -4062,7 +6142,7 @@
             <key>begin</key>
             <string>\G(?&lt;=\t)(?=[ ]{0,0}(?:[*+-]|[0-9]{1,9}[.)])\s)</string>
             <key>while</key>
-            <string>^\G|\G(?:$|(?:(?&lt;=\t)|[ ]{3})(?=[ ]{1}|[ ]{0,0}\t))</string>
+            <string>\G(?:^|$|(?:(?&lt;=\t)|[ ]{3})(?=[ ]{1}|[ ]{0,0}\t))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4073,7 +6153,15 @@
               </dict>
               <dict>
                 <key>include</key>
-                <string>#nested-block</string>
+                <string>#separator</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#lists-0</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#other-block</string>
               </dict>
             </array>
           </dict>
@@ -4087,7 +6175,7 @@
             <key>begin</key>
             <string>\G(?&lt;=\t)(?=[ ]{0,1}(?:[*+-]|[0-9]{1,9}[.)])\s)</string>
             <key>while</key>
-            <string>^\G|\G(?:$|(?:(?&lt;=\t)|[ ]{2})(?=[ ]{2}|[ ]{0,1}\t))</string>
+            <string>\G(?:^|$|(?:(?&lt;=\t)|[ ]{2})(?=[ ]{2}|[ ]{0,1}\t))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4098,7 +6186,15 @@
               </dict>
               <dict>
                 <key>include</key>
-                <string>#nested-block</string>
+                <string>#separator</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#lists-0</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#other-block</string>
               </dict>
             </array>
           </dict>
@@ -4112,7 +6208,7 @@
             <key>begin</key>
             <string>\G(?&lt;=\t)(?=(?:[ ]{0}[*+-](?:[ ]{1}(?=\S)|(?!(?:[ ]{1,4}|[ ]{0,2}\t[ ]{0,1})\S)(?:[ \t]|$))))</string>
             <key>while</key>
-            <string>^\G|\G(?:$|(?:(?&lt;=\t)|[ ]{1})(?=[ ]{2}|[ ]{0,1}\t))</string>
+            <string>\G(?:^|$|(?:(?&lt;=\t)|[ ]{1})(?=[ ]{2}|[ ]{0,1}\t))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4123,7 +6219,15 @@
               </dict>
               <dict>
                 <key>include</key>
-                <string>#nested-block</string>
+                <string>#separator</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#lists-0</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#other-block</string>
               </dict>
             </array>
           </dict>
@@ -4131,7 +6235,7 @@
             <key>begin</key>
             <string>\G(?&lt;=\t)(?=[ ]{0,2}(?:[*+-]|[0-9]{1,9}[.)])\s)</string>
             <key>while</key>
-            <string>^\G|\G(?:$|(?:(?&lt;=\t)|[ ]{1})(?=[ ]{3}|[ ]{0,2}\t))</string>
+            <string>\G(?:^|$|(?:(?&lt;=\t)|[ ]{1})(?=[ ]{3}|[ ]{0,2}\t))</string>
             <key>patterns</key>
             <array>
               <dict>
@@ -4142,7 +6246,15 @@
               </dict>
               <dict>
                 <key>include</key>
-                <string>#nested-block</string>
+                <string>#separator</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#lists-0</string>
+              </dict>
+              <dict>
+                <key>include</key>
+                <string>#other-block</string>
               </dict>
             </array>
           </dict>
@@ -4491,7 +6603,7 @@
         )
       )
     )
-    | (?&lt;=\s)\*\*(?=[^*\s])[^*]++(?&lt;=\S)\*\*   # Nested strong
+    | (?&lt;=\s)(?:\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
     | (?&lt;=[^\W_])_++(?=[^\W_])
     | (?&lt;=\s)(?:\*++|_++)(?=\s)
     | (?!\k&lt;open&gt;).
@@ -4816,8 +6928,8 @@
       )
       | (?&lt;=[^\W_])_++(?=[^\W_])       # Intraword underscores
       | (?&lt;=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])(?=[^*]++(?&lt;=\S)\*(?!\*))  # Literal pair in *foo**bar*
-      | \*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*
-      | __(?=[^_\s])[^_]++(?&lt;=\S)__
+      | (?&lt;=\s)(?:\*\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*\*|___(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)___)
+      | (?:\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?&lt;=\S)(?!(?&lt;=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*|__(?=[^_\s])(?:[^_]++|_(?!_)|(?&lt;=[^\W_])_++(?=[^\W_]))*+(?&lt;=\S)__)
       | (?&lt;=\s)(?:\*++|_++)(?=\s)
       | (?!\k&lt;open&gt;)(?:_|\*++)
       | [&lt;`\\\[]

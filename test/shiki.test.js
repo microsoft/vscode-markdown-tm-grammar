@@ -7,7 +7,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { createJavaScriptRegexEngine } = require('@shikijs/engine-javascript');
+const { createJavaScriptRegexEngine, defaultJavaScriptRegexConstructor } = require('@shikijs/engine-javascript');
 const { Registry } = require('@shikijs/vscode-textmate');
 const plist = require('plist');
 
@@ -17,7 +17,8 @@ suite('Shiki JavaScript engine', () => {
         onigLib: { createOnigScanner: engine.createScanner, createOnigString: engine.createString }
     });
     const file = path.join(__dirname, '..', 'syntaxes', 'markdown.tmLanguage');
-    const grammar = registry.addGrammar(plist.parse(fs.readFileSync(file, 'utf8')));
+    const rawGrammar = plist.parse(fs.readFileSync(file, 'utf8'));
+    const grammar = registry.addGrammar(rawGrammar);
     suiteTeardown(() => registry.dispose());
 
     function tokenize(lines) {
@@ -32,11 +33,62 @@ suite('Shiki JavaScript engine', () => {
         });
     }
 
+    test('compiles every static regex, including rules not reached by fixtures', () => {
+        function checkPatterns(rule) {
+            for (const [key, value] of Object.entries(rule)) {
+                if (typeof value === 'object') {
+                    checkPatterns(value);
+                } else if (['match', 'begin', 'end', 'while'].includes(key)) {
+                    // TextMate substitutes captures from the opener before compiling these.
+                    if ((key === 'end' || key === 'while') && /\\\d/.test(value)) {
+                        continue;
+                    }
+                    assert.doesNotThrow(() => defaultJavaScriptRegexConstructor(value), `${key}: ${value}`);
+                }
+            }
+        }
+        checkPatterns(rawGrammar);
+    });
+
     test('tokenizes every colorization fixture without conversion errors', () => {
         const fixtures = path.join(__dirname, 'colorize-fixtures');
         for (const name of fs.readdirSync(fixtures)) {
             const lines = fs.readFileSync(path.join(fixtures, name), 'utf8').split(/\r?\n/);
             assert.doesNotThrow(() => tokenize(lines), name);
+        }
+    });
+
+    test('preserves nested list depth across tab stops and outdents', () => {
+        const tokens = tokenize([
+            '- outer', '  - child', '', '\t**text**', '', '\t\t**literal**', '', '  - sibling',
+            '', '10. parent', '    - aligned', '', '\t  **nested**', '', '\t**outdented**',
+        ]);
+        for (const [text, depth, scope] of [
+            ['text', 2, 'markup.bold.markdown'],
+            ['**literal**', 2, 'markup.raw.block.markdown'],
+            ['sibling', 2, 'meta.paragraph.markdown'],
+            ['nested', 2, 'markup.bold.markdown'],
+            ['outdented', 1, 'markup.bold.markdown'],
+        ]) {
+            const token = tokens.find(token => token.text.trim() === text);
+            assert.equal(token?.scopes.filter(s => s.startsWith('markup.list.')).length, depth, text);
+            assert.equal(token.scopes.at(-1), scope, text);
+        }
+    });
+
+    test('keeps the enclosing emphasis on both sides of a nested span', () => {
+        const bold = 'markup.bold.markdown';
+        const italic = 'markup.italic.markdown';
+        for (const [line, word, scopes] of [
+            ['__outer __inner__ tail__', 'inner', [bold, bold]],
+            ['**outer **inner with *italic* inside** tail**', 'italic', [bold, bold, italic]],
+            ['*outer ***inner*** tail*', 'inner', [italic, bold, italic]],
+        ]) {
+            const tokens = tokenize([line]);
+            for (const text of ['outer', word, 'tail']) {
+                const token = tokens.find(token => token.text.trim() === text);
+                assert.deepEqual(token?.scopes.slice(2), text === word ? scopes : [scopes[0]], line);
+            }
         }
     });
 

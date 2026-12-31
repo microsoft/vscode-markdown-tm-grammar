@@ -150,6 +150,10 @@ const linkDefinition = [
 ].join('');
 const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 const literalRun = String.raw`(?<=\s)(?:\*++|_++)(?=\s)`;
+// Skip a complete strong span, including single delimiters inside it, in either opener lookahead.
+const strongStars = String.raw`\*\*(?=[^*\s])(?:[^*]++|\*(?!\*))*+(?<=\S)(?!(?<=[\p{P}\p{S}])\*\*[^\s\p{P}\p{S}])\*\*`;
+const strongUnderscores = String.raw`__(?=[^_\s])(?:[^_]++|_(?!_)|(?<=[^\W_])_++(?=[^\W_]))*+(?<=\S)__`;
+const nestedStrong = `(?:${strongStars}|${strongUnderscores})`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
 // Shiki's JavaScript engine cannot translate a backreference inside a recursive group.
@@ -187,76 +191,99 @@ const headings = Array.from({ length: 6 }, (_, i) => `- match: (?:^|\\G)[ ]{0,3}
 // tab stop. On later lines the same columns can be supplied by spaces instead.
 // Stop before an outdented block: it belongs to the parent, not this tab stop.
 const tabbedList = (rest: number, marker: string, minimum = rest) => String.raw`- begin: \G(?<=\t)(?=${marker})
-  while: ^\G|\G(?:$|(?:(?<=\t)|[ ]{${4 - rest}})(?=[ ]{${minimum}}|[ ]{0,${minimum - 1}}\t))
+  while: \G(?:^|$|(?:(?<=\t)|[ ]{${4 - rest}})(?=[ ]{${minimum}}|[ ]{0,${minimum - 1}}\t))
   patterns:
   - {match: '\G[ ]{${rest}}.*', name: markup.raw.block.markdown}
-  - {include: '#nested-block'}`;
+  - {include: '#separator'}
+  - {include: '#lists-0'}
+  - {include: '#other-block'}`;
+// A tab consumed by the parent already covers the first partial tab stop.
+// Otherwise reach that stop with spaces or a tab, then count whole stops.
+function listIndent(offset: number, width: number): string {
+    let pattern = '';
+    if (offset) {
+        const first = Math.min(4 - offset, width);
+        pattern = `(?:(?<=\\t)|[ ]{0,${3 - offset}}\\t|[ ]{${first}})`;
+        width -= first;
+    }
+    const stops = Math.floor(width / 4);
+    const rest = width % 4;
+    return pattern + (stops ? `${codeIndent}{${stops}}` : '') + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
+}
+
+// Group markers by content column: TextMate's while rule cannot calculate a captured marker's width.
+function listStarts(offset: number, ordered: boolean): Map<number, string[]> {
+    const marker = ordered ? orderedMarker : '[*+-]';
+    const starts = new Map<number, string[]>();
+    // The leading lookahead validates the marker, so only its combined width with the indent matters here.
+    for (let column = ordered ? 2 : 1; column <= (ordered ? 13 : 4); column++) {
+        const prefix = ordered ? `[ 0-9]{${column - 1}}[.)]` : `[ ]{${column - 1}}${marker}`;
+        const tab = 4 - (offset + column) % 4;
+        // Empty markers and padding over four columns use a single column.
+        const fallback = `(?!(?:[ ]{1,4}|[ ]{0,${tab - 1}}\\t[ ]{0,${4 - tab}})\\S)(?:[ \\t]|$)`;
+        for (let padding = 1; padding <= 4; padding++) {
+            const width = column + padding;
+            const spaces = `[ ]{${padding}}`;
+            const gap = padding >= tab ? `(?:${spaces}|[ ]{0,${tab - 1}}\\t[ ]{${padding - tab}})` : spaces;
+            const patterns = starts.get(width) ?? [];
+            patterns.push(prefix + (padding === 1 ? `(?:${gap}(?=\\S)|${fallback})` : gap + '(?=\\S)'));
+            starts.set(width, patterns);
+        }
+    }
+    return starts;
+}
+
+// Only a two-column bullet can continue below the parent's code column
+// when the tab supplied just one extra column.
 const listTabStops = [1, 2, 3].map(rest => [
     tabbedList(rest, `[ ]{0,${rest - 1}}${listMarker}\\s`),
 ]);
+const twoColumnBullet = listStarts(0, false).get(2)!;
+listTabStops[2].unshift(tabbedList(3, `(?:${twoColumnBullet.join('|')})`, 2));
 
-// Only the position within a tab stop affects the body. A tab that crosses
-// the content column already supplies part of a code indent.
-const listBodies = [0, 1, 2, 3].map(rest => {
-    const code = rest ? `(?:^|\\G)(?:(?<=\\t)[ ]{${rest}}|${codeIndent})` : `(?:^|\\G)${codeIndent}`;
-    return `list-body-${rest}:
-  patterns:
-  - begin: ${code}
-    while: ${code}
-    name: markup.raw.block.markdown${rest ? `\n  - {include: '#list-tab-${rest}'}` : ''}
-  - {include: '#nested-block'}
-  - {include: '#container-paragraph'}`;
-});
-
-// Group markers by content column: a while rule cannot calculate the width of
-// a captured marker or expand tabs. Each tab advances to the next four-column stop.
-const lists: string[] = [];
-for (const ordered of [false, true]) {
+function listRules(ordered: boolean, parentOffset?: number): string[] {
     const marker = ordered ? orderedMarker : '[*+-]';
-    const starts = new Map<number, string[]>();
-    for (let digits = Number(ordered); digits <= (ordered ? 9 : 0); digits++) {
-        for (let indent = 0; indent <= 3; indent++) {
-            const column = indent + digits + 1;
-            const prefix = `[ ]{${indent}}` + (ordered ? `[0-9]{${digits}}[.)]` : marker);
-            const tab = 4 - column % 4;
-            // Empty markers and padding over four columns use a single column.
-            const fallback = `(?!(?:[ ]{1,4}|[ ]{0,${tab - 1}}\\t[ ]{0,${4 - tab}})\\S)(?:[ \\t]|$)`;
-            for (let padding = 1; padding <= 4; padding++) {
-                const width = column + padding;
-                const spaces = `[ ]{${padding}}`;
-                const gap = padding >= tab ? `(?:${spaces}|[ ]{0,${tab - 1}}\\t[ ]{${padding - tab}})` : spaces;
-                const patterns = starts.get(width) ?? [];
-                patterns.push(prefix + (padding === 1 ? `(?:${gap}(?=\\S)|${fallback})` : gap + '(?=\\S)'));
-                starts.set(width, patterns);
-            }
-        }
-    }
-    for (const [width, patterns] of starts) {
-        // Only a two-column bullet can continue below the parent's code column
-        // when the tab supplied just one extra column.
-        if (width === 2) {
-            listTabStops[2].unshift(tabbedList(3, `(?:${patterns.join('|')})`, 2));
-        }
-        const stops = Math.floor(width / 4);
-        const rest = width % 4;
-        const indent = (stops ? `${codeIndent}{${stops}}` : '')
-            + (rest ? `(?:[ ]{0,3}\\t|[ ]{${rest}})` : '');
-        // Leave lazy indentation for the paragraph so only real content indentation advances \G.
-        lists.push(`- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
+    const offset = parentOffset ?? 0;
+    return Array.from(listStarts(offset, ordered), ([width, patterns]) => {
+        // Nested rules can rely on the parent's lazy-line check. A leading \G also
+        // lets Shiki see the preceding tab instead of slicing the input at the anchor.
+        const continuation = `[ \\t]*$|${listIndent(offset, width)}`;
+        const condition = parentOffset === undefined
+            ? `(?:^|\\G)(?:${continuation})|^\\G(?={{codeIndent}}|[ ]*+(?!>|{{lazyBreak}}))`
+            : `\\G(?:${continuation}|^)`;
+        return `- begin: (?:^|\\G)(?=[ ]{0,3}(${marker}))(?:${patterns.join('|')})
   beginCaptures:
     '1': {name: punctuation.definition.list.begin.markdown}
   name: markup.list.${ordered ? 'numbered' : 'unnumbered'}.markdown
-  while: (?:^|\\G)(?:[ \\t]*$|${indent})|^\\G(?={{codeIndent}}|[ ]*+(?!>|{{lazyBreak}}))
-  patterns: [{include: '#list-body-${rest}'}]`);
-    }
+  while: ${condition}
+  patterns: [{include: '#list-body-${(offset + width) % 4}'}]`;
+    });
 }
+
+const lists = (parentOffset?: number) => [false, true].flatMap(ordered => listRules(ordered, parentOffset)).join('\n');
+// The four positions within a tab stop are shared across all nesting depths.
+const listBodies = [0, 1, 2, 3].map(offset => {
+    const code = offset ? `\\G(?:(?<=\\t)[ ]{${offset}}|${codeIndent})` : `\\G${codeIndent}`;
+    return `lists-${offset}:
+  patterns:
+${indent(1, lists(offset))}
+list-body-${offset}:
+  patterns:
+  - begin: ${code}
+    while: ${code}
+    name: markup.raw.block.markdown${offset ? `\n  - {include: '#list-tab-${offset}'}` : ''}
+  - {include: '#separator'}
+  - {include: '#lists-${offset}'}
+  - {include: '#other-block'}
+  - {include: '#container-paragraph'}`;
+});
 
 const buildGrammar = (): void => {
     let text = fs.readFileSync(path.join(import.meta.dirname, 'markdown.tmLanguage.base.yaml'), "utf8");
     text = text.replace(/\s*\{\{languageIncludes\}\}/, '\n' + indent(2, languageIncludes));
     text = text.replace(/\s*\{\{languageDefinitions\}\}/, '\n' + indent(1, languageDefinitions));
     text = text.replace(/\s*\{\{headings\}\}/, '\n' + indent(2, headings));
-    text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists.join('\n')));
+    text = text.replace(/\s*\{\{lists\}\}/, '\n' + indent(2, lists()));
     text = text.replace(/\s*\{\{listBodies\}\}/, '\n' + indent(1, listBodies.join('\n')));
     text = text.replace(/\s*\{\{listTabStops\}\}/, '\n' + listTabStops.map((rules, i) =>
         `  list-tab-${i + 1}:\n    patterns:\n${indent(2, rules.join('\n'))}`).join('\n'));
@@ -268,7 +295,8 @@ const buildGrammar = (): void => {
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
         lazyBreak: paragraphBreak(listBoundary),
         paragraphBreak: paragraphBreak(paragraphBoundary),
-        codeIndent, quotePadding, linkDefinition, paragraphPrefix, intrawordStars, literalRun, codeOrTicks, linkLabel,
+        codeIndent, quotePadding, linkDefinition, paragraphPrefix, intrawordStars, literalRun, nestedStrong,
+        strongStars, strongUnderscores, codeOrTicks, linkLabel,
     };
     text = text.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => {
         if (!Object.hasOwn(substitutions, key)) {
