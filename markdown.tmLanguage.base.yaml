@@ -236,12 +236,12 @@ repository:
     - {include: '#inline'}
     - {include: text.html.derivative}
     - {include: '#heading-setext'}
-    while: (^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|{{codeIndent}}[ \t]*+(?=\S))
+    while: (^|\G)((?=[ ]{0,3}(?:={3,}|-{3,})[ \t]*$)|{{paragraphContinuation}})
   container-paragraph:
     <<: *paragraph
     # On lazy lines \G is still at column zero. Consume an indented underline's newline
     # so the following line cannot continue the list lazily.
-    while: \G(?!^)[ ]{0,3}(?:(=+)|(-+))[ \t]*$\n?|(?:^|\G){{codeIndent}}[ \t]*+(?=\S)
+    while: \G(?!^)[ ]{0,3}(?:(=+)|(-+))[ \t]*$\n?|(?:^|\G){{paragraphContinuation}}
     whileCaptures:
       '1': {name: markup.heading.setext.1.markdown}
       '2': {name: markup.heading.setext.2.markdown}

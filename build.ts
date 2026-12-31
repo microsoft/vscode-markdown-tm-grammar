@@ -138,6 +138,8 @@ const setext = String.raw`(?:=+|-+)[ \t]*$`;
 const listBoundary = String.raw`${listMarker}\s`;
 const paragraphBoundary = String.raw`(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${setext}`;
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
+// Keep standalone type-7 tags in an open paragraph. Leave the tag for the HTML grammar.
+const paragraphContinuation = String.raw`(?:${codeIndent}[ \t]*+(?=\S)|(?=[ ]{0,3}(?!${htmlInterrupt})${htmlTag}[ \t]*$))`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
 const tabOffset = (offset: number) => String.raw`(?:^|\t)(?:[^\t]{4})*[^\t]{${offset}}`;
@@ -322,7 +324,7 @@ const buildGrammar = (): void => {
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
         lazyBreak: paragraphBreak(listBoundary),
         paragraphBreak: paragraphBreak(paragraphBoundary),
-        codeIndent, quotePadding, linkDefinition, taskMarker, footnoteMarker, intrawordStars, literalRun, nestedStrong,
+        codeIndent, paragraphContinuation, quotePadding, linkDefinition, taskMarker, footnoteMarker, intrawordStars, literalRun, nestedStrong,
         strongStars, strongUnderscores, codeOrTicks, linkLabel,
     };
     text = text.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => {

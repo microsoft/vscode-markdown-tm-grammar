@@ -679,6 +679,22 @@ suite('Markdown scopes', () => {
         'units*': /meta\.paragraph\.markdown$/,
     });
 
+    check('standalone inline tags continue paragraphs but can start blocks after a blank line', [
+        'Some text', '<br>', 'More **text**',
+        '', '- first', '  <span title="a > b">', '  </span>', '**lazy**',
+        '', '> 1. item', '>    <custom-tag />', '>    **nested**',
+        '', 'paragraph', '<div>', '**block**',
+        '', '- item', '', '  <br>', '  **separate**',
+    ], {
+        br: [/meta\.paragraph.*entity\.name\.tag\.html/, /markup\.list\.unnumbered\.markdown meta\.tag.*entity\.name\.tag\.html/],
+        text: /meta\.paragraph.*markup\.bold/,
+        'a > b': /meta\.paragraph.*string\.quoted\.double\.html/,
+        lazy: /markup\.list\.unnumbered.*meta\.paragraph.*markup\.bold/,
+        nested: /markup\.quote.*markup\.list\.numbered.*meta\.paragraph.*markup\.bold/,
+        '**block**': /^text\.html\.markdown$/,
+        '**separate**': /markup\.list\.unnumbered\.markdown$/,
+    });
+
     check('inline HTML, block HTML and multiline comments', [
         '<a href="dzdz"></a>', '# Title', '<font color="purple">**inside**</font> and **outside**',
         '', '<div></div>', '**literal**', '', 'ABC <!-- DEF', 'GHI --> *after*', 'JKL',

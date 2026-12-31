@@ -112,6 +112,17 @@ suite('Shiki JavaScript engine', () => {
         }
     });
 
+    test('only an existing paragraph can continue across a standalone inline tag', () => {
+        for (const [start, indent] of [['', ''], ['- ', '  '], ['1. ', '   '], ['> - ', '>   ']]) {
+            const tokens = tokenize([
+                start + 'text', indent + '<br>', indent + '<custom-tag />', indent + '**continued**',
+                indent + '<DIV>', indent + '**block**',
+                '', start + '<br>', indent + '**separate**',
+            ]);
+            assert.deepEqual(tokens.filter(t => t.scopes.at(-1) === 'markup.bold.markdown').map(t => t.text), ['continued'], start);
+        }
+    });
+
     test('raw HTML covers the whole closing line even without the HTML grammar', () => {
         for (const tag of ['pre', 'script', 'style', 'textarea']) {
             for (const body of ['code', 'code\n']) {
