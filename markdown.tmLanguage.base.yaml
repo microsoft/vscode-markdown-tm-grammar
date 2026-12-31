@@ -49,7 +49,8 @@ repository:
   # Only paragraph text can omit a quote marker. Restart at an explicit block boundary.
   quoted-paragraph:
     begin: (^|\G)[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:{{codeIndent}}|[ ]{0,3}(?:{{blockBreak}}|{{htmlTag}}[ \t]*$|(?!\[\^[^\s\[\]]+\]:){{linkDefinition}})))
-    while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}})?+(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}{{quoteParagraphBreak}}))
+    # A lazy continuation cannot be a setext underline or start another list.
+    while: (^|\G)(?:[ ]{0,3}(>){{quotePadding}}(?!(?:[ ]{0,3}>{{quotePadding}})*+(?:[ \t]*+$|[ ]{0,3}{{paragraphBreak}}))|(?![ \t]*+$|[ ]{0,3}(?:>|{{lazyBreak}})))
     captures:
       '2': {name: punctuation.definition.quote.begin.markdown}
     name: markup.quote.markdown
@@ -382,33 +383,33 @@ repository:
     captures:
       '1': {name: punctuation.definition.link.description.begin.markdown}
       '2': {name: string.other.link.description.markdown}
-      '4': {name: punctuation.definition.link.description.end.markdown}
-      '5': {name: punctuation.definition.metadata.markdown}
+      '6': {name: punctuation.definition.link.description.end.markdown}
+      '7': {name: punctuation.definition.metadata.markdown}
 
       # Angle bracket link destination
-      '7': {name: punctuation.definition.link.markdown}
-      '8': {name: markup.underline.link.image.markdown}
       '9': {name: punctuation.definition.link.markdown}
+      '10': {name: markup.underline.link.image.markdown}
+      '11': {name: punctuation.definition.link.markdown}
 
       # Normal link destination
-      '10': {name: markup.underline.link.image.markdown}
+      '12': {name: markup.underline.link.image.markdown}
 
       # Title in parens
-      '12': {name: string.other.link.description.title.markdown}
-      '13': {name: punctuation.definition.string.begin.markdown}
-      '14': {name: punctuation.definition.string.end.markdown}
+      '14': {name: string.other.link.description.title.markdown}
+      '15': {name: punctuation.definition.string.begin.markdown}
+      '16': {name: punctuation.definition.string.end.markdown}
 
       # Title in double quotes
-      '15': {name: string.other.link.description.title.markdown}
-      '16': {name: punctuation.definition.string.begin.markdown}
-      '17': {name: punctuation.definition.string.end.markdown}
+      '17': {name: string.other.link.description.title.markdown}
+      '18': {name: punctuation.definition.string.begin.markdown}
+      '19': {name: punctuation.definition.string.end.markdown}
 
       # Title in single quotes
-      '18': {name: string.other.link.description.title.markdown}
-      '19': {name: punctuation.definition.string.begin.markdown}
-      '20': {name: punctuation.definition.string.end.markdown}
+      '20': {name: string.other.link.description.title.markdown}
+      '21': {name: punctuation.definition.string.begin.markdown}
+      '22': {name: punctuation.definition.string.end.markdown}
 
-      '21': {name: punctuation.definition.metadata.markdown}
+      '23': {name: punctuation.definition.metadata.markdown}
     match: >
       (?x)
         (\!\[){{linkLabel}}(\])
@@ -433,10 +434,10 @@ repository:
     captures:
       '1': {name: punctuation.definition.link.description.begin.markdown}
       '2': {name: string.other.link.description.markdown}
-      '4': {name: punctuation.definition.link.description.end.markdown}
-      '5': {name: punctuation.definition.constant.markdown}
-      '6': {name: constant.other.reference.link.markdown}
+      '6': {name: punctuation.definition.link.description.end.markdown}
       '7': {name: punctuation.definition.constant.markdown}
+      '8': {name: constant.other.reference.link.markdown}
+      '9': {name: punctuation.definition.constant.markdown}
     match: (\!\[){{linkLabel}}(\])[ ]?(\[)(.*?)(\])
     name: meta.image.reference.markdown
   italic:
@@ -485,7 +486,7 @@ repository:
             | (?!\k<open>)(?:_|\*++)
             | [<`\\\[]
           )++
-          (?(<intraword>)(?!\*\*(?!\*)))     # CommonMark rule of three
+          (?!(?=\*\*)\k<intraword>\*(?!\*))  # Only an intraword opener rejects a pair
           (?<=\S)(?=_\b|__|\*(?!\*[^*\s\p{P}\p{S}]))(?!(?<=[\p{P}\p{S}&&[^*]])\*++[^\s\p{P}\p{S}])\k<open>
         )
     captures:
@@ -542,28 +543,28 @@ repository:
         - {include: '#italic'}
         - {include: '#strikethrough'}
         - {include: '#image-inline'}
-      '4': {name: punctuation.definition.link.title.end.markdown}
-      '5': {name: punctuation.definition.metadata.markdown}
+      '6': {name: punctuation.definition.link.title.end.markdown}
+      '7': {name: punctuation.definition.metadata.markdown}
 
       # Angle bracket link destination
-      '7': {name: punctuation.definition.link.markdown}
-      '8': {name: markup.underline.link.markdown}
       '9': {name: punctuation.definition.link.markdown}
+      '10': {name: markup.underline.link.markdown}
+      '11': {name: punctuation.definition.link.markdown}
 
       # Normal link destination
-      '10': {name: markup.underline.link.markdown}
+      '12': {name: markup.underline.link.markdown}
 
       # Title 
-      '12': {name: string.other.link.description.title.markdown}
-      '13': {name: punctuation.definition.string.begin.markdown}
-      '14': {name: punctuation.definition.string.end.markdown}
-      '15': {name: string.other.link.description.title.markdown}
-      '16': {name: punctuation.definition.string.begin.markdown}
-      '17': {name: punctuation.definition.string.end.markdown}
-      '18': {name: string.other.link.description.title.markdown}
-      '19': {name: punctuation.definition.string.begin.markdown}
-      '20': {name: punctuation.definition.string.end.markdown}
-      '21': {name: punctuation.definition.metadata.markdown}
+      '14': {name: string.other.link.description.title.markdown}
+      '15': {name: punctuation.definition.string.begin.markdown}
+      '16': {name: punctuation.definition.string.end.markdown}
+      '17': {name: string.other.link.description.title.markdown}
+      '18': {name: punctuation.definition.string.begin.markdown}
+      '19': {name: punctuation.definition.string.end.markdown}
+      '20': {name: string.other.link.description.title.markdown}
+      '21': {name: punctuation.definition.string.begin.markdown}
+      '22': {name: punctuation.definition.string.end.markdown}
+      '23': {name: punctuation.definition.metadata.markdown}
     match: >
       (?x)
         (\[){{linkLabel}}(\])
@@ -589,10 +590,10 @@ repository:
     captures:
       '1': {name: punctuation.definition.link.title.begin.markdown}
       '2': *linkTitle
-      '4': {name: punctuation.definition.link.title.end.markdown}
-      '5': {name: punctuation.definition.constant.begin.markdown}
-      '6': {name: constant.other.reference.link.markdown}
-      '7': {name: punctuation.definition.constant.end.markdown}
+      '6': {name: punctuation.definition.link.title.end.markdown}
+      '7': {name: punctuation.definition.constant.begin.markdown}
+      '8': {name: constant.other.reference.link.markdown}
+      '9': {name: punctuation.definition.constant.end.markdown}
     match: (?<![\]\\])(\[){{linkLabel}}(\])(\[)([^\]]*+)(\])
     name: meta.link.reference.markdown
   link-ref-literal:

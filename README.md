@@ -8,7 +8,8 @@ VS Code markdown extension's TextMate grammar.
 
 The grammar follows [CommonMark](https://spec.commonmark.org/0.31.2/) where possible. TextMate processes one line at a time, not a whole document:
 
-- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs. After a blank line, four more columns start indented code.
+- Shortcut links such as `[two words]` are highlighted without checking for a definition elsewhere. Link and image labels ignore brackets inside code spans through five levels of nested brackets. Deeper labels balance brackets as plain text.
+- `[^id]:` starts a footnote rather than a link definition. Continuations indented at least four columns (including mixed spaces and tabs) can span multiple paragraphs. After a blank line, four more columns start indented code.
 - For GFM tables without outer pipes, the header remains ordinary Markdown. Table scopes start at the delimiter row and continue on pipe-containing rows. The grammar cannot check the header's column count.
 - List indentation uses four-column tab stops relative to each item. If a tab crosses the parent item's content column, the remaining columns count toward the indentation of a nested marker.
 - Multiline inline comments and nested emphasis use local paragraph and delimiter boundaries, not a full Markdown parser.
@@ -41,6 +42,6 @@ npm run test
 
 The test cases are stored as markdown files under `test/colorize-fixtures`. Grammar test results are stored under `test/colorize-results`, which are automatically generated from the fixtures.
 
-`test/grammar.test.js` also checks individual token scopes independently of the installed themes.
+`test/grammar.test.js` checks individual token scopes independently of the installed themes. `test/shiki.test.js` runs the generated grammar against the same fixtures and checks representative scopes with Shiki's strict JavaScript regex engine.
 
 To test the grammar in VS Code, select the `Launch Extension` configuration in the VS Code debugger and run.

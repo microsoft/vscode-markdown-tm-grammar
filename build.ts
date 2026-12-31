@@ -96,14 +96,14 @@ const unknownAttributes = String.raw`\{[ \t]*+(?!\.|${chunk})(?!${firstClass}(?i
 
 const fencedCodeBlockDefinition = ({ name, identifiers, source, language = name, additionalContentName = [] }: Language): string => {
     const scopes = [source].flat().map(scope => `- { include: '${scope}' }`).join('\n');
-    // Braces require a dot before the language (MkDocs/Codebraid), except for R Markdown chunks.
+    // Braced forms reuse the language and attribute captures but require a closing brace.
     const prefix = '\\{[ \\t]*+' + (name === 'r' ? `(?:(?=${chunk})|${firstClass})` : `(?!${chunk})${firstClass}`);
     return `fenced_code_block_${name}:
-  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:(?:(${prefix})|\\.?)(${identifierPattern(identifiers)})([ \\t:,{?].*)?(?(2)\\}(?:[ \\t].*)?))$
+  begin: \\G(\`{3,}|~{3,})[ \\t]*(?i:\\.?(${identifierPattern(identifiers)})([ \\t:,{?].*)?|${prefix}\\g<2>\\g<3>?\\}(?:[ \\t].*)?)$
   beginCaptures:
     '1': {name: 'punctuation.definition.markdown'}
-    '3': {name: 'fenced_code.block.language.markdown'}
-    '4': {name: 'fenced_code.block.language.attributes.markdown'}
+    '2': {name: 'fenced_code.block.language.markdown'}
+    '3': {name: 'fenced_code.block.language.attributes.markdown'}
   while: {{fenceWhile}}
   contentName: ${['meta.embedded.block.' + language, ...additionalContentName].join(' ')}
   patterns:
@@ -137,8 +137,6 @@ const setext = String.raw`(?:=+|-+)[ \t]*$`;
 // Any list marker can end a container, but only a nonempty bullet or ordered start at 1 interrupts prose.
 const listBoundary = String.raw`${listMarker}\s`;
 const paragraphBoundary = String.raw`(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|${setext}`;
-// Capture 2 is the explicit > on this line. A lazy continuation cannot be a setext underline.
-const quoteBoundary = `(?(2)(?:${paragraphBoundary})|${listBoundary})`;
 const codeIndent = String.raw`(?:[ ]{4}|[ ]{0,3}\t)`;
 // Count from the last tab stop, not the start of the enclosing quote. Leave the tab
 // for codeIndent when the padding plus indentation reaches five columns.
@@ -154,7 +152,14 @@ const intrawordStars = String.raw`(?<=[^\s\p{P}\p{S}])\*\*(?=[^\s\p{P}\p{S}])`;
 const literalRun = String.raw`(?<=\s)(?:\*++|_++)(?=\s)`;
 // Consume an unmatched run in full so a shorter suffix cannot start a code span.
 const codeOrTicks = '(?:(?<ticks>`++)(?:[^`]++|(?!\\k<ticks>(?!`))`++)*+\\k<ticks>|`++)';
-const linkLabel = String.raw`(?<square>(?:[^\[\]\\\x60]|\\.|\[\g<square>\]|${codeOrTicks})*+)`;
+// Shiki's JavaScript engine cannot translate a backreference inside a recursive group.
+// Expand code-aware labels to its five-level recursion limit, then balance deeper brackets.
+const labelText = String.raw`[^\[\]\\\x60]++|\\.`;
+let nestedLabel = String.raw`(?<square>(?:[^\[\]\\]++|\\.|\[\g<square>\])*+)`;
+for (let i = 0; i < 5; i++) {
+    nestedLabel = String.raw`(?:${labelText}|\g<code>|\[${nestedLabel}\])*+`;
+}
+const linkLabel = String.raw`((?:${labelText}|(?<code>${codeOrTicks})|\[${nestedLabel}\])*+)`;
 
 // Stop at the first open comment or wrapped tag, skipping literal '<' inside inline syntax.
 const inlineBeforeHtml = [
@@ -263,7 +268,6 @@ const buildGrammar = (): void => {
         blockBreak: paragraphBreak(`${listBoundary}|${setext}`),
         lazyBreak: paragraphBreak(listBoundary),
         paragraphBreak: paragraphBreak(paragraphBoundary),
-        quoteParagraphBreak: paragraphBreak(quoteBoundary),
         codeIndent, quotePadding, linkDefinition, paragraphPrefix, intrawordStars, literalRun, codeOrTicks, linkLabel,
     };
     text = text.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => {

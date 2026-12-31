@@ -169,7 +169,7 @@
         <key>begin</key>
         <string>(^|\G)[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:(?:[ ]{4}|[ ]{0,3}\t)|[ ]{0,3}(?:(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:=+|-+)[ \t]*$|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)|(?i:&lt;(?:/[a-z][a-z0-9-]*+[ \t]*+|[a-z][a-z0-9-]*+(?:[ \t]++[a-z_:][\w.:-]*+(?:[ \t]*+=[ \t]*+(?:[^ \t"'=&lt;&gt;\x60]++|"[^"]*+"|'[^']*+'))?+)*+[ \t]*+/?)&gt;)[ \t]*$|(?!\[\^[^\s\[\]]+\]:)(\[)(?![ \t]*\])((?:[^\[\]\\]|\\.)++)(\])(:)[ \t]*(?:(&lt;)((?:\\[&lt;&gt;]|[^&lt;&gt;\n])*)(&gt;)|(\S+?))[ \t]*(?:((\().+?(\)))|((").+?("))|((').+?(')))?\s*$)))</string>
         <key>while</key>
-        <string>(^|\G)(?:[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?(2)(?:(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|(?:=+|-+)[ \t]*$)|(?:[*+-]|[0-9]{1,9}[.)])\s)|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))</string>
+        <string>(^|\G)(?:[ ]{0,3}(&gt;)(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+(?!(?:[ ]{0,3}&gt;(?:(?=[ ]{0,3}\t)(?:(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{0}&gt;)[ ]{0,2}\t(?![ ]{2})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{1}&gt;)[ ]{0,1}\t(?![ ]{3})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{2}&gt;)[ ]{0,0}\t(?![ ]{4})|(?&lt;=(?:^|\t)(?:[^\t]{4})*[^\t]{3}&gt;)[ ]{0,3}\t(?![ ]{1}))|[ ])?+)*+(?:[ \t]*+$|[ ]{0,3}(?:$|#{1,6}\s|(?:[*+-]|0{0,8}1[.)])(?=[ \t]++\S)|(?:=+|-+)[ \t]*$|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$)))|(?![ \t]*+$|[ ]{0,3}(?:&gt;|(?:$|#{1,6}\s|(?:[*+-]|[0-9]{1,9}[.)])\s|(?:(?&gt;`{3,})[^`]*$|~{3})|(?:(?:\*[ \t]*+){3,}|(?:-[ \t]*+){3,}|(?:_[ \t]*+){3,})$|&lt;(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?i:pre|script|style|textarea)(?=\s|&gt;|$)|/?(?i:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|/?&gt;|$))|(?=\||:?-++:?[ \t]*+\|)\|?[ \t]*:?-++:?[ \t]*(?:\|[ \t]*:?-++:?[ \t]*)*+\|?[ \t]*$))))</string>
         <key>captures</key>
         <dict>
           <key>2</key>
@@ -214,7 +214,7 @@
       <key>fenced_code_block_css</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(css|css\.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(css|css\.erb)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -222,12 +222,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -248,7 +248,7 @@
       <key>fenced_code_block_basic</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(html|htm|shtml|xhtml|inc|tmpl|tpl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(html|htm|shtml|xhtml|inc|tmpl|tpl)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -256,12 +256,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -282,7 +282,7 @@
       <key>fenced_code_block_ini</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ini|conf)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(ini|conf)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -290,12 +290,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -316,7 +316,7 @@
       <key>fenced_code_block_java</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(java|bsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(java|bsh)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -324,12 +324,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -350,7 +350,7 @@
       <key>fenced_code_block_lua</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(lua)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(lua)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -358,12 +358,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -384,7 +384,7 @@
       <key>fenced_code_block_makefile</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(Makefile|makefile|GNUmakefile|OCamlMakefile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(Makefile|makefile|GNUmakefile|OCamlMakefile)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -392,12 +392,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -418,7 +418,7 @@
       <key>fenced_code_block_perl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(perl|pl|pm|pod|t|PL|psgi|vcl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(perl|pl|pm|pod|t|PL|psgi|vcl)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -426,12 +426,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -452,7 +452,7 @@
       <key>fenced_code_block_r</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?:(?=(?i:r)(?=[ \t:,{?}]))|(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.))|\.?)(r|s|Rprofile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(r|s|Rprofile)([ \t:,{?].*)?|\{[ \t]*+(?:(?=(?i:r)(?=[ \t:,{?}]))|(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -460,12 +460,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -486,7 +486,7 @@
       <key>fenced_code_block_ruby</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile\.lock|Thorfile|Puppetfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(ruby|rb|rbx|rjs|Rakefile|rake|cgi|fcgi|gemspec|irbrc|Capfile|ru|prawn|Cheffile|Gemfile|Guardfile|Hobofile|Vagrantfile|Appraisals|Rantfile|Berksfile|Berksfile\.lock|Thorfile|Puppetfile)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -494,12 +494,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -520,7 +520,7 @@
       <key>fenced_code_block_php</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(php|php3|php4|php5|phpt|phtml|aw|ctp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(php|php3|php4|php5|phpt|phtml|aw|ctp)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -528,12 +528,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -558,7 +558,7 @@
       <key>fenced_code_block_sql</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(sql|ddl|dml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(sql|ddl|dml)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -566,12 +566,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -592,7 +592,7 @@
       <key>fenced_code_block_vs_net</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(vb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(vb)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -600,12 +600,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -626,7 +626,7 @@
       <key>fenced_code_block_xml</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(xml|xsd|tld|jsp|pt|cpt|dtml|rss|opml)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -634,12 +634,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -660,7 +660,7 @@
       <key>fenced_code_block_xsl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(xsl|xslt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(xsl|xslt)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -668,12 +668,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -694,7 +694,7 @@
       <key>fenced_code_block_yaml</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(yaml|yml)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(yaml|yml)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -702,12 +702,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -728,7 +728,7 @@
       <key>fenced_code_block_dosbatch</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(bat|batch|dosbatch)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(bat|batch|dosbatch)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -736,12 +736,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -762,7 +762,7 @@
       <key>fenced_code_block_clojure</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(clj|cljs|clojure)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(clj|cljs|clojure)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -770,12 +770,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -796,7 +796,7 @@
       <key>fenced_code_block_coffee</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(coffee|Cakefile|coffee\.erb)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(coffee|Cakefile|coffee\.erb)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -804,12 +804,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -830,7 +830,7 @@
       <key>fenced_code_block_c</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(c|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(c|h)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -838,12 +838,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -864,7 +864,7 @@
       <key>fenced_code_block_cpp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(cpp|c\+\+|cxx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(cpp|c\+\+|cxx)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -872,12 +872,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -898,7 +898,7 @@
       <key>fenced_code_block_diff</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(patch|diff|rej)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(patch|diff|rej)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -906,12 +906,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -932,7 +932,7 @@
       <key>fenced_code_block_dockerfile</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(dockerfile|Dockerfile)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(dockerfile|Dockerfile)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -940,12 +940,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -966,7 +966,7 @@
       <key>fenced_code_block_git_commit</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(COMMIT_EDITMSG|MERGE_MSG)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(COMMIT_EDITMSG|MERGE_MSG)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -974,12 +974,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1000,7 +1000,7 @@
       <key>fenced_code_block_git_rebase</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(git-rebase-todo)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(git-rebase-todo)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1008,12 +1008,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1034,7 +1034,7 @@
       <key>fenced_code_block_go</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(go|golang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(go|golang)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1042,12 +1042,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1068,7 +1068,7 @@
       <key>fenced_code_block_groovy</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(groovy|gvy)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(groovy|gvy)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1076,12 +1076,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1102,7 +1102,7 @@
       <key>fenced_code_block_pug</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jade|pug)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(jade|pug)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1110,12 +1110,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1136,7 +1136,7 @@
       <key>fenced_code_block_ignore</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(gitignore|ignore)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(gitignore|ignore)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1144,12 +1144,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1170,7 +1170,7 @@
       <key>fenced_code_block_js</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(js|jsx|javascript|es6|mjs|cjs|dataviewjs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(js|jsx|javascript|es6|mjs|cjs|dataviewjs)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1178,12 +1178,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1204,7 +1204,7 @@
       <key>fenced_code_block_js_regexp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(regexp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(regexp)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1212,12 +1212,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1238,7 +1238,7 @@
       <key>fenced_code_block_json</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(json|json5|sublime-settings|sublime-menu|sublime-keymap|sublime-mousemap|sublime-theme|sublime-build|sublime-project|sublime-completions)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1246,12 +1246,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1272,7 +1272,7 @@
       <key>fenced_code_block_jsonc</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jsonc)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(jsonc)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1280,12 +1280,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1306,7 +1306,7 @@
       <key>fenced_code_block_jsonl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(jsonl|jsonlines)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(jsonl|jsonlines)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1314,12 +1314,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1340,7 +1340,7 @@
       <key>fenced_code_block_less</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(less)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(less)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1348,12 +1348,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1374,7 +1374,7 @@
       <key>fenced_code_block_objc</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(objectivec|objective-c|mm|objc|obj-c|m|h)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(objectivec|objective-c|mm|objc|obj-c|m|h)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1382,12 +1382,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1408,7 +1408,7 @@
       <key>fenced_code_block_swift</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(swift)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(swift)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1416,12 +1416,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1442,7 +1442,7 @@
       <key>fenced_code_block_scss</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(scss)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(scss)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1450,12 +1450,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1476,7 +1476,7 @@
       <key>fenced_code_block_perl6</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(perl6|p6|pl6|pm6|nqp)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(perl6|p6|pl6|pm6|nqp)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1484,12 +1484,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1510,7 +1510,7 @@
       <key>fenced_code_block_powershell</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(powershell|ps1|psm1|psd1|pwsh)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(powershell|ps1|psm1|psd1|pwsh)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1518,12 +1518,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1544,7 +1544,7 @@
       <key>fenced_code_block_python</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(python|py|py3|rpy|pyw|cpy|SConstruct|Sconstruct|sconstruct|SConscript|gyp|gypi)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1552,12 +1552,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1578,7 +1578,7 @@
       <key>fenced_code_block_julia</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(julia)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(julia)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1586,12 +1586,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1612,7 +1612,7 @@
       <key>fenced_code_block_regexp_python</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(re)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(re)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1620,12 +1620,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1646,7 +1646,7 @@
       <key>fenced_code_block_rust</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(rust|rs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(rust|rs)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1654,12 +1654,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1680,7 +1680,7 @@
       <key>fenced_code_block_scala</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(scala|sbt)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(scala|sbt)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1688,12 +1688,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1714,7 +1714,7 @@
       <key>fenced_code_block_shell</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|\.textmate_init)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|\.textmate_init)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1722,12 +1722,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1748,7 +1748,7 @@
       <key>fenced_code_block_ts</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(typescript|ts|cts|mts)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(typescript|ts|cts|mts)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1756,12 +1756,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1782,7 +1782,7 @@
       <key>fenced_code_block_tsx</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(tsx)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(tsx)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1790,12 +1790,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1816,7 +1816,7 @@
       <key>fenced_code_block_csharp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(cs|csharp|c#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(cs|csharp|c#)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1824,12 +1824,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1850,7 +1850,7 @@
       <key>fenced_code_block_fsharp</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(fs|fsharp|f#)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(fs|fsharp|f#)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1858,12 +1858,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1884,7 +1884,7 @@
       <key>fenced_code_block_dart</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(dart)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(dart)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1892,12 +1892,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1918,7 +1918,7 @@
       <key>fenced_code_block_handlebars</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(handlebars|hbs)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(handlebars|hbs)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1926,12 +1926,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1952,7 +1952,7 @@
       <key>fenced_code_block_markdown</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(markdown|md|juliamarkdown)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(markdown|md|juliamarkdown)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1960,12 +1960,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -1986,7 +1986,7 @@
       <key>fenced_code_block_math</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(math)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(math)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -1994,12 +1994,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2020,7 +2020,7 @@
       <key>fenced_code_block_hlsl</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(hlsl)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(hlsl)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2028,12 +2028,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2054,7 +2054,7 @@
       <key>fenced_code_block_properties</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(properties)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(properties)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2062,12 +2062,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2088,7 +2088,7 @@
       <key>fenced_code_block_raku</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(raku)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(raku)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2096,12 +2096,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2122,7 +2122,7 @@
       <key>fenced_code_block_shaderlab</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(shaderlab)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(shaderlab)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2130,12 +2130,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2156,7 +2156,7 @@
       <key>fenced_code_block_log</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(log)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(log)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2164,12 +2164,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2190,7 +2190,7 @@
       <key>fenced_code_block_erlang</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(erlang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(erlang)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2198,12 +2198,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2224,7 +2224,7 @@
       <key>fenced_code_block_elixir</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(elixir)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(elixir)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2232,12 +2232,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2258,7 +2258,7 @@
       <key>fenced_code_block_latex</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(latex|tex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(latex|tex)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2266,12 +2266,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2292,7 +2292,7 @@
       <key>fenced_code_block_bibtex</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(bibtex)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(bibtex)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2300,12 +2300,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2326,7 +2326,7 @@
       <key>fenced_code_block_twig</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(twig)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(twig)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2334,12 +2334,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2360,7 +2360,7 @@
       <key>fenced_code_block_yang</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(yang)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(yang)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2368,12 +2368,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2394,7 +2394,7 @@
       <key>fenced_code_block_abap</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(abap)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(abap)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2402,12 +2402,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -2428,7 +2428,7 @@
       <key>fenced_code_block_restructuredtext</key>
       <dict>
         <key>begin</key>
-        <string>\G(`{3,}|~{3,})[ \t]*(?i:(?:(\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.)|\.?)(restructuredtext|rst)([ \t:,{?].*)?(?(2)\}(?:[ \t].*)?))$</string>
+        <string>\G(`{3,}|~{3,})[ \t]*(?i:\.?(restructuredtext|rst)([ \t:,{?].*)?|\{[ \t]*+(?!(?i:r)(?=[ \t:,{?}]))(?:(?!\.)(?:[^ \t"'{}]++|"[^"]*+"|'[^']*+')++[ \t]++)*+\.\g&lt;2&gt;\g&lt;3&gt;?\}(?:[ \t].*)?)$</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -2436,12 +2436,12 @@
             <key>name</key>
             <string>punctuation.definition.markdown</string>
           </dict>
-          <key>3</key>
+          <key>2</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.markdown</string>
           </dict>
-          <key>4</key>
+          <key>3</key>
           <dict>
             <key>name</key>
             <string>fenced_code.block.language.attributes.markdown</string>
@@ -4632,25 +4632,15 @@
             <key>name</key>
             <string>string.other.link.description.markdown</string>
           </dict>
-          <key>4</key>
+          <key>6</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.link.description.end.markdown</string>
           </dict>
-          <key>5</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.metadata.markdown</string>
-          </dict>
           <key>7</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.link.markdown</string>
-          </dict>
-          <key>8</key>
-          <dict>
-            <key>name</key>
-            <string>markup.underline.link.image.markdown</string>
+            <string>punctuation.definition.metadata.markdown</string>
           </dict>
           <key>9</key>
           <dict>
@@ -4662,52 +4652,62 @@
             <key>name</key>
             <string>markup.underline.link.image.markdown</string>
           </dict>
+          <key>11</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.link.markdown</string>
+          </dict>
           <key>12</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
-          </dict>
-          <key>13</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>markup.underline.link.image.markdown</string>
           </dict>
           <key>14</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>15</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
+            <string>punctuation.definition.string.begin.markdown</string>
           </dict>
           <key>16</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>punctuation.definition.string.end.markdown</string>
           </dict>
           <key>17</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>18</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
+            <string>punctuation.definition.string.begin.markdown</string>
           </dict>
           <key>19</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>punctuation.definition.string.end.markdown</string>
           </dict>
           <key>20</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>21</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.begin.markdown</string>
+          </dict>
+          <key>22</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.end.markdown</string>
+          </dict>
+          <key>23</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.metadata.markdown</string>
@@ -4715,7 +4715,7 @@
         </dict>
         <key>match</key>
         <string>(?x)
-  (\!\[)(?&lt;square&gt;(?:[^\[\]\\\x60]|\\.|\[\g&lt;square&gt;\]|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))*+)(\])
+  (\!\[)((?:[^\[\]\\\x60]++|\\.|(?&lt;code&gt;(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?&lt;square&gt;(?:[^\[\]\\]++|\\.|\[\g&lt;square&gt;\])*+)\])*+\])*+\])*+\])*+\])*+\])*+)(\])
                 # Match the link text.
   (\()            # Opening paren for url
     # The url
@@ -4750,29 +4750,29 @@
             <key>name</key>
             <string>string.other.link.description.markdown</string>
           </dict>
-          <key>4</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.link.description.end.markdown</string>
-          </dict>
-          <key>5</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.constant.markdown</string>
-          </dict>
           <key>6</key>
           <dict>
             <key>name</key>
-            <string>constant.other.reference.link.markdown</string>
+            <string>punctuation.definition.link.description.end.markdown</string>
           </dict>
           <key>7</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.constant.markdown</string>
           </dict>
+          <key>8</key>
+          <dict>
+            <key>name</key>
+            <string>constant.other.reference.link.markdown</string>
+          </dict>
+          <key>9</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.constant.markdown</string>
+          </dict>
         </dict>
         <key>match</key>
-        <string>(\!\[)(?&lt;square&gt;(?:[^\[\]\\\x60]|\\.|\[\g&lt;square&gt;\]|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))*+)(\])[ ]?(\[)(.*?)(\])</string>
+        <string>(\!\[)((?:[^\[\]\\\x60]++|\\.|(?&lt;code&gt;(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?&lt;square&gt;(?:[^\[\]\\]++|\\.|\[\g&lt;square&gt;\])*+)\])*+\])*+\])*+\])*+\])*+\])*+)(\])[ ]?(\[)(.*?)(\])</string>
         <key>name</key>
         <string>meta.image.reference.markdown</string>
       </dict>
@@ -4822,7 +4822,7 @@
       | (?!\k&lt;open&gt;)(?:_|\*++)
       | [&lt;`\\\[]
     )++
-    (?(&lt;intraword&gt;)(?!\*\*(?!\*)))     # CommonMark rule of three
+    (?!(?=\*\*)\k&lt;intraword&gt;\*(?!\*))  # Only an intraword opener rejects a pair
     (?&lt;=\S)(?=_\b|__|\*(?!\*[^*\s\p{P}\p{S}]))(?!(?&lt;=[\p{P}\p{S}&amp;&amp;[^*]])\*++[^\s\p{P}\p{S}])\k&lt;open&gt;
   )
 </string>
@@ -5020,25 +5020,15 @@
               </dict>
             </array>
           </dict>
-          <key>4</key>
+          <key>6</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.link.title.end.markdown</string>
           </dict>
-          <key>5</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.metadata.markdown</string>
-          </dict>
           <key>7</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.link.markdown</string>
-          </dict>
-          <key>8</key>
-          <dict>
-            <key>name</key>
-            <string>markup.underline.link.markdown</string>
+            <string>punctuation.definition.metadata.markdown</string>
           </dict>
           <key>9</key>
           <dict>
@@ -5050,52 +5040,62 @@
             <key>name</key>
             <string>markup.underline.link.markdown</string>
           </dict>
+          <key>11</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.link.markdown</string>
+          </dict>
           <key>12</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
-          </dict>
-          <key>13</key>
-          <dict>
-            <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>markup.underline.link.markdown</string>
           </dict>
           <key>14</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>15</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
+            <string>punctuation.definition.string.begin.markdown</string>
           </dict>
           <key>16</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>punctuation.definition.string.end.markdown</string>
           </dict>
           <key>17</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>18</key>
           <dict>
             <key>name</key>
-            <string>string.other.link.description.title.markdown</string>
+            <string>punctuation.definition.string.begin.markdown</string>
           </dict>
           <key>19</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.begin.markdown</string>
+            <string>punctuation.definition.string.end.markdown</string>
           </dict>
           <key>20</key>
           <dict>
             <key>name</key>
-            <string>punctuation.definition.string.end.markdown</string>
+            <string>string.other.link.description.title.markdown</string>
           </dict>
           <key>21</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.begin.markdown</string>
+          </dict>
+          <key>22</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.end.markdown</string>
+          </dict>
+          <key>23</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.metadata.markdown</string>
@@ -5103,7 +5103,7 @@
         </dict>
         <key>match</key>
         <string>(?x)
-  (\[)(?&lt;square&gt;(?:[^\[\]\\\x60]|\\.|\[\g&lt;square&gt;\]|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))*+)(\])
+  (\[)((?:[^\[\]\\\x60]++|\\.|(?&lt;code&gt;(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?&lt;square&gt;(?:[^\[\]\\]++|\\.|\[\g&lt;square&gt;\])*+)\])*+\])*+\])*+\])*+\])*+\])*+)(\])
                 # Match the link text.
   (\()            # Opening paren for url
     # The url
@@ -5170,29 +5170,29 @@
               </dict>
             </array>
           </dict>
-          <key>4</key>
+          <key>6</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.link.title.end.markdown</string>
           </dict>
-          <key>5</key>
+          <key>7</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.constant.begin.markdown</string>
           </dict>
-          <key>6</key>
+          <key>8</key>
           <dict>
             <key>name</key>
             <string>constant.other.reference.link.markdown</string>
           </dict>
-          <key>7</key>
+          <key>9</key>
           <dict>
             <key>name</key>
             <string>punctuation.definition.constant.end.markdown</string>
           </dict>
         </dict>
         <key>match</key>
-        <string>(?&lt;![\]\\])(\[)(?&lt;square&gt;(?:[^\[\]\\\x60]|\\.|\[\g&lt;square&gt;\]|(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))*+)(\])(\[)([^\]]*+)(\])</string>
+        <string>(?&lt;![\]\\])(\[)((?:[^\[\]\\\x60]++|\\.|(?&lt;code&gt;(?:(?&lt;ticks&gt;`++)(?:[^`]++|(?!\k&lt;ticks&gt;(?!`))`++)*+\k&lt;ticks&gt;|`++))|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?:[^\[\]\\\x60]++|\\.|\g&lt;code&gt;|\[(?&lt;square&gt;(?:[^\[\]\\]++|\\.|\[\g&lt;square&gt;\])*+)\])*+\])*+\])*+\])*+\])*+\])*+)(\])(\[)([^\]]*+)(\])</string>
         <key>name</key>
         <string>meta.link.reference.markdown</string>
       </dict>

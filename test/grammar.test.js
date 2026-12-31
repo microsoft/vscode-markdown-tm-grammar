@@ -62,6 +62,18 @@ suite('Markdown scopes', () => {
         'other.png': /meta\.image\.inline.*markup\.underline\.link\.image/,
     });
 
+    check('nested labels balance brackets outside code spans', [
+        '[a [b ``]`` c]](dest(a) "title")', '![a [b `[` c]](<image.png>)',
+        '[a [b `]` c]][target]', '![a [b ``[`` c]][picture]', '[[[[[[[deep]]]]]]](other)',
+    ], {
+        'dest(a)': /meta\.link\.inline.*markup\.underline\.link/,
+        title: /meta\.link\.inline.*string\.other\.link\.description\.title/,
+        'image.png': /meta\.image\.inline.*markup\.underline\.link\.image/,
+        target: /meta\.link\.reference.*constant\.other\.reference\.link/,
+        picture: /meta\.image\.reference.*constant\.other\.reference\.link/,
+        other: /meta\.link\.inline.*markup\.underline\.link/,
+    });
+
     check('unmatched backtick runs stay literal in link labels', [
         '[label ``foo ] bar ` end](url)', '[ref ``foo ] bar ` end][target]',
         '[option`]', '', '[option`]: /dest',
